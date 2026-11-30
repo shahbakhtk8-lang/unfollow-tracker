@@ -19,6 +19,8 @@ interface ToolPageLayoutProps {
   toolSlug: string;
   /** Shown directly above the article (below the tool UI). */
   articleFeaturedImage?: ArticleFeaturedImage;
+  /** Optional block between the article and the More tools cards. */
+  afterArticle?: ReactNode;
   children: ReactNode;
 }
 
@@ -69,6 +71,7 @@ export function ToolPageLayout({
   articleSlug,
   toolSlug,
   articleFeaturedImage,
+  afterArticle,
   children,
 }: ToolPageLayoutProps) {
   const showArticle = useIdleMount(Boolean(articleSlug), 1600);
@@ -96,6 +99,7 @@ export function ToolPageLayout({
             <Suspense fallback={null}>
               <ArticleSection slug={articleSlug} />
             </Suspense>
+            {afterArticle}
           </>
         ) : null}
         {showRelated ? <RelatedTools toolSlug={toolSlug} /> : null}

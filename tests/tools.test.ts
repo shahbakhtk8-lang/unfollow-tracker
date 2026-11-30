@@ -34,6 +34,7 @@ describe("tools registry", () => {
       "instagram-highlights-viewer",
       "instagram-grid-maker",
       "threads-unfollow-tracker",
+      "instagram-engagement-rate-calculator",
     ]);
     expect(relatedLiveTools("unfollow-tracker").map((t) => t.slug)).toContain(
       "instagram-font-generator",
@@ -60,6 +61,21 @@ describe("tools registry", () => {
     });
     expect(isToolActive(threads!, "/threads-unfollow-tracker")).toBe(true);
     expect(isToolActive(threads!, "/")).toBe(false);
+  });
+
+  it("registers Engagement Rate Calculator as live", () => {
+    const calc = tools.find((tool) => tool.slug === "instagram-engagement-rate-calculator");
+    expect(calc).toMatchObject({
+      href: "/instagram-engagement-rate-calculator",
+      status: "live",
+      name: "Engagement Rate Calculator",
+      icon: "percent",
+    });
+    expect(isToolActive(calc!, "/instagram-engagement-rate-calculator")).toBe(true);
+    expect(isToolActive(calc!, "/")).toBe(false);
+    expect(relatedLiveTools("unfollow-tracker").map((t) => t.slug)).toContain(
+      "instagram-engagement-rate-calculator",
+    );
   });
 
   it("registers Instagram Grid Maker as live", () => {

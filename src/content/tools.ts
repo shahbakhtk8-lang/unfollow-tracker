@@ -8,7 +8,8 @@ export type ToolIconName =
   | "sparkles"
   | "type"
   | "layout-grid"
-  | "at-sign";
+  | "at-sign"
+  | "percent";
 
 export interface ToolEntry {
   slug: string;
@@ -73,6 +74,15 @@ export const tools: ToolEntry[] = [
     href: "/threads-unfollow-tracker",
     status: "live",
     icon: "at-sign",
+  },
+  {
+    slug: "instagram-engagement-rate-calculator",
+    name: "Engagement Rate Calculator",
+    shortDescription:
+      "Calculate Instagram engagement rate by followers or by reach — free, no login, nothing uploaded.",
+    href: "/instagram-engagement-rate-calculator",
+    status: "live",
+    icon: "percent",
   },
   // PLACEHOLDER — do not uncomment until the tool is ready.
   // {

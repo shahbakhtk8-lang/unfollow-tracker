@@ -135,6 +135,12 @@ const ROUTES = [
     h1: "Instagram Font Generator",
     lead: "Free Instagram font generator with 60+ styles. Type your text, preview it for your bio, name or caption, and copy it in one tap. No signup needed.",
   },
+  {
+    path: "/instagram-engagement-rate-calculator",
+    waitFor: "Instagram Engagement Rate Calculator",
+    h1: "Instagram Engagement Rate Calculator",
+    lead: "Enter followers, likes, and comments to calculate engagement rate by followers or by reach — free, in your browser.",
+  },
 ];
 
 const MIME = {

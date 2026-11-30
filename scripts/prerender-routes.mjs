@@ -152,6 +152,15 @@ const ROUTES = [
     imageHeight: "850",
     imageType: "image/webp",
   },
+  {
+    path: "/instagram-engagement-rate-calculator",
+    title: "Instagram Engagement Rate Calculator – Free, No Login | IGUnfollowed",
+    description:
+      "Calculate your Instagram engagement rate by followers or by reach. Free, no login, nothing uploaded — enter your numbers and get your rate with 2026 benchmarks.",
+    h1: "Instagram Engagement Rate Calculator",
+    summary:
+      "Enter followers, likes, and comments to calculate engagement rate by followers or by reach — free, in your browser.",
+  },
 ];
 
 function escapeHtml(value) {

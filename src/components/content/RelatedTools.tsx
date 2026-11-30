@@ -1,5 +1,14 @@
 import { Link } from "react-router-dom";
-import { AtSign, FileText, LayoutGrid, Shield, Sparkles, Type, Users } from "lucide-react";
+import {
+  AtSign,
+  FileText,
+  LayoutGrid,
+  Percent,
+  Shield,
+  Sparkles,
+  Type,
+  Users,
+} from "lucide-react";
 import { relatedLiveTools, type ToolIconName } from "@/content/tools";
 
 const icons: Record<ToolIconName, typeof Shield> = {
@@ -10,6 +19,7 @@ const icons: Record<ToolIconName, typeof Shield> = {
   type: Type,
   "layout-grid": LayoutGrid,
   "at-sign": AtSign,
+  percent: Percent,
 };
 
 export function RelatedTools({ toolSlug }: { toolSlug: string }) {

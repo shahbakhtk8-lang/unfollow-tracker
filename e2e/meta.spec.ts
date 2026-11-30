@@ -77,6 +77,11 @@ const ROUTES: Array<{
     title: "Instagram Highlights Viewer: View & Download Free (No Login)",
     canonical: "https://igunfollowed.com/instagram-highlights-viewer",
   },
+  {
+    path: "/instagram-engagement-rate-calculator",
+    title: "Instagram Engagement Rate Calculator – Free, No Login | IGUnfollowed",
+    canonical: "https://igunfollowed.com/instagram-engagement-rate-calculator",
+  },
 ];
 
 for (const route of ROUTES) {
