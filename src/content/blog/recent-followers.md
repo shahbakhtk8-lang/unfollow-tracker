@@ -16,6 +16,20 @@ It’s very easy to check your recent Instagram following manually. This quick m
 
 You can use this option only for your own account, not for other users.
 
+## Example: Reading a Following List Sorted by Latest Date
+
+When your Following list is sorted from newest to oldest, the account you followed most recently appears first, and the oldest follow appears last.
+
+| Instagram Account | Date Followed (UTC) | List Position |
+|---|---|---|
+| food_trails | 28 October 2026 | 1st |
+| travel_diary | 12 September 2026 | 2nd |
+| daily_reads | 5 September 2026 | 3rd |
+| fit_with_sam | 18 August 2026 | 4th |
+| green_corner | 24 July 2026 | 5th |
+
+Here, food_trails is at the top because it has the latest follow date, and green_corner is last because it's the oldest.
+
 <!-- blog-video -->
 
 ## Use your export when the sort option is missing
@@ -49,3 +63,11 @@ No, not reliably, whether it’s on Insta or any other platform. You can only se
 **Do I need to log in to igunfollowed.com to use it?**
 
 No. The tool only reads the ZIP file you upload, and the analysis happens locally in your browser. No login, signup, or password required.
+
+**Does the first account in my Following list mean it was my newest follow?**
+
+Only if you've selected the Date Followed: Latest sort option. Without that, the default order doesn't reliably show follow dates.
+
+**Can my Instagram data export show every account I've ever followed?**
+
+No. The export only shows the accounts you follow at the time you request it. Any accounts you followed and later unfollowed won't appear.
