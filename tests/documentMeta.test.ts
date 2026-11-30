@@ -93,15 +93,18 @@ function createFakeDocument() {
 }
 
 describe("toCanonicalUrl", () => {
-  it("joins SITE_URL with path, strips trailing slash, query, and hash", () => {
+  it("joins SITE_URL with path, preserves trailing slash when given, strips query/hash", () => {
     expect(toCanonicalUrl("/")).toBe("https://igunfollowed.com");
     expect(toCanonicalUrl("/instagram-font-generator")).toBe(
       "https://igunfollowed.com/instagram-font-generator",
     );
-    expect(toCanonicalUrl("/guide/")).toBe("https://igunfollowed.com/guide");
+    expect(toCanonicalUrl("/guide/")).toBe("https://igunfollowed.com/guide/");
     expect(toCanonicalUrl("/about?x=1#top")).toBe("https://igunfollowed.com/about");
     expect(toCanonicalUrl("https://igunfollowed.com/privacy/")).toBe(
-      "https://igunfollowed.com/privacy",
+      "https://igunfollowed.com/privacy/",
+    );
+    expect(toCanonicalUrl("/instagram-engagement-rate-calculator/")).toBe(
+      "https://igunfollowed.com/instagram-engagement-rate-calculator/",
     );
   });
 });

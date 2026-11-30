@@ -4,7 +4,7 @@ import { loadArticle, splitArticleFaq } from "@/lib/content";
 export function engagementRateJsonLd(): Record<string, unknown> {
   const source = loadArticle("instagram-engagement-rate-calculator") ?? "";
   const { faqItems } = splitArticleFaq(source);
-  const pageUrl = `${SITE_URL}/instagram-engagement-rate-calculator`;
+  const pageUrl = `${SITE_URL}/instagram-engagement-rate-calculator/`;
 
   return {
     "@context": "https://schema.org",

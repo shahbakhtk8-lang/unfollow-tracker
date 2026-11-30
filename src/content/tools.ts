@@ -80,7 +80,7 @@ export const tools: ToolEntry[] = [
     name: "Engagement Rate Calculator",
     shortDescription:
       "Calculate Instagram engagement rate by followers or by reach — free, no login, nothing uploaded.",
-    href: "/instagram-engagement-rate-calculator",
+    href: "/instagram-engagement-rate-calculator/",
     status: "live",
     icon: "percent",
   },
@@ -114,10 +114,17 @@ export function liveRelatedTools(currentSlug: string): ToolEntry[] {
 
 export { liveRelatedTools as relatedLiveTools };
 
+function stripTrailingSlash(path: string): string {
+  if (path.length > 1 && path.endsWith("/")) return path.slice(0, -1);
+  return path;
+}
+
 /** True when this tool is the one the visitor is on (including nested routes). */
 export function isToolActive(tool: ToolEntry, pathname: string): boolean {
-  if (tool.href === "/") {
-    return pathname === "/" || pathname === "/analyze";
+  const path = stripTrailingSlash(pathname);
+  const href = stripTrailingSlash(tool.href);
+  if (href === "/") {
+    return path === "/" || path === "/analyze";
   }
-  return pathname === tool.href || pathname.startsWith(`${tool.href}/`);
+  return path === href || path.startsWith(`${href}/`);
 }

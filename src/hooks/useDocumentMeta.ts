@@ -24,7 +24,10 @@ function upsertJsonLd(id: string, data: Record<string, unknown>): () => void {
 export type DocumentMeta = {
   title: string;
   description: string;
-  /** Absolute or path; normalized to https://igunfollowed.com + path (no trailing slash, query, or hash). */
+  /**
+   * Absolute or path; normalized to https://igunfollowed.com + path (no query/hash).
+   * A trailing slash is preserved when provided (directory-style public URLs).
+   */
   canonical: string;
   /** e.g. "noindex, nofollow" — upserts meta[name=robots] */
   robots?: string;
@@ -36,7 +39,7 @@ export type DocumentMeta = {
   jsonLdId?: string;
 };
 
-/** Build a site canonical: SITE_URL + path, no trailing slash, no query/hash. */
+/** Build a site canonical: SITE_URL + path, no query/hash. Trailing slash is preserved when given. */
 export function toCanonicalUrl(pathOrUrl: string): string {
   let pathname: string;
   if (/^https?:\/\//i.test(pathOrUrl)) {
@@ -46,8 +49,9 @@ export function toCanonicalUrl(pathOrUrl: string): string {
     const bare = pathOrUrl.split(/[?#]/, 1)[0] ?? "";
     pathname = bare.startsWith("/") ? bare : `/${bare}`;
   }
-  if (pathname.length > 1 && pathname.endsWith("/")) {
-    pathname = pathname.slice(0, -1);
+  // Collapse repeated trailing slashes to one; keep a single slash when the caller asked for it.
+  if (pathname.length > 1) {
+    pathname = pathname.replace(/\/+$/, "/");
   }
   if (pathname === "/" || pathname === "") return SITE_URL;
   return `${SITE_URL}${pathname}`;

@@ -66,12 +66,13 @@ describe("tools registry", () => {
   it("registers Engagement Rate Calculator as live", () => {
     const calc = tools.find((tool) => tool.slug === "instagram-engagement-rate-calculator");
     expect(calc).toMatchObject({
-      href: "/instagram-engagement-rate-calculator",
+      href: "/instagram-engagement-rate-calculator/",
       status: "live",
       name: "Engagement Rate Calculator",
       icon: "percent",
     });
     expect(isToolActive(calc!, "/instagram-engagement-rate-calculator")).toBe(true);
+    expect(isToolActive(calc!, "/instagram-engagement-rate-calculator/")).toBe(true);
     expect(isToolActive(calc!, "/")).toBe(false);
     expect(relatedLiveTools("unfollow-tracker").map((t) => t.slug)).toContain(
       "instagram-engagement-rate-calculator",

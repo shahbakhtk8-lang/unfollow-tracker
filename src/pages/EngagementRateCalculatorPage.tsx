@@ -18,7 +18,7 @@ export default function EngagementRateCalculatorPage() {
   useDocumentMeta({
     title: META_TITLE,
     description: META_DESCRIPTION,
-    canonical: `${SITE_URL}/instagram-engagement-rate-calculator`,
+    canonical: `${SITE_URL}/instagram-engagement-rate-calculator/`,
     jsonLd,
     jsonLdId: "engagement-rate-jsonld",
   });

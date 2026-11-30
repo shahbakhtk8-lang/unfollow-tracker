@@ -110,6 +110,15 @@ export default function App() {
             </Suspense>
           }
         />
+        {/* Trailing-slash twin: matches Cloudflare directory URL + tools.ts href. */}
+        <Route
+          path="/instagram-engagement-rate-calculator/"
+          element={
+            <Suspense fallback={<PageLoader />}>
+              <EngagementRateCalculatorPage />
+            </Suspense>
+          }
+        />
         <Route element={<SiteShell />}>
           <Route path="/analyze" element={<AnalyzeRoute />} />
           <Route path="/guide" element={<GuidePage />} />

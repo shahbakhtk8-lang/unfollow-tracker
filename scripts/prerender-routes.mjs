@@ -154,6 +154,8 @@ const ROUTES = [
   },
   {
     path: "/instagram-engagement-rate-calculator",
+    // Trailing-slash canonical matches sitemap + Cloudflare directory URL.
+    canonical: `${SITE}/instagram-engagement-rate-calculator/`,
     title: "Instagram Engagement Rate Calculator – Free, No Login | IGUnfollowed",
     description:
       "Calculate your Instagram engagement rate by followers or by reach. Free, no login, nothing uploaded — enter your numbers and get your rate with 2026 benchmarks.",
@@ -171,13 +173,14 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;");
 }
 
-function canonicalFor(path) {
-  if (path === "/") return SITE;
-  return `${SITE}${path}`;
+function canonicalFor(route) {
+  if (route.canonical) return route.canonical;
+  if (route.path === "/") return SITE;
+  return `${SITE}${route.path}`;
 }
 
 function applyMeta(html, route) {
-  const canonical = canonicalFor(route.path);
+  const canonical = canonicalFor(route);
   const title = escapeHtml(route.title);
   const description = escapeHtml(route.description);
   let out = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
