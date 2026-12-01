@@ -252,6 +252,44 @@ function ensureChromium() {
   });
 }
 
+/**
+ * Hosts that must not run during capture. adsbygoogle.js (and any similar
+ * async third-party tag) stays in the HTML, but its request is aborted so
+ * page.content() cannot serialize runtime injections such as show_ads_impl.js.
+ */
+const BLOCKED_PRERENDER_HOSTS = [
+  "googlesyndication.com",
+  "doubleclick.net",
+  "googleadservices.com",
+  "googletagmanager.com",
+  "google-analytics.com",
+  "fundingchoicesmessages.google.com",
+];
+
+function isBlockedPrerenderRequest(url) {
+  try {
+    const host = new URL(url).hostname;
+    return BLOCKED_PRERENDER_HOSTS.some(
+      (blocked) => host === blocked || host.endsWith(`.${blocked}`),
+    );
+  } catch {
+    return false;
+  }
+}
+
+function stripThirdPartyRuntime(html) {
+  let out = html.replace(
+    /<script\b[^>]*\bsrc=["'][^"']*show_ads_impl[^"']*["'][^>]*>\s*<\/script>/gi,
+    "",
+  );
+  out = out.replace(
+    /(<script\b[^>]*\bsrc=["']https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-2274934985477697["'][^>]*?)\sdata-checked-head=["']true["']/gi,
+    "$1",
+  );
+  out = out.replace(/<meta\b[^>]*http-equiv=["']origin-trial["'][^>]*>/gi, "");
+  return out;
+}
+
 async function captureWithPlaywright() {
   const { chromium } = await import("playwright");
   ensureChromium();
@@ -261,6 +299,10 @@ async function captureWithPlaywright() {
     : [];
   const browser = await chromium.launch({ headless: true, args: launchArgs });
   const page = await browser.newPage();
+  await page.route("**/*", (route) => {
+    if (isBlockedPrerenderRequest(route.request().url())) return route.abort();
+    return route.continue();
+  });
   try {
     for (const route of ROUTES) {
       const url = route.path === "/" ? `${BASE}/` : `${BASE}${route.path}`;
@@ -282,7 +324,7 @@ async function captureWithPlaywright() {
         });
       });
       await new Promise((r) => setTimeout(r, 300));
-      let html = await page.content();
+      let html = stripThirdPartyRuntime(await page.content());
       html = html.replace(/<noscript><h1>[\s\S]*?<\/noscript>\s*/g, "");
       if (!html.includes('id="root"') || !html.includes("<h1")) {
         throw new Error(`prerender-spa: ${route.path} captured HTML missing #root or h1`);
