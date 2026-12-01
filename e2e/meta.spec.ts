@@ -79,7 +79,7 @@ const ROUTES: Array<{
   },
   {
     path: "/instagram-engagement-rate-calculator/",
-    title: "Instagram Engagement Rate Calculator – Free, No Login | IGUnfollowed",
+    title: "Instagram Engagement Rate Calculator: Free No Login | IGUnfollowed",
     canonical: "https://igunfollowed.com/instagram-engagement-rate-calculator/",
   },
 ];

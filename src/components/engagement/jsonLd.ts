@@ -66,8 +66,7 @@ export function engagementRateJsonLd(): Record<string, unknown> {
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         url: pageUrl,
         image: ENGAGEMENT_RATE_FEATURED_IMAGE_URL,
-        description:
-          "Calculate your Instagram engagement rate by followers or by reach. Free, no login, nothing uploaded — runs in your browser.",
+        description: ENGAGEMENT_RATE_META_DESCRIPTION,
         featureList: [
           "No Instagram login or password",
           "By-followers and by-reach formulas",
