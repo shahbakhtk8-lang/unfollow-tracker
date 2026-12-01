@@ -4,21 +4,31 @@ import { Percent } from "lucide-react";
 import { EngagementRateCalculator } from "@/components/engagement/EngagementRateCalculator";
 import { engagementRateJsonLd } from "@/components/engagement/jsonLd";
 import { ToolPageLayout } from "@/components/layout/ToolPageLayout";
+import {
+  ENGAGEMENT_RATE_FEATURED_IMAGE_ALT,
+  ENGAGEMENT_RATE_FEATURED_IMAGE_HEIGHT,
+  ENGAGEMENT_RATE_FEATURED_IMAGE_PATH,
+  ENGAGEMENT_RATE_FEATURED_IMAGE_URL,
+  ENGAGEMENT_RATE_FEATURED_IMAGE_WIDTH,
+  ENGAGEMENT_RATE_META_DESCRIPTION,
+  ENGAGEMENT_RATE_META_TITLE,
+} from "@/content/engagementRateSeo";
 import { SITE_URL } from "@/content/seo";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
-const META_TITLE = "Instagram Engagement Rate Calculator – Free, No Login | IGUnfollowed";
-const META_DESCRIPTION =
-  "Calculate your Instagram engagement rate by followers or by reach. Free, no login, nothing uploaded — enter your numbers and get your rate with 2026 benchmarks.";
 const LAST_UPDATED_ISO = "2026-11-30";
 const LAST_UPDATED_LABEL = "November 30, 2026";
 
 export default function EngagementRateCalculatorPage() {
   const jsonLd = useMemo(() => engagementRateJsonLd(), []);
   useDocumentMeta({
-    title: META_TITLE,
-    description: META_DESCRIPTION,
+    title: ENGAGEMENT_RATE_META_TITLE,
+    description: ENGAGEMENT_RATE_META_DESCRIPTION,
     canonical: `${SITE_URL}/instagram-engagement-rate-calculator/`,
+    image: ENGAGEMENT_RATE_FEATURED_IMAGE_URL,
+    imageAlt: ENGAGEMENT_RATE_FEATURED_IMAGE_ALT,
+    imageWidth: ENGAGEMENT_RATE_FEATURED_IMAGE_WIDTH,
+    imageHeight: ENGAGEMENT_RATE_FEATURED_IMAGE_HEIGHT,
     jsonLd,
     jsonLdId: "engagement-rate-jsonld",
   });
@@ -27,6 +37,12 @@ export default function EngagementRateCalculatorPage() {
     <ToolPageLayout
       articleSlug="instagram-engagement-rate-calculator"
       toolSlug="instagram-engagement-rate-calculator"
+      articleFeaturedImage={{
+        src: ENGAGEMENT_RATE_FEATURED_IMAGE_PATH,
+        alt: ENGAGEMENT_RATE_FEATURED_IMAGE_ALT,
+        width: ENGAGEMENT_RATE_FEATURED_IMAGE_WIDTH,
+        height: ENGAGEMENT_RATE_FEATURED_IMAGE_HEIGHT,
+      }}
       afterArticle={
         <section className="border-t border-border px-4 py-10 sm:px-6" aria-label="Related tools">
           <div className="mx-auto max-w-3xl text-sm text-muted">

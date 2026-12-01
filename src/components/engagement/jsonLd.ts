@@ -1,3 +1,11 @@
+import {
+  ENGAGEMENT_RATE_FEATURED_IMAGE_ALT,
+  ENGAGEMENT_RATE_FEATURED_IMAGE_HEIGHT,
+  ENGAGEMENT_RATE_FEATURED_IMAGE_URL,
+  ENGAGEMENT_RATE_FEATURED_IMAGE_WIDTH,
+  ENGAGEMENT_RATE_META_DESCRIPTION,
+  ENGAGEMENT_RATE_META_TITLE,
+} from "@/content/engagementRateSeo";
 import { SITE_URL } from "@/content/seo";
 import { loadArticle, splitArticleFaq } from "@/lib/content";
 
@@ -9,6 +17,28 @@ export function engagementRateJsonLd(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: ENGAGEMENT_RATE_META_TITLE,
+        description: ENGAGEMENT_RATE_META_DESCRIPTION,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        primaryImageOfPage: { "@id": `${pageUrl}#featured-image` },
+        about: { "@id": `${pageUrl}#app` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "ImageObject",
+        "@id": `${pageUrl}#featured-image`,
+        url: ENGAGEMENT_RATE_FEATURED_IMAGE_URL,
+        contentUrl: ENGAGEMENT_RATE_FEATURED_IMAGE_URL,
+        width: ENGAGEMENT_RATE_FEATURED_IMAGE_WIDTH,
+        height: ENGAGEMENT_RATE_FEATURED_IMAGE_HEIGHT,
+        caption: ENGAGEMENT_RATE_FEATURED_IMAGE_ALT,
+        encodingFormat: "image/webp",
+        inLanguage: "en",
+      },
       {
         "@type": "BreadcrumbList",
         "@id": `${pageUrl}#breadcrumb`,
@@ -35,6 +65,7 @@ export function engagementRateJsonLd(): Record<string, unknown> {
         operatingSystem: "Web Browser",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         url: pageUrl,
+        image: ENGAGEMENT_RATE_FEATURED_IMAGE_URL,
         description:
           "Calculate your Instagram engagement rate by followers or by reach. Free, no login, nothing uploaded — runs in your browser.",
         featureList: [

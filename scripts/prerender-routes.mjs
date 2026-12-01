@@ -162,6 +162,11 @@ const ROUTES = [
     h1: "Instagram Engagement Rate Calculator",
     summary:
       "Enter followers, likes, and comments to calculate engagement rate by followers or by reach — free, in your browser.",
+    image: `${SITE}/images/instagram-engagement-rate-calculator-featured.webp`,
+    imageAlt: "Instagram Engagement Rate Calculator",
+    imageWidth: "1280",
+    imageHeight: "850",
+    imageType: "image/webp",
   },
 ];
 
