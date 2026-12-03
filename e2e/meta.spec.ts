@@ -59,7 +59,7 @@ const ROUTES: Array<{
   },
   {
     path: "/blog/who-doesnt-follow-back-instagram",
-    title: "Who Doesn't Follow Me Back on Instagram Without an App (2026)",
+    title: "Who Doesn't Follow Me Back on Instagram? (No App Needed)",
     canonical: "https://igunfollowed.com/blog/who-doesnt-follow-back-instagram",
   },
   {
