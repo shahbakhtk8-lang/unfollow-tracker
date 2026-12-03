@@ -124,6 +124,12 @@ const ROUTES = [
     lead: "Email postmaster@igunfollowed.com for questions or bug reports.",
   },
   {
+    path: "/blog/who-doesnt-follow-back-instagram",
+    waitFor: "Who Doesn't Follow Me Back",
+    h1: "Who Doesn't Follow Me Back on Instagram Without an App (2026)",
+    lead: "See who doesn't follow you back on Instagram without an app. Compare your official followers and following export by hand or with the free Igunfollowed Analyze page. No login.",
+  },
+  {
     path: "/blog/recent-followers",
     waitFor: "Recent Followers",
     h1: "How to See Recent Followers on Instagram",

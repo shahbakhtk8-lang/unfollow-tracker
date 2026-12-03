@@ -106,6 +106,19 @@ const ROUTES = [
     imageHeight: "720",
   },
   {
+    path: "/blog/who-doesnt-follow-back-instagram",
+    title: "Who Doesn't Follow Me Back on Instagram Without an App (2026)",
+    description:
+      "See who doesn't follow you back on Instagram without an app. Compare your official followers and following export by hand or with the free Igunfollowed Analyze page. No login.",
+    h1: "Who Doesn't Follow Me Back on Instagram Without an App (2026)",
+    summary:
+      "Compare your official followers and following lists without an app. No login.",
+    image: `${SITE}/images/who-doesnt-follow-back-instagram-featured.webp`,
+    imageAlt: "Who Doesn't Follow Me Back on Instagram Without an App (2026)",
+    imageWidth: "1280",
+    imageHeight: "720",
+  },
+  {
     path: "/instagram-font-generator",
     title: "Instagram Font Generator: 60+ Styles to Copy & Paste",
     description:

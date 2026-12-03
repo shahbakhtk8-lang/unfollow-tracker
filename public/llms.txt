@@ -18,4 +18,5 @@
 
 - [How to download your Instagram export](https://igunfollowed.com/guide): Step-by-step request of Followers and following from Meta Accounts Center, then upload the ZIP on Analyze.
 - [How to See Recent Followers on Instagram](https://igunfollowed.com/blog/recent-followers): Check recent followers manually or with your official export — no login required.
+- [Who Doesn't Follow Me Back on Instagram Without an App (2026)](https://igunfollowed.com/blog/who-doesnt-follow-back-instagram): Compare your official followers and following lists without an app. No login.
 - [Blog](https://igunfollowed.com/blog): Articles on Instagram export workflows and related tools.

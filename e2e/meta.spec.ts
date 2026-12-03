@@ -58,6 +58,11 @@ const ROUTES: Array<{
     canonical: "https://igunfollowed.com/blog/recent-followers",
   },
   {
+    path: "/blog/who-doesnt-follow-back-instagram",
+    title: "Who Doesn't Follow Me Back on Instagram Without an App (2026)",
+    canonical: "https://igunfollowed.com/blog/who-doesnt-follow-back-instagram",
+  },
+  {
     path: "/instagram-font-generator",
     title: "Instagram Font Generator: 60+ Styles to Copy & Paste",
     canonical: "https://igunfollowed.com/instagram-font-generator",

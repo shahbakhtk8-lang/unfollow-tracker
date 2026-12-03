@@ -20,6 +20,20 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "who-doesnt-follow-back-instagram",
+    title: "Who Doesn't Follow Me Back on Instagram Without an App (2026)",
+    metaTitle: "Who Doesn't Follow Me Back on Instagram Without an App (2026)",
+    metaDescription:
+      "See who doesn't follow you back on Instagram without an app. Compare your official followers and following export by hand or with the free Igunfollowed Analyze page. No login.",
+    publishedAt: "2026-12-03",
+    imagePath: "/images/who-doesnt-follow-back-instagram-featured.webp",
+    imageAlt: "Who Doesn't Follow Me Back on Instagram Without an App (2026)",
+    imageWidth: 1280,
+    imageHeight: 720,
+    youtubeVideoId: "",
+    youtubeTitle: "",
+  },
+  {
     slug: "recent-followers",
     title: "How to See Recent Followers on Instagram",
     metaTitle: "How to See Recent Followers on Instagram (No Login)",
