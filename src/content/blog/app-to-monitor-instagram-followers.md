@@ -130,19 +130,25 @@ IGUnfollowed is a free website that does this in your browser. Request your data
 ## Frequently Asked Questions
 
 **Do follower trackers work?**
+
 Yes but with limits. A tracker compares two lists from two dates. It is only as good as those lists. It cannot see changes from before its first list. A tool that reads a public page cannot read a private account.
 
 **Is there a free app that can report followers?**
+
 IGUnfollowed is a free website and not an app. It is completely free with no paid tier. It reports who does not follow you back from your own data download. For other tools check what is free before you sign up.
 
 **Can I track someone else's Instagram followers?**
+
 Not with IGUnfollowed. The Analyze tool reads only your own export. Tools that scan a public username can show a public page but not a private account. Think about privacy before you track another person.
 
 **Do I need to give a tracker my password?**
+
 Not if it works from your data download. Be careful with tools that ask for it. Instagram names giving your username and password to a third party app or website as one reason an account can be flagged for data scraping.
 
 **Can a tracker show who unfollowed before I started?**
+
 Not from your own data. Your first export shows who does not follow you back now. Unfollows appear from your second export onward.
 
 **How long does the Instagram export take?**
+
 Most arrive in 5 to 30 minutes. Instagram emails you the download link when the file is ready.

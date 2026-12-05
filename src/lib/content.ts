@@ -400,7 +400,8 @@ export function wrapArticleTables(html: string): string {
  * 2. First <h2> with only paragraphs (lead body section, no nested headings)
  *    gets a card with NO step number.
  * 3. Any later <h2> also gets an unnumbered card.
- * 4. <h3> sections get numbered cards (1, 2, 3…).
+ * 4. <h3> sections get numbered cards (1, 2, 3…) when numberH3Steps is true
+ *    (tool articles). Blog posts keep the same card chrome without step numbers.
  * Nested deeper headings stay inside their part (we only split on h2/h3).
  */
 export const ARTICLE_SECTION_CARD_CLASSES =
@@ -413,7 +414,11 @@ function h2PartHasNestedHeading(part: string): boolean {
   return /<\/h2\b[^>]*>[\s\S]*<h[3-6]\b/i.test(part);
 }
 
-export function wrapArticleSectionCards(html: string): string {
+export function wrapArticleSectionCards(
+  html: string,
+  options?: { numberH3Steps?: boolean },
+): string {
+  const numberH3Steps = options?.numberH3Steps !== false;
   const parts = html.split(/(?=<h[23]\b)/i);
   if (parts.length <= 1) return html;
   let step = 0;
@@ -434,6 +439,10 @@ export function wrapArticleSectionCards(html: string): string {
         return `<div class="${ARTICLE_SECTION_CARD_CLASSES}">${part}</div>`;
       }
 
+      if (!numberH3Steps) {
+        return `<div class="${ARTICLE_SECTION_CARD_CLASSES}">${part}</div>`;
+      }
+
       step += 1;
       const number = `<span class="${ARTICLE_SECTION_STEP_NUMBER_CLASSES}" aria-hidden="true">${String(step)}</span>`;
       return `<div class="${ARTICLE_SECTION_CARD_CLASSES}">${number}${part}</div>`;
@@ -449,5 +458,7 @@ export function renderArticleHtml(source: string): string {
 
 /** Blog bodies already use ##/### under a page-level H1 — do not demote headings. */
 export function renderBlogHtml(source: string): string {
-  return wrapArticleSectionCards(wrapArticleTables(renderMarkdownWithTables(source)));
+  return wrapArticleSectionCards(wrapArticleTables(renderMarkdownWithTables(source)), {
+    numberH3Steps: false,
+  });
 }
