@@ -86,6 +86,7 @@ describe("home SEO", () => {
     expect(xml).toContain("<loc>https://igunfollowed.com/instagram-highlights-viewer/</loc>");
     expect(xml).toContain("<loc>https://igunfollowed.com/instagram-grid-maker/</loc>");
     expect(xml).toContain("<loc>https://igunfollowed.com/blog/recent-followers/</loc>");
+    expect(xml).toContain("<loc>https://igunfollowed.com/blog/app-to-monitor-instagram-followers/</loc>");
     expect(xml).toContain(
       "<loc>https://igunfollowed.com/instagram-engagement-rate-calculator/</loc>",
     );

@@ -124,6 +124,12 @@ const ROUTES = [
     lead: "Email postmaster@igunfollowed.com for questions or bug reports.",
   },
   {
+    path: "/blog/app-to-monitor-instagram-followers",
+    waitFor: "Do You Need One",
+    h1: "App to Monitor Instagram Followers: Do You Need One? (2026)",
+    lead: "Do you need an app to monitor Instagram followers? See how trackers work and how to check unfollowers online for free with no password.",
+  },
+  {
     path: "/blog/who-doesnt-follow-back-instagram",
     waitFor: "Who Doesn't Follow Me Back",
     h1: "Who Doesn't Follow Me Back on Instagram? (No App Needed)",

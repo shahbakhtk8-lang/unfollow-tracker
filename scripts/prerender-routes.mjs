@@ -120,6 +120,20 @@ const ROUTES = [
     imageType: "image/webp",
   },
   {
+    path: "/blog/app-to-monitor-instagram-followers",
+    title: "App to Monitor Instagram Followers: Do You Need One? (2026)",
+    description:
+      "Do you need an app to monitor Instagram followers? See how trackers work and how to check unfollowers online for free with no password.",
+    h1: "App to Monitor Instagram Followers: Do You Need One? (2026)",
+    summary:
+      "See how follower trackers work and how to check unfollowers online for free with no password.",
+    image: `${SITE}/images/app-to-monitor-instagram-followers-featured.webp`,
+    imageAlt: "App to Monitor Instagram Followers: Do You Need One? (2026)",
+    imageWidth: "1280",
+    imageHeight: "720",
+    imageType: "image/webp",
+  },
+  {
     path: "/instagram-font-generator",
     title: "Instagram Font Generator: 60+ Styles to Copy & Paste",
     description:

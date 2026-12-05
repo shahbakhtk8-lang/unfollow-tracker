@@ -6,7 +6,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { YouTubeEmbed } from "@/components/content/YouTubeEmbed";
 import {
   blogPostCanonical,
   blogPostImageUrl,
@@ -172,9 +171,16 @@ export default function BlogPostPage() {
         onClick={handleArticleClick}
       >
         {htmlBefore ? <div dangerouslySetInnerHTML={{ __html: htmlBefore }} /> : null}
-        {markerAt >= 0 ? (
+        {markerAt >= 0 && post.youtubeVideoId ? (
           <div className="relative my-8 aspect-video overflow-hidden rounded-2xl border border-border bg-card not-prose">
-            <YouTubeEmbed videoId={post.youtubeVideoId} title={post.youtubeTitle} />
+            <iframe
+              className="absolute inset-0 h-full w-full"
+              src={`https://www.youtube.com/embed/${post.youtubeVideoId}`}
+              title={post.youtubeTitle || post.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </div>
         ) : null}
         {htmlAfter ? <div dangerouslySetInnerHTML={{ __html: htmlAfter }} /> : null}

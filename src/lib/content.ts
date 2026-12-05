@@ -63,9 +63,10 @@ markdown.renderer.rules.image = (tokens, idx, options, env, self) => {
 
   const src = String(token.attrGet("src") ?? "");
   // Threads article walkthrough assets are landscape (Accounts Center desktop + tool UI).
-  const roleClass = /threads-step[1-6]-/i.test(src)
-    ? "article-img article-img--wide"
-    : "article-img";
+  const roleClass =
+    /threads-step[1-6]-/i.test(src) || /analyze-demo-results/i.test(src)
+      ? "article-img article-img--wide"
+      : "article-img";
   const existing = token.attrGet("class");
   token.attrSet(
     "class",

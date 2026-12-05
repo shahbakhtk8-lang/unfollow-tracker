@@ -20,6 +20,20 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "app-to-monitor-instagram-followers",
+    title: "App to Monitor Instagram Followers: Do You Need One? (2026)",
+    metaTitle: "App to Monitor Instagram Followers: Do You Need One? (2026)",
+    metaDescription:
+      "Do you need an app to monitor Instagram followers? See how trackers work and how to check unfollowers online for free with no password.",
+    publishedAt: "2026-12-05",
+    imagePath: "/images/app-to-monitor-instagram-followers-featured.webp",
+    imageAlt: "App to Monitor Instagram Followers: Do You Need One? (2026)",
+    imageWidth: 1280,
+    imageHeight: 720,
+    youtubeVideoId: "X_kvk9f7_sA",
+    youtubeTitle: "See Who Doesn't Follow You Back on Instagram | IGUnfollowed.com",
+  },
+  {
     slug: "who-doesnt-follow-back-instagram",
     title: "Who Doesn't Follow Me Back on Instagram? (No App Needed)",
     metaTitle: "Who Doesn't Follow Me Back on Instagram? (No App Needed)",
