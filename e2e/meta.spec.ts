@@ -54,7 +54,7 @@ const ROUTES: Array<{
   },
   {
     path: "/blog/recent-followers",
-    title: "How to See Recent Followers on Instagram (No Login)",
+    title: "Who Recently Followed You on Instagram? (Free Tool)",
     canonical: "https://igunfollowed.com/blog/recent-followers",
   },
   {
@@ -84,7 +84,7 @@ const ROUTES: Array<{
   },
   {
     path: "/instagram-highlights-viewer",
-    title: "Instagram Highlights Viewer: View & Download Free (No Login)",
+    title: "View Instagram Highlights Anonymously – Free, No Login",
     canonical: "https://igunfollowed.com/instagram-highlights-viewer",
   },
   {

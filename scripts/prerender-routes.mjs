@@ -95,9 +95,9 @@ const ROUTES = [
   },
   {
     path: "/blog/recent-followers",
-    title: "How to See Recent Followers on Instagram (No Login)",
+    title: "Who Recently Followed You on Instagram? (Free Tool)",
     description:
-      "Check recent followers on Instagram manually or with your official export. Sort by date followed, compare Followers snapshots, and analyze your ZIP privately on igunfollowed.com — no login required.",
+      "See who recently followed you on Instagram for free. Sort by follow date, compare snapshots, and check your official export — no login, 100% private.",
     h1: "How to See Recent Followers on Instagram",
     summary: "How Instagram’s Followers list works and how a private ZIP compare can show new followers.",
     image: `${SITE}/images/recent-followers-featured.webp`,
@@ -143,9 +143,9 @@ const ROUTES = [
   },
   {
     path: "/instagram-highlights-viewer",
-    title: "Instagram Highlights Viewer: View & Download Free (No Login)",
+    title: "View Instagram Highlights Anonymously – Free, No Login",
     description:
-      "Open public Instagram Highlights by username, step through stories, and download media. No Instagram login. Lookups go through our server API.",
+      "View anyone's public Instagram Highlights anonymously by username — no login needed. Browse stories, download photos and videos in original quality, free.",
     h1: "Instagram Highlights Viewer",
     summary: "Look up a public Instagram username to browse Highlights. This tool uses a server API, not your ZIP file.",
     image: `${SITE}/images/instagram-highlights-viewer-featured.webp`,

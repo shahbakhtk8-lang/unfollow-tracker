@@ -14,9 +14,9 @@ import {
   type HighlightsResult,
 } from "@/lib/instagramHighlights";
 
-const META_TITLE = "Instagram Highlights Viewer: View & Download Free (No Login)";
+const META_TITLE = "View Instagram Highlights Anonymously – Free, No Login";
 const META_DESCRIPTION =
-  "Open public Instagram Highlights by username, step through stories, and download media. No Instagram login. Lookups go through our server API.";
+  "View anyone's public Instagram Highlights anonymously by username — no login needed. Browse stories, download photos and videos in original quality, free.";
 const FEATURED_IMAGE_PATH = "/images/instagram-highlights-viewer-featured.webp";
 const FEATURED_IMAGE_ALT =
   "Instagram Highlights Viewer — browse public highlight covers and download stories without login";

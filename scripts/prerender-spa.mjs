@@ -85,7 +85,7 @@ const ROUTES = [
     path: "/instagram-highlights-viewer",
     waitFor: "Instagram Highlights Viewer",
     h1: "Instagram Highlights Viewer",
-    lead: "Open public Instagram Highlights by username, step through stories, and download media. No Instagram login. Lookups go through our server API.",
+    lead: "View anyone's public Instagram Highlights anonymously by username — no login needed. Browse stories, download photos and videos in original quality, free.",
   },
   {
     path: "/guide",
@@ -139,7 +139,7 @@ const ROUTES = [
     path: "/blog/recent-followers",
     waitFor: "Recent Followers",
     h1: "How to See Recent Followers on Instagram",
-    lead: "Check recent followers on Instagram manually or with your official export. Sort by date followed, compare Followers snapshots, and analyze your ZIP privately on igunfollowed.com — no login required.",
+    lead: "See who recently followed you on Instagram for free. Sort by follow date, compare snapshots, and check your official export — no login, 100% private.",
   },
   {
     path: "/instagram-font-generator",

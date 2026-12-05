@@ -50,9 +50,9 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
     slug: "recent-followers",
     title: "How to See Recent Followers on Instagram",
-    metaTitle: "How to See Recent Followers on Instagram (No Login)",
+    metaTitle: "Who Recently Followed You on Instagram? (Free Tool)",
     metaDescription:
-      "Check recent followers on Instagram manually or with your official export. Sort by date followed, compare Followers snapshots, and analyze your ZIP privately on igunfollowed.com — no login required.",
+      "See who recently followed you on Instagram for free. Sort by follow date, compare snapshots, and check your official export — no login, 100% private.",
     publishedAt: "2026-10-28",
     imagePath: "/images/recent-followers-featured.webp",
     imageAlt: "How to see recent followers on Instagram — Followers list with recent dates highlighted",

@@ -6,8 +6,10 @@ describe("blog recent-followers post", () => {
   it("is registered with recent-followers SEO fields", () => {
     const post = getBlogPost("recent-followers");
     expect(post).toBeDefined();
-    expect(post?.metaTitle).toContain("Recent Followers");
-    expect(post?.metaDescription.toLowerCase()).toContain("recent followers");
+    expect(post?.metaTitle).toBe("Who Recently Followed You on Instagram? (Free Tool)");
+    expect(post?.metaDescription).toBe(
+      "See who recently followed you on Instagram for free. Sort by follow date, compare snapshots, and check your official export — no login, 100% private.",
+    );
     expect(post?.imagePath.endsWith(".webp")).toBe(true);
     expect(post?.youtubeVideoId).toBe("y0KEl_pHsMc");
     expect(BLOG_POSTS.length).toBeGreaterThan(0);
