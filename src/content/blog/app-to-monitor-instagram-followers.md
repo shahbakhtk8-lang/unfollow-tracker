@@ -125,7 +125,7 @@ If you choose an app go back to the safety checklist above. Ask what access it w
 
 You do not always need an app to monitor Instagram followers. A tracker compares two lists from two dates. You can build those lists yourself with your Instagram data download. That way you share no password and install nothing.
 
-IGUnfollowed is a free website that does this in your browser. Request your data. Upload the ZIP. Compare again later with a fresh export. If you want alerts or daily checks an app may suit you better. Ready to try it? Open the [Analyze page](/analyze).
+IGUnfollowed is a free website that does this in your browser. Request your data. Upload the ZIP. Compare again later with a fresh export. If you want alerts or daily checks an app may suit you better. The two profile counts are explained in [followers vs following on Instagram](/blog/followers-vs-following-instagram). Ready to try it? Open the [Analyze page](/analyze).
 
 ## Frequently Asked Questions
 

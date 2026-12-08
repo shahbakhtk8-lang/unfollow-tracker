@@ -94,6 +94,20 @@ const ROUTES = [
     summary: "Guides on Instagram exports, recent followers, and private unfollow checks.",
   },
   {
+    path: "/blog/followers-vs-following-instagram",
+    title: "Followers vs Following on Instagram: Ratio and Meaning (2026)",
+    description:
+      "Learn what followers vs following means on Instagram and how to work out your ratio. See the real lists behind the numbers free with no password.",
+    h1: "Followers vs Following on Instagram: Ratio and Meaning (2026)",
+    summary:
+      "What followers vs following means and how to work out the ratio from the two profile counts.",
+    image: `${SITE}/images/followers-vs-following-instagram-featured.webp`,
+    imageAlt: "Followers vs following on Instagram explained with a ratio example",
+    imageWidth: "1280",
+    imageHeight: "720",
+    imageType: "image/webp",
+  },
+  {
     path: "/blog/recent-followers",
     title: "Who Recently Followed You on Instagram? (Free Tool)",
     description:

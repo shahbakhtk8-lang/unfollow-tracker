@@ -124,6 +124,12 @@ const ROUTES = [
     lead: "Email postmaster@igunfollowed.com for questions or bug reports.",
   },
   {
+    path: "/blog/followers-vs-following-instagram",
+    waitFor: "Ratio and Meaning",
+    h1: "Followers vs Following on Instagram: Ratio and Meaning (2026)",
+    lead: "Learn what followers vs following means on Instagram and how to work out your ratio. See the real lists behind the numbers free with no password.",
+  },
+  {
     path: "/blog/app-to-monitor-instagram-followers",
     waitFor: "Do You Need One",
     h1: "App to Monitor Instagram Followers: Do You Need One? (2026)",

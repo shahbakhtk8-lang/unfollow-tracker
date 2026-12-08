@@ -53,6 +53,11 @@ const ROUTES: Array<{
     canonical: "https://igunfollowed.com/blog",
   },
   {
+    path: "/blog/followers-vs-following-instagram",
+    title: "Followers vs Following on Instagram: Ratio and Meaning (2026)",
+    canonical: "https://igunfollowed.com/blog/followers-vs-following-instagram",
+  },
+  {
     path: "/blog/recent-followers",
     title: "Who Recently Followed You on Instagram? (Free Tool)",
     canonical: "https://igunfollowed.com/blog/recent-followers",

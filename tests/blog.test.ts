@@ -33,6 +33,45 @@ describe("blog recent-followers post", () => {
   });
 });
 
+describe("blog followers-vs-following-instagram post", () => {
+  it("parses the FAQ and renders the ratio table without numbered h3 cards", () => {
+    const post = getBlogPost("followers-vs-following-instagram");
+    expect(post?.metaTitle).toBe(
+      "Followers vs Following on Instagram: Ratio and Meaning (2026)",
+    );
+    expect(post?.metaDescription).toBe(
+      "Learn what followers vs following means on Instagram and how to work out your ratio. See the real lists behind the numbers free with no password.",
+    );
+    const source = loadBlogMarkdown("followers-vs-following-instagram");
+    expect(source).toBeTruthy();
+    expect(source).not.toContain("accountscenter.meta.com");
+    expect(source).toContain("https://accountscenter.instagram.com/");
+    expect(source).toContain("https://igunfollowed.com/instagram-engagement-rate-calculator/");
+    expect(source).toContain("https://igunfollowed.com/analyze");
+    expect(source).toContain("https://igunfollowed.com/guide");
+    expect(source).toContain("https://igunfollowed.com/blog/who-doesnt-follow-back-instagram/");
+    expect(source).toContain("https://igunfollowed.com/blog/app-to-monitor-instagram-followers/");
+
+    const { body, faqHeading, faqItems } = splitArticleFaq(source!);
+    expect(faqHeading).toBe("Frequently Asked Questions");
+    expect(faqItems.map((item) => item.question)).toEqual([
+      "How do I compare followers vs following on Instagram?",
+      "Is the follower to following ratio the same as the follow back rate?",
+      "Does a low ratio mean my account is bad?",
+      "How often should I check my lists?",
+      "Do I have to unfollow accounts that do not follow me back?",
+    ]);
+    expect(body).not.toContain("**How do I compare followers vs following on Instagram?**");
+
+    const html = renderBlogHtml(body);
+    expect(html).toContain("article-table-wrap--cols-many");
+    expect(html).toContain("article-img--wide");
+    expect(html).toContain("/images/analyze-demo-result-cards.webp");
+    expect(html).not.toContain("article-section-step-number");
+    expect(html).not.toMatch(/<h[23]\b[^>]*>\s*\d+\s*</);
+  });
+});
+
 describe("blog app-to-monitor-instagram-followers post", () => {
   it("parses FAQ into accordion pairs and does not number body h3s", () => {
     const source = loadBlogMarkdown("app-to-monitor-instagram-followers");

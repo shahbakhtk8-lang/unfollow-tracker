@@ -20,6 +20,20 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "followers-vs-following-instagram",
+    title: "Followers vs Following on Instagram: Ratio and Meaning (2026)",
+    metaTitle: "Followers vs Following on Instagram: Ratio and Meaning (2026)",
+    metaDescription:
+      "Learn what followers vs following means on Instagram and how to work out your ratio. See the real lists behind the numbers free with no password.",
+    publishedAt: "2026-12-08",
+    imagePath: "/images/followers-vs-following-instagram-featured.webp",
+    imageAlt: "Followers vs following on Instagram explained with a ratio example",
+    imageWidth: 1280,
+    imageHeight: 720,
+    youtubeVideoId: "",
+    youtubeTitle: "",
+  },
+  {
     slug: "app-to-monitor-instagram-followers",
     title: "App to Monitor Instagram Followers: Do You Need One? (2026)",
     metaTitle: "App to Monitor Instagram Followers: Do You Need One? (2026)",
