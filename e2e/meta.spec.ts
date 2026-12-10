@@ -53,6 +53,11 @@ const ROUTES: Array<{
     canonical: "https://igunfollowed.com/blog",
   },
   {
+    path: "/blog/does-instagram-notify-when-you-unfollow",
+    title: "Does Instagram Notify When You Unfollow Someone? (2026)",
+    canonical: "https://igunfollowed.com/blog/does-instagram-notify-when-you-unfollow",
+  },
+  {
     path: "/blog/followers-vs-following-instagram",
     title: "Followers vs Following on Instagram: Ratio and Meaning (2026)",
     canonical: "https://igunfollowed.com/blog/followers-vs-following-instagram",

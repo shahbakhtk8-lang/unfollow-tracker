@@ -117,7 +117,7 @@ Then go through the list in small batches. Open each profile then tap Following 
 
 ## Conclusion
 
-You can find out who doesn't follow you back on Instagram without an app. Use the Followers search for one name. For everyone ask Instagram for your followers and following. Compare the files yourself or let Igunfollowed do it in your browser. Either way your password stays with you. Ready to try? Upload your ZIP on the [Analyze page](/analyze). If you are deciding whether you need an app for this see [App to Monitor Instagram Followers](/blog/app-to-monitor-instagram-followers). For what followers vs following means see [followers vs following on Instagram](/blog/followers-vs-following-instagram).
+You can find out who doesn't follow you back on Instagram without an app. Use the Followers search for one name. For everyone ask Instagram for your followers and following. Compare the files yourself or let Igunfollowed do it in your browser. Either way your password stays with you. Ready to try? Upload your ZIP on the [Analyze page](/analyze). If you are deciding whether you need an app for this see [App to Monitor Instagram Followers](/blog/app-to-monitor-instagram-followers). For what followers vs following means see [followers vs following on Instagram](/blog/followers-vs-following-instagram). For whether Instagram tells someone when you unfollow them see [does Instagram notify when you unfollow someone](/blog/does-instagram-notify-when-you-unfollow).
 
 ## Frequently Asked Questions
 

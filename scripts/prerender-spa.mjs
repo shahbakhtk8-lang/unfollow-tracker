@@ -124,6 +124,12 @@ const ROUTES = [
     lead: "Email postmaster@igunfollowed.com for questions or bug reports.",
   },
   {
+    path: "/blog/does-instagram-notify-when-you-unfollow",
+    waitFor: "Unfollow Someone",
+    h1: "Does Instagram Notify When You Unfollow Someone? (2026)",
+    lead: "Does Instagram notify when you unfollow someone? See what Instagram says about unfollow and mute and block and remove follower in one table.",
+  },
+  {
     path: "/blog/followers-vs-following-instagram",
     waitFor: "Ratio and Meaning",
     h1: "Followers vs Following on Instagram: Ratio and Meaning (2026)",

@@ -94,6 +94,20 @@ const ROUTES = [
     summary: "Guides on Instagram exports, recent followers, and private unfollow checks.",
   },
   {
+    path: "/blog/does-instagram-notify-when-you-unfollow",
+    title: "Does Instagram Notify When You Unfollow Someone? (2026)",
+    description:
+      "Does Instagram notify when you unfollow someone? See what Instagram says about unfollow and mute and block and remove follower in one table.",
+    h1: "Does Instagram Notify When You Unfollow Someone? (2026)",
+    summary:
+      "What Instagram's Help Center says about notifications for unfollow and mute and remove follower and block and restrict.",
+    image: `${SITE}/images/does-instagram-notify-when-you-unfollow-featured.webp`,
+    imageAlt: "Does Instagram notify when you unfollow someone",
+    imageWidth: "1280",
+    imageHeight: "720",
+    imageType: "image/webp",
+  },
+  {
     path: "/blog/followers-vs-following-instagram",
     title: "Followers vs Following on Instagram: Ratio and Meaning (2026)",
     description:

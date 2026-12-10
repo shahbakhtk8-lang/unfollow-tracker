@@ -20,6 +20,20 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "does-instagram-notify-when-you-unfollow",
+    title: "Does Instagram Notify When You Unfollow Someone? (2026)",
+    metaTitle: "Does Instagram Notify When You Unfollow Someone? (2026)",
+    metaDescription:
+      "Does Instagram notify when you unfollow someone? See what Instagram says about unfollow and mute and block and remove follower in one table.",
+    publishedAt: "2026-12-10",
+    imagePath: "/images/does-instagram-notify-when-you-unfollow-featured.webp",
+    imageAlt: "Does Instagram notify when you unfollow someone",
+    imageWidth: 1280,
+    imageHeight: 720,
+    youtubeVideoId: "",
+    youtubeTitle: "",
+  },
+  {
     slug: "followers-vs-following-instagram",
     title: "Followers vs Following on Instagram: Ratio and Meaning (2026)",
     metaTitle: "Followers vs Following on Instagram: Ratio and Meaning (2026)",

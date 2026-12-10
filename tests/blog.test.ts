@@ -33,6 +33,50 @@ describe("blog recent-followers post", () => {
   });
 });
 
+describe("blog does-instagram-notify-when-you-unfollow post", () => {
+  it("parses the FAQ and renders the comparison table without numbered headings", () => {
+    const post = getBlogPost("does-instagram-notify-when-you-unfollow");
+    expect(post?.metaTitle).toBe(
+      "Does Instagram Notify When You Unfollow Someone? (2026)",
+    );
+    expect(post?.metaDescription).toBe(
+      "Does Instagram notify when you unfollow someone? See what Instagram says about unfollow and mute and block and remove follower in one table.",
+    );
+    const source = loadBlogMarkdown("does-instagram-notify-when-you-unfollow");
+    expect(source).toBeTruthy();
+    expect(source).toContain("https://help.instagram.com/286340048138725/");
+    expect(source).toContain("https://help.instagram.com/469042960409432/");
+    expect(source).toContain("https://help.instagram.com/2638385956221960/");
+    expect(source).toContain("https://help.instagram.com/413012278753813/");
+    expect(source).toContain("https://help.instagram.com/454180787965921/");
+    expect(source).toContain("https://accountscenter.instagram.com/");
+    expect(source).toContain("https://igunfollowed.com/analyze");
+    expect(source).toContain("https://igunfollowed.com/guide");
+    expect(source).toContain("https://igunfollowed.com/blog/who-doesnt-follow-back-instagram/");
+    expect(source).toContain("https://igunfollowed.com/blog/app-to-monitor-instagram-followers/");
+    expect(source).toContain("https://igunfollowed.com/blog/followers-vs-following-instagram/");
+
+    const { body, faqHeading, faqItems } = splitArticleFaq(source!);
+    expect(faqHeading).toBe("Frequently Asked Questions");
+    expect(faqItems.map((item) => item.question)).toEqual([
+      "Will someone know if I unfollow them on Instagram?",
+      "Does Instagram notify you when someone unfollows you?",
+      "Does Instagram notify when you remove a follower?",
+      "Does Instagram notify when you block someone?",
+      "Does Instagram notify someone when you mute them?",
+      "How can I tell who unfollowed me on Instagram?",
+    ]);
+    expect(body).not.toContain("**Will someone know if I unfollow them on Instagram?**");
+
+    const html = renderBlogHtml(body);
+    expect(html).toContain("article-table-wrap--cols-many");
+    expect(html).toContain('href="https://help.instagram.com/286340048138725/"');
+    expect(html).toContain('target="_blank"');
+    expect(html).not.toContain("article-section-step-number");
+    expect(html).not.toMatch(/<h[23]\b[^>]*>\s*\d+\s*</);
+  });
+});
+
 describe("blog followers-vs-following-instagram post", () => {
   it("parses the FAQ and renders the ratio table without numbered h3 cards", () => {
     const post = getBlogPost("followers-vs-following-instagram");
