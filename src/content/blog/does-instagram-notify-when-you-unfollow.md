@@ -72,7 +72,7 @@ Not sure you need an app for this? The [app guide](https://igunfollowed.com/blog
 
 ## Conclusion
 
-Does Instagram notify when you unfollow someone? No. Instagram's Help Center says the person you unfollow is not notified. Mute and remove follower and block follow the same rule on their own pages. Restrict is the one page that does not say. For how to spot inactive or fake followers before you remove them see [ghost followers on Instagram](https://igunfollowed.com/blog/ghost-followers-instagram/).
+Does Instagram notify when you unfollow someone? No. Instagram's Help Center says the person you unfollow is not notified. Mute and remove follower and block follow the same rule on their own pages. Restrict is the one page that does not say. For how to spot inactive or fake followers before you remove them see [ghost followers on Instagram](/blog/ghost-followers-instagram).
 
 Pick the step that fits what you want. Check your own lists first with a free website that needs no password. Ready to look at yours? Open the [Analyze page](https://igunfollowed.com/analyze).
 

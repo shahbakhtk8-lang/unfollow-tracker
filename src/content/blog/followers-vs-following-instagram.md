@@ -50,7 +50,7 @@ The second is dividing by zero. If you follow nobody the sum has no answer. The 
 
 This guide uses no official good ratio. No number is set by the platform. Guides online do not agree on one either. Treat any cutoff as an opinion.
 
-The ratio only uses two counts. It says nothing about your posts or your audience. For a number that speaks to your content try the [engagement rate calculator](https://igunfollowed.com/instagram-engagement-rate-calculator/). For how inactive followers can change that percentage see [ghost followers on Instagram](https://igunfollowed.com/blog/ghost-followers-instagram/).
+The ratio only uses two counts. It says nothing about your posts or your audience. For a number that speaks to your content try the [engagement rate calculator](https://igunfollowed.com/instagram-engagement-rate-calculator/). For how inactive followers can change that percentage see [ghost followers on Instagram](/blog/ghost-followers-instagram).
 
 ### What does a 1:1 ratio mean?
 
