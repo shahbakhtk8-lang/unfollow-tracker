@@ -178,13 +178,15 @@ export function splitArticleFaq(source: string): {
   body: string;
   faqHeading: string | null;
   faqItems: ArticleFaqItem[];
+  /** Markdown that follows the FAQ block, such as a closing section. */
+  afterFaq: string;
 } {
   const lines = source.split(/\r?\n/);
   const faqAt = lines.findIndex((line) =>
     /^#{1,3}\s+frequently asked questions\s*$/i.test(line.trim()),
   );
   if (faqAt === -1) {
-    return { body: source, faqHeading: null, faqItems: [] };
+    return { body: source, faqHeading: null, faqItems: [], afterFaq: "" };
   }
 
   const headingMatch = lines[faqAt]?.trim().match(/^#{1,3}\s+(.+?)\s*$/);
@@ -216,7 +218,7 @@ export function splitArticleFaq(source: string): {
     if (q && answer) faqItems.push({ question: q, answer });
   }
 
-  return { body, faqHeading, faqItems };
+  return { body, faqHeading, faqItems, afterFaq: rest.slice(i).join("\n").trim() };
 }
 
 export function renderMarkdownFragment(source: string): string {

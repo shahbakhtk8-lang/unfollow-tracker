@@ -80,8 +80,9 @@ export function ArticleSection({ slug }: { slug: string }) {
 
   if (!source || isDraftArticle(source)) return null;
 
-  const { body, faqHeading, faqItems } = splitArticleFaq(source);
+  const { body, faqHeading, faqItems, afterFaq } = splitArticleFaq(source);
   const html = body.trim() ? renderArticleHtml(body) : "";
+  const htmlTail = afterFaq.trim() ? renderArticleHtml(afterFaq) : "";
   if (!html && faqItems.length === 0) return null;
 
   const faqId = slugifyHeading(faqHeading ?? "Frequently Asked Questions");
@@ -140,6 +141,7 @@ export function ArticleSection({ slug }: { slug: string }) {
             </Accordion>
           </section>
         ) : null}
+        {htmlTail ? <div dangerouslySetInnerHTML={{ __html: htmlTail }} /> : null}
       </article>
     </section>
   );

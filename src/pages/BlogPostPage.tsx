@@ -107,13 +107,14 @@ export default function BlogPostPage() {
     return <Navigate to="/blog" replace />;
   }
 
-  const { body, faqHeading, faqItems } = splitArticleFaq(source);
+  const { body, faqHeading, faqItems, afterFaq } = splitArticleFaq(source);
   const VIDEO_MARKER = "<!-- blog-video -->";
   const markerAt = body.indexOf(VIDEO_MARKER);
   const bodyBefore = markerAt >= 0 ? body.slice(0, markerAt) : body;
   const bodyAfter = markerAt >= 0 ? body.slice(markerAt + VIDEO_MARKER.length) : "";
   const htmlBefore = bodyBefore.trim() ? renderBlogHtml(bodyBefore) : "";
   const htmlAfter = bodyAfter.trim() ? renderBlogHtml(bodyAfter) : "";
+  const htmlTail = afterFaq.trim() ? renderBlogHtml(afterFaq) : "";
   const faqId = slugifyHeading(faqHeading ?? "Frequently Asked Questions");
   const publishedLabel = new Date(`${post.publishedAt}T12:00:00`).toLocaleDateString("en-US", {
     year: "numeric",
@@ -205,6 +206,7 @@ export default function BlogPostPage() {
             </Accordion>
           </section>
         ) : null}
+        {htmlTail ? <div dangerouslySetInnerHTML={{ __html: htmlTail }} /> : null}
       </section>
     </article>
   );

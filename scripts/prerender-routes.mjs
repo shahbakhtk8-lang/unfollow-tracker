@@ -94,6 +94,20 @@ const ROUTES = [
     summary: "Guides on Instagram exports, recent followers, and private unfollow checks.",
   },
   {
+    path: "/blog/ghost-followers-instagram",
+    title: "Ghost Followers on Instagram: How to Find and Remove Them",
+    description:
+      "Learn what ghost followers on Instagram are and how to find inactive or fake accounts. Remove unwanted followers safely without sharing your password.",
+    h1: "Ghost Followers on Instagram: How to Find and Remove Them",
+    summary:
+      "What ghost followers are and how to find inactive or fake accounts and remove unwanted followers without a password.",
+    image: `${SITE}/images/ghost-followers-instagram-featured.webp`,
+    imageAlt: "How to find and remove ghost followers on Instagram",
+    imageWidth: "1280",
+    imageHeight: "720",
+    imageType: "image/webp",
+  },
+  {
     path: "/blog/does-instagram-notify-when-you-unfollow",
     title: "Does Instagram Notify When You Unfollow Someone? (2026)",
     description:

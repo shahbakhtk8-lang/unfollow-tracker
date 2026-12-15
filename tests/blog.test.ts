@@ -33,6 +33,60 @@ describe("blog recent-followers post", () => {
   });
 });
 
+describe("blog ghost-followers-instagram post", () => {
+  it("parses the FAQ and renders both tables without numbered headings", () => {
+    const post = getBlogPost("ghost-followers-instagram");
+    expect(post?.metaTitle).toBe(
+      "Ghost Followers on Instagram: How to Find and Remove Them",
+    );
+    expect(post?.metaDescription).toBe(
+      "Learn what ghost followers on Instagram are and how to find inactive or fake accounts. Remove unwanted followers safely without sharing your password.",
+    );
+    expect(post?.imageWidth).toBe(1280);
+    expect(post?.imageHeight).toBe(720);
+    const source = loadBlogMarkdown("ghost-followers-instagram");
+    expect(source).toBeTruthy();
+    expect(source).not.toMatch(/,/);
+    expect(source).not.toMatch(/[—–]/);
+    expect(source).toContain("https://help.instagram.com/413012278753813/");
+    expect(source).toContain("https://help.instagram.com/ipad-app/1542122179895279");
+    expect(source).toContain("https://help.instagram.com/454180787965921/");
+    expect(source).toContain("https://help.instagram.com/2638385956221960/");
+    expect(source).toContain("https://igunfollowed.com/analyze");
+    expect(source).toContain("https://igunfollowed.com/guide");
+    expect(source).toContain("https://igunfollowed.com/instagram-engagement-rate-calculator/");
+    expect(source).toContain("https://igunfollowed.com/blog/who-doesnt-follow-back-instagram/");
+    expect(source).toContain("https://igunfollowed.com/blog/followers-vs-following-instagram/");
+    expect(source).toContain("https://igunfollowed.com/blog/does-instagram-notify-when-you-unfollow/");
+    expect(source).not.toContain("ghost-followers-signs.webp");
+    expect(source).not.toContain("ghost-followers-engagementrate.webp");
+    expect(source).not.toContain("remove-ghost-followersinstagram.webp");
+
+    const { body, faqHeading, faqItems, afterFaq } = splitArticleFaq(source!);
+    expect(faqHeading).toBe("Frequently Asked Questions");
+    expect(afterFaq).toContain("## Final Thoughts");
+    expect(renderBlogHtml(afterFaq)).toContain("Ghost followers on Instagram are not always fake accounts.");
+    expect(faqItems.map((item) => item.question)).toEqual([
+      "Are ghost followers the same as fake followers?",
+      "Do ghost followers hurt Instagram reach?",
+      "Is it good to remove ghost followers?",
+      "Does Instagram notify someone when you remove them as a follower?",
+      "How many ghost followers is normal?",
+      "Can a tool identify every ghost follower?",
+      "Does Instagram automatically remove spam followers?",
+    ]);
+    expect(body).not.toContain("**Are ghost followers the same as fake followers?**");
+
+    const html = renderBlogHtml(body);
+    expect(html.match(/article-table-wrap--cols-many/g)).toHaveLength(2);
+    expect(html).toContain('href="https://help.instagram.com/413012278753813/"');
+    expect(html).toContain('href="https://help.instagram.com/ipad-app/1542122179895279"');
+    expect(html).toContain('target="_blank"');
+    expect(html).not.toContain("article-section-step-number");
+    expect(html).not.toMatch(/<h[23]\b[^>]*>\s*\d+\s*</);
+  });
+});
+
 describe("blog does-instagram-notify-when-you-unfollow post", () => {
   it("parses the FAQ and renders the comparison table without numbered headings", () => {
     const post = getBlogPost("does-instagram-notify-when-you-unfollow");

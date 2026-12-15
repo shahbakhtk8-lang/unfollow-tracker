@@ -124,6 +124,12 @@ const ROUTES = [
     lead: "Email postmaster@igunfollowed.com for questions or bug reports.",
   },
   {
+    path: "/blog/ghost-followers-instagram",
+    waitFor: "Ghost Followers",
+    h1: "Ghost Followers on Instagram: How to Find and Remove Them",
+    lead: "Learn what ghost followers on Instagram are and how to find inactive or fake accounts. Remove unwanted followers safely without sharing your password.",
+  },
+  {
     path: "/blog/does-instagram-notify-when-you-unfollow",
     waitFor: "Unfollow Someone",
     h1: "Does Instagram Notify When You Unfollow Someone? (2026)",

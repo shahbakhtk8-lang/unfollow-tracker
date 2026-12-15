@@ -102,7 +102,7 @@ These two get mixed up all the time.
 | Not following back | A snapshot. You follow someone and they are not in your followers list right now |
 | Unfollowed | A change over time. Someone who followed you before is gone from your followers list now |
 
-The Analyze page keeps the Unfollowed and New tabs empty until you compare two exports. Save a snapshot of your first export. Later upload a newer export and compare it with the snapshot. The New tab then lists followers who arrived since then. The Unfollowed tab lists followers who left. New followers also show up in your notifications and the Followers list. For the order they arrived in see [how to see recent followers on Instagram](/blog/recent-followers).
+The Analyze page keeps the Unfollowed and New tabs empty until you compare two exports. Save a snapshot of your first export. Later upload a newer export and compare it with the snapshot. The New tab then lists followers who arrived since then. The Unfollowed tab lists followers who left. New followers also show up in your notifications and the Followers list. For the order they arrived in see [how to see recent followers on Instagram](/blog/recent-followers). For followers who still follow you but rarely interact see [ghost followers on Instagram](/blog/ghost-followers-instagram).
 
 ## How to unfollow people who don't follow you back
 

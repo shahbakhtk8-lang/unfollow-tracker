@@ -20,6 +20,20 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "ghost-followers-instagram",
+    title: "Ghost Followers on Instagram: How to Find and Remove Them",
+    metaTitle: "Ghost Followers on Instagram: How to Find and Remove Them",
+    metaDescription:
+      "Learn what ghost followers on Instagram are and how to find inactive or fake accounts. Remove unwanted followers safely without sharing your password.",
+    publishedAt: "2026-12-15",
+    imagePath: "/images/ghost-followers-instagram-featured.webp",
+    imageAlt: "How to find and remove ghost followers on Instagram",
+    imageWidth: 1280,
+    imageHeight: 720,
+    youtubeVideoId: "",
+    youtubeTitle: "",
+  },
+  {
     slug: "does-instagram-notify-when-you-unfollow",
     title: "Does Instagram Notify When You Unfollow Someone? (2026)",
     metaTitle: "Does Instagram Notify When You Unfollow Someone? (2026)",

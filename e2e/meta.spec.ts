@@ -53,6 +53,11 @@ const ROUTES: Array<{
     canonical: "https://igunfollowed.com/blog",
   },
   {
+    path: "/blog/ghost-followers-instagram",
+    title: "Ghost Followers on Instagram: How to Find and Remove Them",
+    canonical: "https://igunfollowed.com/blog/ghost-followers-instagram",
+  },
+  {
     path: "/blog/does-instagram-notify-when-you-unfollow",
     title: "Does Instagram Notify When You Unfollow Someone? (2026)",
     canonical: "https://igunfollowed.com/blog/does-instagram-notify-when-you-unfollow",
