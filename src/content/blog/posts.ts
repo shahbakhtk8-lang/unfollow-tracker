@@ -110,7 +110,7 @@ export function getBlogPost(slug: string): BlogPostMeta | undefined {
 }
 
 export function blogPostCanonical(slug: string): string {
-  return `${SITE_URL}/blog/${slug}`;
+  return `${SITE_URL}/blog/${slug}/`;
 }
 
 export function blogPostImageUrl(post: BlogPostMeta): string {
