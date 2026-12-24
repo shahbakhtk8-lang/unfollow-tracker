@@ -47,7 +47,7 @@ export default function GridMakerPage() {
   useDocumentMeta({
     title: META_TITLE,
     description: META_DESCRIPTION,
-    canonical: `${SITE_URL}/instagram-grid-maker`,
+    canonical: `${SITE_URL}/instagram-grid-maker/`,
     image: `${SITE_URL}${FEATURED_IMAGE_PATH}`,
     imageAlt: FEATURED_IMAGE_ALT,
     imageWidth: FEATURED_IMAGE_WIDTH,

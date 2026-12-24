@@ -42,7 +42,7 @@ export default function FontGeneratorPage() {
   useDocumentMeta({
     title: META_TITLE,
     description: META_DESCRIPTION,
-    canonical: `${SITE_URL}/instagram-font-generator`,
+    canonical: `${SITE_URL}/instagram-font-generator/`,
     jsonLd: breadcrumbLd,
     jsonLdId: "fontgen-breadcrumb-jsonld",
   });

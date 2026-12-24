@@ -81,7 +81,7 @@ export default function ThreadsUnfollowTrackerPage() {
   useDocumentMeta({
     title: THREADS_META_TITLE,
     description: THREADS_META_DESCRIPTION,
-    canonical: `${SITE_URL}/threads-unfollow-tracker`,
+    canonical: `${SITE_URL}/threads-unfollow-tracker/`,
     image: THREADS_FEATURED_IMAGE_URL,
     imageAlt: THREADS_FEATURED_IMAGE_ALT,
     imageWidth: THREADS_FEATURED_IMAGE_WIDTH,

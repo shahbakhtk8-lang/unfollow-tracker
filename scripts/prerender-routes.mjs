@@ -251,7 +251,7 @@ function escapeHtml(value) {
 function canonicalFor(route) {
   if (route.canonical) return route.canonical;
   if (route.path === "/") return SITE;
-  return `${SITE}${route.path}`;
+  return `${SITE}${route.path}/`;
 }
 
 function applyMeta(html, route) {

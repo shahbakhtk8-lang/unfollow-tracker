@@ -30,7 +30,7 @@ export default function PendingRequestsPage() {
   useDocumentMeta({
     title: META_TITLE,
     description: META_DESCRIPTION,
-    canonical: `${SITE_URL}/pending-requests`,
+    canonical: `${SITE_URL}/pending-requests/`,
   });
 
   const [parsing, setParsing] = useState(false);

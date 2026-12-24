@@ -95,6 +95,30 @@ export default function BlogPostPage() {
           imageAlt: post.imageAlt,
           imageWidth: post.imageWidth,
           imageHeight: post.imageHeight,
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "BlogPosting",
+                headline: post.title,
+                description: post.metaDescription,
+                image: blogPostImageUrl(post),
+                datePublished: post.publishedAt,
+                mainEntityOfPage: blogPostCanonical(post.slug),
+                author: { "@type": "Organization", name: "IGUnfollowed" },
+                publisher: { "@type": "Organization", name: "IGUnfollowed" },
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: "https://igunfollowed.com/" },
+                  { "@type": "ListItem", position: 2, name: "Blog", item: "https://igunfollowed.com/blog/" },
+                  { "@type": "ListItem", position: 3, name: post.title, item: blogPostCanonical(post.slug) },
+                ],
+              },
+            ],
+          },
+          jsonLdId: "blog-post-jsonld",
         }
       : {
           title: "Blog — Unfollow Tracker",
