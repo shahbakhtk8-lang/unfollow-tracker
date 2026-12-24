@@ -21,3 +21,6 @@
 /threads-unfollow-tracker /threads-unfollow-tracker/index.html 200
 /instagram-engagement-rate-calculator /instagram-engagement-rate-calculator/index.html 200
 
+
+/instagram-pending-follow-requests /pending-requests/ 301
+/blog/recent-followers-instagram /blog/recent-followers/ 301
