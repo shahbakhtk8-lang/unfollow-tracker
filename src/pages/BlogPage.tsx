@@ -8,7 +8,7 @@ export default function BlogPage() {
     title: "Blog — IGUnfollowed",
     description:
       "Guides on recent followers, private unfollow tracking, and Instagram data exports — no password required.",
-    canonical: `${SITE_URL}/blog`,
+    canonical: `${SITE_URL}/blog/`,
   });
 
   return (
@@ -39,12 +39,12 @@ export default function BlogPage() {
             return (
               <li key={post.slug}>
                 <Link
-                  to={`/blog/${post.slug}`}
+                  to={`/blog/${post.slug}/`}
                   className="group block overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   <img
                     src={post.imagePath}
-                    alt=""
+                    alt={post.imageAlt}
                     width={post.imageWidth}
                     height={post.imageHeight}
                     className="aspect-[16/9] w-full object-cover"
