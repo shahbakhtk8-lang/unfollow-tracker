@@ -7,7 +7,7 @@ export default function AboutPage() {
     title: "About — Unfollow Tracker",
     description:
       "Why Unfollow Tracker exists: private, password-free Instagram unfollow checks from your official export.",
-    canonical: `${SITE_URL}/about`,
+    canonical: `${SITE_URL}/about/`,
   });
 
   return (
