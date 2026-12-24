@@ -20,7 +20,7 @@ export default function GuidePage() {
     title: "How to Download Your Instagram Export (Followers & Following)",
     description:
       "Step-by-step: request Instagram information, choose Followers and following, pick JSON, download the ZIP, and upload it to Analyze.",
-    canonical: `${SITE_URL}/guide`,
+    canonical: `${SITE_URL}/guide/`,
   });
 
   return (
