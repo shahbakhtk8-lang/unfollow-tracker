@@ -27,7 +27,7 @@ export default function HighlightsViewerPage() {
   useDocumentMeta({
     title: META_TITLE,
     description: META_DESCRIPTION,
-    canonical: `${SITE_URL}/instagram-highlights-viewer`,
+    canonical: `${SITE_URL}/instagram-highlights-viewer/`,
     image: `${SITE_URL}${FEATURED_IMAGE_PATH}`,
     imageAlt: FEATURED_IMAGE_ALT,
     imageWidth: FEATURED_IMAGE_WIDTH,
