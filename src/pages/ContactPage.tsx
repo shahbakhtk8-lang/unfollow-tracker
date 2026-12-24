@@ -9,7 +9,7 @@ export default function ContactPage() {
   useDocumentMeta({
     title: "Contact — Unfollow Tracker",
     description: "Get in touch about Unfollow Tracker bugs, questions, or feedback.",
-    canonical: `${SITE_URL}/contact`,
+    canonical: `${SITE_URL}/contact/`,
   });
 
   return (
