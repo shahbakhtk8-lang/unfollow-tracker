@@ -10,7 +10,7 @@ export default function DisclaimerPage() {
     title: "Disclaimer — Unfollow Tracker",
     description:
       "Independent tool disclaimer: not affiliated with Instagram or Meta; results depend on your export.",
-    canonical: `${SITE_URL}/disclaimer`,
+    canonical: `${SITE_URL}/disclaimer/`,
   });
 
   return (
