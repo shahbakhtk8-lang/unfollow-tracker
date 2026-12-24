@@ -373,6 +373,17 @@ export default function HomePage() {
           </Accordion>
         </div>
       </section>
+      <section className="border-t border-border px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-display text-center text-2xl font-bold">Instagram Guides</h2>
+          <ul className="mt-8 space-y-3 text-center">
+            <li><Link to="/blog/who-doesnt-follow-back-instagram/">Who doesn't follow me back on Instagram</Link></li>
+            <li><Link to="/blog/ghost-followers-instagram/">How to find and remove ghost followers</Link></li>
+            <li><Link to="/blog/recent-followers/">How to see recent followers on Instagram</Link></li>
+            <li><Link to="/blog/does-instagram-notify-when-you-unfollow/">Does Instagram notify when you unfollow someone</Link></li>
+          </ul>
+        </div>
+      </section>
       </div>
     </ToolPageLayout>
   );
