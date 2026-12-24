@@ -10,7 +10,7 @@ export default function TermsPage() {
     title: "Terms of Use — Unfollow Tracker",
     description:
       "Terms for using Unfollow Tracker’s browser-based Instagram export analysis tools.",
-    canonical: `${SITE_URL}/terms`,
+    canonical: `${SITE_URL}/terms/`,
   });
 
   return (
