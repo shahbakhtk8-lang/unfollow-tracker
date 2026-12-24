@@ -7,7 +7,7 @@ export default function PrivacyPage() {
     title: "Privacy Policy — Unfollow Tracker",
     description:
       "How IGUnfollowed handles data: local ZIP analysis, optional IndexedDB snapshots, Highlights API lookups, and YouTube embeds.",
-    canonical: `${SITE_URL}/privacy`,
+    canonical: `${SITE_URL}/privacy/`,
   });
 
   return (
