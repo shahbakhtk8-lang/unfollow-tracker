@@ -21,5 +21,3 @@
 /threads-unfollow-tracker /threads-unfollow-tracker/index.html 200
 /instagram-engagement-rate-calculator /instagram-engagement-rate-calculator/index.html 200
 
-# Unknown paths keep the SPA shell. Valid prerendered routes above are not deleted.
-/*    /index.html   200
