@@ -113,6 +113,8 @@ describe("article content", () => {
       'What happens when I click "Cancel on Instagram"?',
       "Can I check pending requests for multiple accounts?",
       "Do I need to give my login credentials to check pending requests?",
+      "Are my pending requests shown in real time?",
+      "Why does my export show no pending requests?",
     ]);
     expect(faqItems.every((item) => item.answer.length > 0)).toBe(true);
     expect(body).not.toContain("Understanding Your Pending Follow Requests");
