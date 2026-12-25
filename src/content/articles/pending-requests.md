@@ -2,21 +2,19 @@
 Before using this tool, it helps to know what this list actually means. Here's a quick answer.
 
 ## How Our Tool Reads Your Pending Requests
-When you export your data from Instagram as a ZIP file, it includes a record of every follow request you've sent that the other person hasn't accepted yet. Request that official download with the [Instagram export guide](/guide) if you do not have it yet. Our tool reads `pending_follow_requests` directly from your ZIP file, with no manual digging through Instagram's activity log.
-
+Your official Instagram data export may include a file containing your outgoing pending follow requests. Our tool reads this file directly inside your browser. The results reflect the information in your export rather than live activity on Instagram. Request a fresh export if you need more recent information.
 ## Your Data Stays Safe in Your Browser
-Many similar tools ask for your private information, like your username and password, but our tool works differently. We never ask for your login details, we never access your Instagram account, and your file never goes anywhere else. Everything is read directly in your browser. With the same ZIP you can also check who doesn't follow you back on our [Unfollow Tracker](/), tidy up your profile text with the [Instagram font generator](/instagram-font-generator), or open public [Instagram Highlights](/instagram-highlights-viewer) without logging in.
+Our Pending Requests Checker does not require your Instagram password. Your export is processed directly in your browser without being uploaded to our servers. You can also use the same export with our [Unfollow Tracker](/) to check who does not follow you back.
 
+The [Instagram Font Generator](/instagram-font-generator/) and Instagram Highlights Viewer are separate tools. Neither requires your Instagram export file. Each tool serves a different purpose.
 ## Why Some Requests Stay Pending for Years
-Some people don't check their Instagram requests folder for months or even years. That doesn't mean they're ignoring you. Our tool sorts your requests by date and shows the oldest ones first, so the longest-pending requests are easy to spot.
-
+A follow request can remain pending until it is accepted, declined or withdrawn. Your export cannot tell you why someone has not responded. When request dates are available, our tool helps you identify older requests by sorting them by date.
 ## How to Act on Your Pending Requests
-You can open your Instagram account and cancel the request yourself. We don't automate this step, because doing so would require your Instagram login, and that's exactly the kind of risk this tool is built to avoid. Instead, each entry has a "Cancel on Instagram" link that takes you straight to that person's profile, where you can withdraw the request in a couple of taps.
-
+Review your pending requests and decide which ones you want to withdraw. The Cancel on Instagram link opens the corresponding Instagram profile. You must withdraw the request yourself if it is still pending. Our tool does not perform any actions on your Instagram account.
 ## Frequently Asked Questions
 
 **How long can a pending request stay unaccepted?**
-There's no fixed time limit. Some Instagram users go a year or more without checking their requests folder at all.
+A request may remain pending for an extended period. The export does not explain why the recipient has not responded.
 
 **What happens when I click "Cancel on Instagram"?**
 It takes you straight to that person's profile, where you can withdraw your follow request yourself.
@@ -26,3 +24,9 @@ Yes. Just export a separate ZIP file for each account and upload them one at a t
 
 **Do I need to give my login credentials to check pending requests?**
 No. We only read the official data file Instagram provides you. Your username and password are never needed.
+
+**Are my pending requests shown in real time?**
+No. The results reflect the information contained in your downloaded Instagram export. Request a new export to check more recent information.
+
+**Why does my export show no pending requests?**
+You may have no pending requests or the relevant data may be missing from your export. Check that you selected Followers and following when requesting your Instagram data. An empty or missing file does not confirm the current status of your account.
