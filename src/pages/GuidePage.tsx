@@ -162,7 +162,7 @@ export default function GuidePage() {
         </Button>
         <Button asChild variant="secondary" size="lg">
           <a
-            href="https://accountscenter.meta.com/"
+            href="https://accountscenter.instagram.com/"
             target="_blank"
             rel="noopener noreferrer"
           >
