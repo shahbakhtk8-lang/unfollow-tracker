@@ -29,7 +29,7 @@ export const homeFaqs = [
   {
     question: "Is igunfollowed safe to use?",
     answer:
-      "No Instagram password is required. ZIP and JSON analysis runs in your browser and is not uploaded to our servers. The Highlights Viewer is separate: it looks up a public username through our API.",
+      "No Instagram password is required. The same Instagram ZIP upload analysis runs in your browser and is not uploaded to our servers. The Highlights Viewer is separate: it looks up a public username through our API.",
   },
   {
     question: "Can I check non followers of multiple accounts?",
