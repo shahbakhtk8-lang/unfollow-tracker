@@ -27,7 +27,7 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
       "Learn how to see sent follow requests on Instagram using your phone or computer. Check pending requests and cancel them without sharing your password.",
     publishedAt: "2026-12-25",
     imagePath: "/images/sent-follow-requests-instagram.webp",
-    imageAlt: "Illustration of sent Instagram follow requests waiting in a purple hourglass.",
+    imageAlt: "Three steps to review sent follow requests using Accounts Center and an Instagram data export.",
     imageWidth: 1280,
     imageHeight: 850,
     youtubeVideoId: "",
