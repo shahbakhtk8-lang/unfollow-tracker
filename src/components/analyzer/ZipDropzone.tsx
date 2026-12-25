@@ -83,7 +83,7 @@ export function ZipDropzone({ onFile, disabled, label, compact }: ZipDropzonePro
           {label ?? "Drop your Instagram export .zip"}
         </p>
         <p className="mt-1 max-w-md text-sm text-muted">
-          Official Meta export · JSON or HTML · Never uploaded to our servers
+          Upload your Instagram ZIP file containing JSON or HTML data.
         </p>
         <button
           type="button"
