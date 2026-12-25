@@ -5,7 +5,7 @@ export function gridMakerJsonLd(): Record<string, unknown> {
   const source = loadArticle("instagram-grid-maker") ?? "";
   const { faqItems } = splitArticleFaq(source);
   const pageUrl = `${SITE_URL}/instagram-grid-maker`;
-  const imageUrl = `${SITE_URL}/images/instagram-grid-maker-featured.jpg`;
+  const imageUrl = `${SITE_URL}/images/instagram-grid-maker-featured.webp`;
 
   return {
     "@context": "https://schema.org",
