@@ -107,7 +107,7 @@ describe("article content", () => {
     expect(source).not.toMatch(/[—–]/);
     const { body, faqHeading, faqItems } = splitArticleFaq(source ?? "");
     expect(faqHeading).toBe("Frequently Asked Questions");
-    expect(faqItems).toHaveLength(4);
+    expect(faqItems).toHaveLength(6);
     expect(faqItems.map((item) => item.question)).toEqual([
       "How long can a pending request stay unaccepted?",
       'What happens when I click "Cancel on Instagram"?',
