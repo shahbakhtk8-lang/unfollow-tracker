@@ -79,10 +79,7 @@ export default function PrivacyPage() {
           This site uses Google AdSense to display advertising. Google and third-party vendors
           use cookies and similar technologies to serve ads based on your visits to this and other
           websites, measure ad performance, and provide personalized or non-personalized ads
-          depending on your consent and region. You can manage ad personalization in Google Ads
-          Settings (https://adssettings.google.com) and learn how Google uses data at
-          https://policies.google.com/technologies/ads and
-          https://policies.google.com/privacy. Optional snapshots, reviewed marks, ignore lists,
+          depending on your consent and region. You can manage ad personalization in Google <a href="https://adssettings.google.com/" className="font-semibold text-primary underline underline-offset-2 hover:text-accent">Ads Settings</a> and learn how Google uses data in its <a href="https://policies.google.com/technologies/ads" className="font-semibold text-primary underline underline-offset-2 hover:text-accent">advertising technologies policy</a> and <a href="https://policies.google.com/privacy" className="font-semibold text-primary underline underline-offset-2 hover:text-accent">privacy policy</a>. Optional snapshots, reviewed marks, ignore lists,
           and font favorites are not cookies: they live in IndexedDB or localStorage on this
           device. YouTube or Apify may set their own cookies if you use those features. ZIP files
           are not uploaded, so there is no server-side auto-deletion of those files.
