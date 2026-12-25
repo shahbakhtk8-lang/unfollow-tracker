@@ -28,7 +28,7 @@ To see sent follow requests on Instagram you can ask for a copy of your account 
 
 ### On a Computer
 
-1. Open [Accounts Center](https://accountscenter.meta.com/) in your web browser and sign in if asked.
+1. Open [Accounts Center](https://accountscenter.instagram.com/) in your web browser and sign in if asked.
 2. Open Your information and permissions and then pick Export your information.
 3. Select Create export and choose your Instagram profile.
 4. Select Export to device.
@@ -91,26 +91,26 @@ Instagram can change its menus and button labels at any time. A step in this gui
 
 ## Frequently Asked Questions
 
-### Can I See All Sent Follow Requests Without Downloading My Data?
+**Can I See All Sent Follow Requests Without Downloading My Data?**
 
 Instagram does not officially document a single menu containing every outgoing request. Checking individual profiles can help when you remember the usernames involved. An account data export may be more useful when you cannot remember everyone you requested to follow.
 
-### Can I Cancel All Sent Follow Requests on Instagram at Once?
+**Can I Cancel All Sent Follow Requests on Instagram at Once?**
 
 An official bulk cancellation method has not been verified. Use your downloaded list as a reference when deciding which requests to withdraw. Complete each cancellation through the relevant Instagram profile.
 
-### Why Is a Sent Follow Request Missing From My Download?
+**Why Is a Sent Follow Request Missing From My Download?**
 
 The status of a request may have changed before your export was created. Your selected export settings can also affect the information included. Compare the downloaded list with the current follow status on the relevant profile.
 
-### Can I See Who Sent Me a Follow Request on Instagram?
+**Can I See Who Sent Me a Follow Request on Instagram?**
 
 Yes. Requests sent to your private account are separate from your outgoing requests. Review the official [Instagram Help Center instructions](https://help.instagram.com/207917546007234) for managing incoming follow requests. These requests are not the same as the outgoing list discussed in this guide.
 
-### Can I Check Sent Follow Requests on a Computer?
+**Can I Check Sent Follow Requests on a Computer?**
 
 Yes. Accounts Center allows you to request your Instagram information through a desktop browser. Once your export is available you can review the relevant files on your computer. The information you receive depends on your selected export options.
 
 ## Final Thoughts
 
-Checking sent follow requests comes down to two methods. To check one account search for it and look at the button on its profile. To review many requests use your downloaded data and read the available list. Neither method cancels anything on its own so you stay in control of each request. You can also use our free [Unfollow Tracker](https://igunfollowed.com/) to check who does not follow you back on Instagram.   Perform a final verification of the corrected article provided with this prompt.
+Checking sent follow requests comes down to two methods. To check one account search for it and look at the button on its profile. To review many requests use your downloaded data and read the available list. Neither method cancels anything on its own so you stay in control of each request. You can also use our free [Unfollow Tracker](https://igunfollowed.com/) to check who does not follow you back on Instagram.
