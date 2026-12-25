@@ -1,3 +1,5 @@
+By Nehrosh Jadoon. Updated December 2026.
+
 ## Followers vs. Following: Choose the Right List First
 
 | Your Question | Where to Look | What This Confirms |
