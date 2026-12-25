@@ -8,7 +8,7 @@ A **single current export** answers “who doesn’t follow me back right now.�
 
 Look for `connections/followers_and_following/`. Analyze reads `following.json` (or `.html`) and `followers_1.json` (plus `followers_2.json` and so on if Instagram split a large list). JSON is easiest. HTML exports from the same Connections category also work.
 
-If those files are missing, request a new export with **Followers and following** selected. The [export guide](/guide) walks through Accounts Center.
+If those files are missing, request a new export with **Followers and following** selected. The [export guide](/guide/) walks through Accounts Center.
 
 ## What you can do on this page
 
@@ -38,7 +38,7 @@ These rows are informal examples, not official Instagram statistics and not a gr
 
 If your daily unfollows are far above the example for your size, look at who is leaving in a two-export comparison rather than treating the table as a diagnosis.
 
-The same ZIP can also list [pending follow requests](/pending-requests) you sent that were never accepted.
+The same ZIP can also list [pending follow requests](/pending-requests/) you sent that were never accepted.
 
 ## Frequently Asked Questions
 
@@ -52,7 +52,7 @@ No. One file shows who does not follow you back in that export. Recent unfollows
 That tab stays empty until you compare two exports or a snapshot plus a newer ZIP. A single upload fills Not back, Mutuals, and Fans instead.
 
 **Can I upload JSON files instead of a ZIP?**
-Yes, if they are the official followers and following files. A full ZIP from Accounts Center is usually simpler.
+No. Upload your Instagram ZIP file containing followers and following data in JSON or HTML format.
 
 **What if the ZIP is huge or fails to parse?**
-Keep the file zipped, do not rename folders inside it, and confirm Followers and following were included. Invalid or unrelated ZIPs show an error on this page. Step-by-step export help is on the [guide](/guide).
+Keep the file zipped, do not rename folders inside it, and confirm Followers and following were included. Invalid or unrelated ZIPs show an error on this page. Step-by-step export help is on the [guide](/guide/).
