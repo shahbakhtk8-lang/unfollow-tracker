@@ -217,7 +217,7 @@ const ROUTES = [
       "Free Instagram grid maker — split one photo into a 3×3 profile grid or a swipeable carousel. Preview the real 3:4 thumbnail crop, then download tiles. No login, no upload.",
     h1: "Instagram Grid Maker",
     summary: "Split one photo into profile-grid or carousel tiles in this browser. The image is not uploaded.",
-    image: `${SITE}/images/instagram-grid-maker-featured.jpg`,
+    image: `${SITE}/images/instagram-grid-maker-featured.webp`,
     imageAlt: "Instagram Grid Maker — split one photo into a 3:4 profile grid or carousel, free, no login",
     imageWidth: "1280",
     imageHeight: "720",

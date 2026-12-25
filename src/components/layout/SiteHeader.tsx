@@ -75,7 +75,7 @@ export function SiteHeader() {
         <nav className="hidden items-center gap-1 md:flex">
           <ToolsDropdown />
           <Link
-            to="/blog"
+            to="/blog/"
             className={cn(
               "rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
               location.pathname === "/blog" && "text-foreground bg-border/40",
@@ -98,7 +98,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <Button asChild size="sm">
-            <Link to="/analyze">Upload ZIP</Link>
+            <Link to="/analyze/">Upload ZIP</Link>
           </Button>
           <SocialLinks />
           <Button
@@ -119,7 +119,7 @@ export function SiteHeader() {
         <nav id="mobile-nav" className="border-t border-border px-4 py-3 md:hidden">
           <ToolsMobileSection onNavigate={() => setOpen(false)} />
           <Link
-            to="/blog"
+            to="/blog/"
             onClick={() => setOpen(false)}
             className={cn(
               "block rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-border/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",

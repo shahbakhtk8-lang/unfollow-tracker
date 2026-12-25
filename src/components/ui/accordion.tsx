@@ -40,7 +40,7 @@ export const AccordionContent = React.forwardRef<
   <AccordionPrimitive.Content
     ref={ref}
     className={cn(
-      "overflow-hidden text-sm data-[state=closed]:animate-none",
+      "overflow-hidden text-sm data-[state=closed]:hidden",
       className,
     )}
     style={{

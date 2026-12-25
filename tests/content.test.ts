@@ -167,7 +167,7 @@ describe("article content", () => {
     expect(markup).toContain("Frequently Asked Questions");
     expect(markup).toContain("How long can a pending request stay unaccepted?");
     expect(markup.match(/aria-expanded="true"/g)?.length).toBe(1);
-    expect(markup.match(/aria-expanded="false"/g)?.length).toBe(3);
+    expect(markup.match(/aria-expanded="false"/g)?.length).toBe(5);
     expect(markup).not.toContain("**How long can a pending request");
     expect(markup).toContain("article-section-card");
     expect(markup).toMatch(
