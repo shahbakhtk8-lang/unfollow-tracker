@@ -14,7 +14,7 @@ describe("tools registry", () => {
   it("lists Pending Requests Checker as live", () => {
     const pending = tools.find((tool) => tool.slug === "pending-requests");
     expect(pending).toMatchObject({
-      href: "/pending-requests",
+      href: "/pending-requests/",
       status: "live",
       name: "Pending Requests Checker",
     });
@@ -23,7 +23,7 @@ describe("tools registry", () => {
   it("registers Instagram Font Generator as live and cross-links with Unfollow Tracker", () => {
     const font = tools.find((tool) => tool.slug === "instagram-font-generator");
     expect(font).toMatchObject({
-      href: "/instagram-font-generator",
+      href: "/instagram-font-generator/",
       status: "live",
       name: "Instagram Font Generator",
       icon: "type",
@@ -54,7 +54,7 @@ describe("tools registry", () => {
   it("registers Threads Unfollow Tracker as live", () => {
     const threads = tools.find((tool) => tool.slug === "threads-unfollow-tracker");
     expect(threads).toMatchObject({
-      href: "/threads-unfollow-tracker",
+      href: "/threads-unfollow-tracker/",
       status: "live",
       name: "Threads Unfollow Tracker",
       icon: "at-sign",
@@ -82,7 +82,7 @@ describe("tools registry", () => {
   it("registers Instagram Grid Maker as live", () => {
     const grid = tools.find((tool) => tool.slug === "instagram-grid-maker");
     expect(grid).toMatchObject({
-      href: "/instagram-grid-maker",
+      href: "/instagram-grid-maker/",
       status: "live",
       name: "Instagram Grid Maker",
       icon: "layout-grid",
@@ -94,7 +94,7 @@ describe("tools registry", () => {
   it("registers Instagram Highlights Viewer as live", () => {
     const highlights = tools.find((tool) => tool.slug === "instagram-highlights-viewer");
     expect(highlights).toMatchObject({
-      href: "/instagram-highlights-viewer",
+      href: "/instagram-highlights-viewer/",
       status: "live",
       name: "Instagram Highlights Viewer",
       icon: "sparkles",
