@@ -10,6 +10,8 @@ Seeing who you requested to follow on Instagram is harder than seeing your follo
 
 ## How to See Sent Follow Requests on Instagram
 
+![Three steps to review sent follow requests using Accounts Center and an Instagram data export](/images/instagram-sent-requests-export.webp)
+
 
 To see sent follow requests on Instagram you can ask for a copy of your account data. Meta handles this through Accounts Center. The [Instagram Help Center](https://help.instagram.com/181231772500920) explains how to export your information. Pick the path below that matches your device.
 
