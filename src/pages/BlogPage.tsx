@@ -53,7 +53,7 @@ export default function BlogPage() {
                   />
                   <div className="space-y-2 p-5 sm:p-6">
                     <time className="text-xs text-muted" dateTime={post.publishedAt}>
-                      {publishedLabel}
+                      {publishedLabel} · By Nehrosh Jadoon
                     </time>
                     <h2 className="font-display text-xl font-bold text-foreground group-hover:text-primary">
                       {post.title}

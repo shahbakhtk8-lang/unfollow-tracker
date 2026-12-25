@@ -44,7 +44,7 @@ export default function ContactPage() {
         </p>
         <p className="mt-2 text-muted">
           If you&apos;re reporting a bug, it helps to include what browser you&apos;re using and
-          what happened — screenshots are welcome.
+          what happened, the page URL, and steps to reproduce it — screenshots are welcome. Please do not send your Instagram password or private export files.
         </p>
       </section>
     </article>
