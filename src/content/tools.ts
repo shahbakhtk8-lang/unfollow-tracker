@@ -35,7 +35,7 @@ export const tools: ToolEntry[] = [
     name: "Pending Requests Checker",
     shortDescription:
       "See which follow requests you sent are still waiting — even from years ago.",
-    href: "/pending-requests",
+    href: "/pending-requests/",
     status: "live",
     icon: "users",
   },
@@ -44,7 +44,7 @@ export const tools: ToolEntry[] = [
     name: "Instagram Font Generator",
     shortDescription:
       "Style bio, display name, or caption text with Unicode lettering — free, in your browser.",
-    href: "/instagram-font-generator",
+    href: "/instagram-font-generator/",
     status: "live",
     icon: "type",
   },
@@ -53,7 +53,7 @@ export const tools: ToolEntry[] = [
     name: "Instagram Highlights Viewer",
     shortDescription:
       "View public Instagram Highlights by username — browse covers, stories, and download photos. No Instagram login.",
-    href: "/instagram-highlights-viewer",
+    href: "/instagram-highlights-viewer/",
     status: "live",
     icon: "sparkles",
   },
@@ -62,7 +62,7 @@ export const tools: ToolEntry[] = [
     name: "Instagram Grid Maker",
     shortDescription:
       "Split one photo into a profile grid or carousel — crop, preview 3:4 thumbnails, download tiles in your browser.",
-    href: "/instagram-grid-maker",
+    href: "/instagram-grid-maker/",
     status: "live",
     icon: "layout-grid",
   },
@@ -71,7 +71,7 @@ export const tools: ToolEntry[] = [
     name: "Threads Unfollow Tracker",
     shortDescription:
       "See who doesn’t follow you back on Threads from your official Meta export — local ZIP analysis, no login.",
-    href: "/threads-unfollow-tracker",
+    href: "/threads-unfollow-tracker/",
     status: "live",
     icon: "at-sign",
   },
@@ -89,7 +89,7 @@ export const tools: ToolEntry[] = [
   //   slug: "example-tool-three",
   //   name: "Example Tool Three",
   //   shortDescription: "Short description for the third tool.",
-  //   href: "/example-three",
+  //   href: "/example-three/",
   //   status: "coming-soon",
   //   icon: "file-text",
   // },
@@ -98,7 +98,7 @@ export const tools: ToolEntry[] = [
   //   slug: "example-tool-four",
   //   name: "Example Tool Four",
   //   shortDescription: "Short description for the fourth tool.",
-  //   href: "/example-four",
+  //   href: "/example-four/",
   //   status: "coming-soon",
   //   icon: "sparkles",
   // },
