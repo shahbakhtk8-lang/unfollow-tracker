@@ -179,6 +179,6 @@ describe("instagram-grid-maker article", () => {
     expect(entities.map((item) => item.name)).toEqual(expectedFaqs);
     expect(entities[2]?.acceptedAnswer.text).toMatch(/nothing is sent to a server/i);
     const app = graph.find((node) => node["@type"] === "SoftwareApplication");
-    expect(app?.image).toBe("https://igunfollowed.com/images/instagram-grid-maker-featured.jpg");
+    expect(app?.image).toBe("https://igunfollowed.com/images/instagram-grid-maker-featured.webp");
   });
 });
