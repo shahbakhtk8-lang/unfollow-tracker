@@ -25,7 +25,7 @@ const ROUTES = [
     path: "/analyze",
     title: "Analyze Instagram Export — Unfollow Tracker",
     description:
-      "Upload an Instagram ZIP or JSON export to list accounts that do not follow you back. Compare two exports to see who left. Processing stays in your browser.",
+      "Upload your Instagram ZIP file containing JSON or HTML data to list accounts that do not follow you back. Compare two exports to see who left. Processing stays in your browser.",
     h1: "Analyze your export",
     summary:
       "One export shows who does not follow you back. Comparing two exports is required to see who unfollowed since last time.",
