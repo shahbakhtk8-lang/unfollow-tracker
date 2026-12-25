@@ -26,7 +26,7 @@ export default function TermsPage() {
         Highlights for a username you type; that lookup goes through our server API and a third-party
         provider. The tools display information for your review; any follow or unfollow actions must
         be performed by you in the official Instagram app. Details on how we handle data are in our{" "}
-        <Link to="/privacy" className={linkClass}>
+        <Link to="/privacy/" className={linkClass}>
           Privacy Policy
         </Link>
         .
@@ -36,7 +36,7 @@ export default function TermsPage() {
       <p className="mt-2 text-muted">
         Unfollow Tracker is not affiliated with, endorsed by, or sponsored by Meta Platforms, Inc.
         or Instagram. The same point is stated in our{" "}
-        <Link to="/disclaimer" className={linkClass}>
+        <Link to="/disclaimer/" className={linkClass}>
           Disclaimer
         </Link>
         .
@@ -60,7 +60,7 @@ export default function TermsPage() {
         The service is provided &quot;as is&quot; without warranties. We are not liable for decisions
         you make based on displayed lists or for any account actions taken on Instagram. See our
         full{" "}
-        <Link to="/disclaimer" className={linkClass}>
+        <Link to="/disclaimer/" className={linkClass}>
           Disclaimer
         </Link>{" "}
         for more on independence and accuracy limits.

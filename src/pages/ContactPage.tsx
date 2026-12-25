@@ -18,7 +18,7 @@ export default function ContactPage() {
       <p className="text-muted">
         Have a question, found a bug, or have feedback? We&apos;d like to hear from you. For
         background on the project, see{" "}
-        <Link to="/about" className={linkClass}>
+        <Link to="/about/" className={linkClass}>
           About Unfollow Tracker
         </Link>
         .
@@ -37,7 +37,7 @@ export default function ContactPage() {
         <p className="mt-2 text-muted">
           We read every message, though response times may vary since this is an independently run
           tool. Privacy questions are also covered in our{" "}
-          <Link to="/privacy" className={linkClass}>
+          <Link to="/privacy/" className={linkClass}>
             Privacy Policy
           </Link>
           .
