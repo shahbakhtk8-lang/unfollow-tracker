@@ -1,80 +1,16 @@
 import { Link } from "react-router-dom";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { SITE_URL } from "@/content/seo";
-
 export default function AboutPage() {
-  useDocumentMeta({
-    title: "About — Unfollow Tracker",
-    description:
-      "Why Unfollow Tracker exists: private, password-free Instagram unfollow checks from your official export.",
-    canonical: `${SITE_URL}/about/`,
-  });
-
-  return (
-    <article className="mx-auto max-w-3xl space-y-6 px-4 py-12 text-sm leading-relaxed sm:px-6 sm:py-16">
-      <h1 className="font-display text-4xl font-bold">About Unfollow Tracker</h1>
-      <p className="text-muted">
-        Unfollow Tracker is a small, independent tool built to answer one simple question: who
-        doesn&apos;t follow you back on Instagram — without ever asking for your password. Instagram
-        ZIP and JSON exports are read in your browser. The Highlights Viewer is a separate tool that
-        looks up a public username through our API.
-      </p>
-
-      <section>
-        <h2 className="font-display text-xl font-bold">Why we built this</h2>
-        <p className="mt-2 text-muted">
-          Instagram doesn&apos;t tell you when someone unfollows you, and third-party apps that
-          promise to show you usually ask for your login credentials, which puts your account at
-          risk. We wanted a tool that uses only the official data export Instagram already gives
-          you, and does all the analysis on your own device.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="font-display text-xl font-bold">Private local analysis</h2>
-        <p className="mt-2 text-muted">
-          You request your official data export from Instagram, choose the ZIP or JSON here, and
-          reading the file, comparing followers and following, and showing results happens in your
-          browser. That export is not uploaded to our servers. Other tools on this site work
-          differently: Highlights lookups go through our API. You can read the full details in our{" "}
-          <Link
-            to="/privacy"
-            className="font-semibold text-primary underline underline-offset-2 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-          >
-            Privacy Policy
-          </Link>
-          .
-        </p>
-      </section>
-
-      <section>
-        <h2 className="font-display text-xl font-bold">Who&apos;s behind it</h2>
-        <p className="mt-2 text-muted">
-          Unfollow Tracker is built and maintained independently. It isn&apos;t affiliated with,
-          endorsed by, or sponsored by Instagram or Meta — see our{" "}
-          <Link
-            to="/disclaimer"
-            className="font-semibold text-primary underline underline-offset-2 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-          >
-            Disclaimer
-          </Link>{" "}
-          for the formal statement.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="font-display text-xl font-bold">Questions or feedback?</h2>
-        <p className="mt-2 text-muted">
-          Reach out any time — see our{" "}
-          <Link
-            to="/contact"
-            className="font-semibold text-primary underline underline-offset-2 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-          >
-            Contact page
-          </Link>
-          .
-        </p>
-      </section>
-    </article>
-  );
-}
+  useDocumentMeta({ title: "About IGUnfollowed — Who Built This Instagram Tool", description: "Meet the founder behind IGUnfollowed and learn why this Instagram tool reads your own data export instead of asking for your password.", canonical: `${SITE_URL}/about/` });
+  return (<article className="mx-auto max-w-3xl space-y-6 px-4 py-12 text-sm leading-relaxed sm:px-6 sm:py-16">
+      <h1 className="font-display text-4xl font-bold">About IGUnfollowed</h1>
+      <section><h2 className="font-display text-xl font-bold">Why We Built IGUnfollowed</h2><p className="mt-2 text-muted">Instagram does not notify you when someone unfollows you. Some third-party tracking tools ask for your Instagram login details. Sharing these details can put your account at risk. IGUnfollowed offers an alternative by reading your official Instagram data export directly in your browser.</p></section>
+      <section><h2 className="font-display text-xl font-bold">What Our Tools Do</h2><p className="mt-2 text-muted">IGUnfollowed reads the official data export Instagram already gives you. Upload your followers and following files and the tool compares them on your own device. A single export shows who does not follow you back based on the information in that file. Comparing two exports from different dates shows which accounts are missing from your newer followers list. Username changes and account removal can also affect these results. Incomplete exports may lead to inaccurate comparisons. The same Instagram export can also show pending follow requests when the relevant data is included. One tool works differently. The Instagram Highlights Viewer uses an API to look up public Instagram usernames.</p></section>
+      <section><h2 className="font-display text-xl font-bold">How We Protect Your Privacy</h2><p className="mt-2 text-muted">Your Instagram ZIP or JSON file is processed inside your own browser. It is not uploaded to our servers. Saved snapshots remain in your browser storage until you delete them or clear your site data.</p></section>
+      <section><h2 className="font-display text-xl font-bold">Meet Our Founder</h2><p className="mt-2 text-muted">IGUnfollowed was founded by Nehrosh Jadoon. He personally tested the official Instagram data export process using both JSON and HTML formats. Both formats passed his practical testing.</p></section>
+      <section><h2 className="font-display text-xl font-bold">Our Editorial Approach</h2><p className="mt-2 text-muted">Our goal is to publish practical guides that help people understand and use Instagram tools. We aim to use official Instagram Help Center documentation wherever relevant. We distinguish confirmed information from estimates and explain important tool limitations.</p></section>
+      <section><h2 className="font-display text-xl font-bold">Independence and Transparency</h2><p className="mt-2 text-muted">IGUnfollowed is an independent website. It is not affiliated with or endorsed by Instagram or Meta.</p></section>
+      <section><h2 className="font-display text-xl font-bold">Contact Us</h2><p className="mt-2 text-muted">Have a question about one of our tools? We welcome feedback and bug reports. Email postmaster@igunfollowed.com.</p></section>
+      <p className="text-muted">Explore our <Link to="/">homepage</Link>, <Link to="/guide/">export guide</Link> and <Link to="/blog/">blog</Link>. Read our <Link to="/privacy/">Privacy Policy</Link>, <Link to="/disclaimer/">Disclaimer</Link> and <Link to="/contact/">Contact page</Link>.</p>
+    </article>); }
