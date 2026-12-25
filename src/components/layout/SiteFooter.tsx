@@ -13,43 +13,43 @@ export function SiteFooter() {
         </div>
         <nav className="flex flex-wrap gap-4 text-sm font-medium text-muted">
           <Link
-            to="/about"
+            to="/about/"
             className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             About
           </Link>
           <Link
-            to="/guide"
+            to="/guide/"
             className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Export guide
           </Link>
           <Link
-            to="/privacy"
+            to="/privacy/"
             className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Privacy
           </Link>
           <Link
-            to="/disclaimer"
+            to="/disclaimer/"
             className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Disclaimer
           </Link>
           <Link
-            to="/terms"
+            to="/terms/"
             className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Terms
           </Link>
           <Link
-            to="/contact"
+            to="/contact/"
             className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Contact
           </Link>
           <Link
-            to="/analyze"
+            to="/analyze/"
             className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Analyze
