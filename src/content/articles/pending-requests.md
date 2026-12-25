@@ -11,6 +11,8 @@ The [Instagram Font Generator](/instagram-font-generator/) and Instagram Highlig
 A follow request can remain pending until it is accepted, declined or withdrawn. Your export cannot tell you why someone has not responded. When request dates are available, our tool helps you identify older requests by sorting them by date.
 ## How to Act on Your Pending Requests
 Review your pending requests and decide which ones you want to withdraw. The Cancel on Instagram link opens the corresponding Instagram profile. You must withdraw the request yourself if it is still pending. Our tool does not perform any actions on your Instagram account.
+For the full step by step guide, read [how to see sent follow requests on Instagram](/blog/see-sent-follow-requests-instagram/).
+
 ## Frequently Asked Questions
 
 **How long can a pending request stay unaccepted?**
