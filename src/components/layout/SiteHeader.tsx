@@ -6,8 +6,8 @@ import { ToolsDropdown, ToolsMobileSection } from "@/components/layout/ToolsNav"
 import { cn } from "@/lib/utils";
 
 const links = [
-  { to: "/guide", label: "Export guide" },
-  { to: "/analyze", label: "Analyze" },
+  { to: "/guide/", label: "Export guide" },
+  { to: "/analyze/", label: "Analyze" },
 ];
 
 const socialLinks = [

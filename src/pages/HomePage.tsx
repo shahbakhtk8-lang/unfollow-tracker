@@ -211,7 +211,7 @@ export default function HomePage() {
           </div>
 
           <div>
-            <ZipDropzone onFile={(f) => void goAnalyzeWithFile(f)} label="Drop ZIP here to analyze" />
+            <ZipDropzone onFile={(f) => void goAnalyzeWithFile(f)} label="Drop your Instagram ZIP file here" />
           </div>
         </div>
         <figure className="mx-auto mt-16 max-w-6xl">
