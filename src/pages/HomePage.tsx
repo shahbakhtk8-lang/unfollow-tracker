@@ -70,7 +70,7 @@ const features = [
   {
     icon: Layers,
     title: "ZIP export (JSON or HTML inside)",
-    desc: "Upload a full Instagram ZIP or the official followers and following JSON files. There is no username lookup for unfollow checks.",
+    desc: "Upload your Instagram ZIP file containing followers and following data in JSON or HTML format. There is no username lookup for unfollow checks.",
   },
   {
     icon: Monitor,
