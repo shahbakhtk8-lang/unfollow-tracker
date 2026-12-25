@@ -34,7 +34,7 @@ import {
 const META_TITLE = "Instagram Grid Maker: Split Photos for Profile & Carousel";
 const META_DESCRIPTION =
   "Free Instagram grid maker — split one photo into a 3×3 profile grid or a swipeable carousel. Preview the real 3:4 thumbnail crop, then download tiles. No login, no upload.";
-const FEATURED_IMAGE_PATH = "/images/instagram-grid-maker-featured.jpg";
+const FEATURED_IMAGE_PATH = "/images/instagram-grid-maker-featured.webp";
 const FEATURED_IMAGE_ALT =
   "Instagram Grid Maker — split one photo into a 3:4 profile grid or carousel, free, no login";
 const FEATURED_IMAGE_WIDTH = 1280;

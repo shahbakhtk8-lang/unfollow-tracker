@@ -502,7 +502,7 @@ function AnalyzePage() {
           Analyze your export
         </h1>
         <p className="mt-2 max-w-2xl text-muted">
-          Upload your official Instagram ZIP or JSON. Processing runs in a background worker on your
+          Upload your official Instagram ZIP (JSON or HTML inside). Processing runs in a background worker on your
           device. One export lists who does not follow you back. Comparing two exports is required
           to see who left since last time. Need the file first? Follow the{" "}
           <Link

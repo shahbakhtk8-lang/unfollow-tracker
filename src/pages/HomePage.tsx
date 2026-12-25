@@ -55,7 +55,7 @@ const features = [
   {
     icon: Zap,
     title: "Fast results",
-    desc: "After you choose a ZIP or JSON export, a background worker on this device reads the lists so you can review them here.",
+    desc: "After you choose a ZIP export (JSON or HTML inside), a background worker on this device reads the lists so you can review them here.",
   },
   {
     icon: TrendingUp,
@@ -69,7 +69,7 @@ const features = [
   },
   {
     icon: Layers,
-    title: "ZIP or JSON export",
+    title: "ZIP export (JSON or HTML inside)",
     desc: "Upload a full Instagram ZIP or the official followers and following JSON files. There is no username lookup for unfollow checks.",
   },
   {
