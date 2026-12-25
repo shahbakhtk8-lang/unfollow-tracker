@@ -94,6 +94,20 @@ const ROUTES = [
     summary: "Guides on Instagram exports, recent followers, and private unfollow checks.",
   },
   {
+    path: "/blog/see-sent-follow-requests-instagram",
+    title: "How to See Sent Follow Requests on Instagram",
+    description:
+      "Learn how to see sent follow requests on Instagram using your phone or computer. Check pending requests and cancel them without sharing your password.",
+    h1: "How to See Sent Follow Requests on Instagram",
+    summary:
+      "See sent follow requests on Instagram using your official data export and cancel them without sharing your password.",
+    image: `${SITE}/images/sent-follow-requests-instagram.webp`,
+    imageAlt: "Illustration of sent Instagram follow requests waiting in a purple hourglass.",
+    imageWidth: "1280",
+    imageHeight: "850",
+    imageType: "image/webp",
+  },
+  {
     path: "/blog/ghost-followers-instagram",
     title: "Ghost Followers on Instagram: How to Find and Remove Them",
     description:
@@ -254,14 +268,6 @@ function canonicalFor(route) {
   return `${SITE}${route.path}/`;
 }
 
-function breadcrumb(route, canonical) {
-  if (route.path === "/") return "";
-  const name = route.h1 || route.title;
-  const items = [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }];
-  if (route.path.startsWith("/blog/")) items.push({ "@type": "ListItem", position: 2, name: "Blog", item: SITE + "/blog/" });
-  items.push({ "@type": "ListItem", position: items.length + 1, name, item: canonical });
-  return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items })}</script>`;
-}
 function applyMeta(html, route) {
   const canonical = canonicalFor(route);
   const title = escapeHtml(route.title);
@@ -285,14 +291,13 @@ function applyMeta(html, route) {
   if (out.includes('rel="canonical"')) {
     out = out.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${canonical}" />`);
   } else {
-    out = out.replace("</head>", `    ${extra}\n    ${breadcrumb(route, canonical)}\n  </head>`);
+    out = out.replace("</head>", `    ${extra}\n  </head>`);
   }
   if (!out.includes('property="og:url"')) {
     out = out.replace("</head>", `    <meta property="og:url" content="${canonical}" />\n  </head>`);
   } else {
     out = out.replace(/(property="og:url"\s+content=")[^"]*(")/, `$1${canonical}$2`);
   }
-  if (!out.includes("BreadcrumbList")) { out = out.replace("</head>", `    ${breadcrumb(route, canonical)}\n  </head>`); }
   if (!out.includes("<noscript>")) {
     out = out.replace("<div id=\"root\"></div>", `<div id="root"></div>\n    <noscript><h1>${escapeHtml(route.h1)}</h1><p>${escapeHtml(route.summary)}</p></noscript>`);
   }
