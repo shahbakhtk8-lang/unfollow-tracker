@@ -20,6 +20,20 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "see-sent-follow-requests-instagram",
+    title: "How to See Sent Follow Requests on Instagram",
+    metaTitle: "How to See Sent Follow Requests on Instagram",
+    metaDescription:
+      "Learn how to see sent follow requests on Instagram using your phone or computer. Check pending requests and cancel them without sharing your password.",
+    publishedAt: "2026-12-25",
+    imagePath: "/images/sent-follow-requests-instagram.webp",
+    imageAlt: "Illustration of sent Instagram follow requests waiting in a purple hourglass.",
+    imageWidth: 1280,
+    imageHeight: 850,
+    youtubeVideoId: "",
+    youtubeTitle: "",
+  },
+  {
     slug: "ghost-followers-instagram",
     title: "Ghost Followers on Instagram: How to Find and Remove Them",
     metaTitle: "Ghost Followers on Instagram: How to Find and Remove Them",
