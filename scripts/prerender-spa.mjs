@@ -124,6 +124,12 @@ const ROUTES = [
     lead: "Email postmaster@igunfollowed.com for questions or bug reports.",
   },
   {
+    path: "/blog/see-sent-follow-requests-instagram",
+    waitFor: "Sent Follow Requests",
+    h1: "How to See Sent Follow Requests on Instagram",
+    lead: "Learn how to see sent follow requests on Instagram using your phone or computer. Check pending requests and cancel them without sharing your password.",
+  },
+  {
     path: "/blog/ghost-followers-instagram",
     waitFor: "Ghost Followers",
     h1: "Ghost Followers on Instagram: How to Find and Remove Them",
