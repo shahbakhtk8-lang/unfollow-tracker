@@ -4,15 +4,15 @@ import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { SITE_URL } from "@/content/seo";
 
 const steps = [
-  "Open Meta Accounts Center (Instagram app → Settings → Accounts Center, or accounts.center.meta.com).",
+  "Open Meta Accounts Center (Instagram app → Settings → Accounts Center, or accountscenter.instagram.com).",
   'Go to "Your information and permissions" → "Export your information".',
   'Choose "Export to device" and select your Instagram profile.',
   'Under customize information: clear all, then check ONLY "Followers and following" under Connections.',
   'Set date range to "All time".',
   'Choose format JSON (recommended) or HTML — both work with Unfollow Tracker.',
-  'Tap "Start export" and wait for the email (usually 5–30 minutes).',
+  'Tap "Start export" and wait for Instagram to prepare your download. Preparation time may vary.',
   "Download the ZIP from Accounts Center when ready — do not rename or unzip.",
-  "Upload the .zip file on Unfollow Tracker Analyze page.",
+  "Upload the original ZIP file without extracting it on the Unfollow Tracker Analyze page.",
 ];
 
 export default function GuidePage() {
@@ -32,7 +32,7 @@ export default function GuidePage() {
         This page is only about requesting your official Instagram information. After you have the
         ZIP, upload it on{" "}
         <Link
-          to="/analyze"
+          to="/analyze/"
           className="font-semibold text-primary underline underline-offset-2 hover:text-accent"
         >
           Analyze
@@ -87,14 +87,14 @@ export default function GuidePage() {
           <code className="rounded bg-border/50 px-1.5 py-0.5 text-xs">pending_follow_requests</code>{" "}
           from the same Connections export. Request that category once, then use{" "}
           <Link
-            to="/analyze"
+            to="/analyze/"
             className="font-semibold text-primary underline underline-offset-2 hover:text-accent"
           >
             Analyze
           </Link>{" "}
           or{" "}
           <Link
-            to="/pending-requests"
+            to="/pending-requests/"
             className="font-semibold text-primary underline underline-offset-2 hover:text-accent"
           >
             pending requests
@@ -114,7 +114,7 @@ export default function GuidePage() {
             </dd>
           </div>
           <div>
-            <dt className="font-semibold">Instagram emailed HTML instead of JSON</dt>
+            <dt className="font-semibold">I downloaded HTML instead of JSON</dt>
             <dd className="mt-1 text-muted">
               HTML from the same category still works. JSON is recommended because it is simpler to
               parse. You can request another export and pick JSON.
@@ -158,7 +158,7 @@ export default function GuidePage() {
 
       <div className="mt-10 flex flex-wrap gap-3">
         <Button asChild size="lg">
-          <Link to="/analyze">Upload my ZIP</Link>
+          <Link to="/analyze/">Upload my ZIP</Link>
         </Button>
         <Button asChild variant="secondary" size="lg">
           <a
