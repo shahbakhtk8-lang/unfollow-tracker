@@ -153,8 +153,7 @@ describe("instagram-grid-maker article", () => {
     "Why does my photo look cropped or soft?",
     "How do I download the tiles on my phone?",
     "Can I split one image into a seamless Instagram carousel?",
-    "Does posting a grid affect my reach or the algorithm?",
-    "Can I use this tool for Highlight covers or Reels cover images too?",
+    "Does posting a grid affect my reach?",
     "What happens to my grid if Instagram changes the crop ratio again?",
   ];
 

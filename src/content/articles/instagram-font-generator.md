@@ -43,7 +43,7 @@ Yes. The generator is completely free, with no login, no signup and no hidden ch
 
 **Can fancy fonts affect my searchability?**
 
-They can. Instagram search matches the characters you type, and styled letters are different characters from normal ones, so a fully styled display name may not show up when people search for your plain name. Your @username can't use styled letters at all, so keep it simple and save the styling for your bio, captions and comments. Styled #hashtags and @mentions may also fail to match the normal tag or account, which is why this tool keeps them plain by default.
+Styled Unicode letters are different characters from ordinary letters. This may make a fully styled display name harder to find through search. Keep important names and searchable information in plain text. Use decorative lettering for short accents and test your hashtags and mentions after pasting them into Instagram.
 
 **Do Instagram fonts work on every device?**
 
@@ -55,7 +55,7 @@ Often, yes. They are standard Unicode text, so many apps and websites will displ
 
 **Are these real fonts?**
 
-No. They are Unicode symbols, not font files. Nothing is installed, and they don't change how Instagram's own text looks.
+No. These styles use Unicode characters rather than installable font files. You can copy and paste them into supported text fields. They do not change Instagram\'s interface font.
 
 **Is my text saved or sent anywhere?**
 

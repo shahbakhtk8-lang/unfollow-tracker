@@ -1,14 +1,12 @@
 # Why Your Instagram Grid Matters
 
-Your profile grid is often the first thing a new visitor sees before they decide to follow you. If someone taps your name from a comment or a tagged post, your grid is what they judge in the first two or three seconds. A messy or random looking grid can quietly cost you followers that you never even know about. If you want to see who actually unfollowed you, the [Unfollow Tracker](/) answers that from your official export, without an Instagram login.
+Your Instagram profile grid brings your individual posts together in one place. A planned layout can help create a consistent visual appearance across your profile. You can use a connected image for a campaign, artwork or announcement. The [Unfollow Tracker](/) is a separate tool for checking follower data from your official export.
 
-This is exactly why so many creators and brands spend time planning their feed instead of just posting whatever comes next. A grid that feels put together signals that the account is active and cared for. It does not need to be fancy, it just needs to look intentional.
+A connected grid requires more planning than individual posts. New posts and pinned posts can change how the image appears on your profile. Consider using a carousel if you want the image to remain together in one post.
 
-## The 2025 to 2026 Crop Change
+## Understanding Instagram Profile Cropping
 
-Instagram changed how profile thumbnails are shown a while back. Your grid now displays at a 3:4 ratio instead of the old square 1:1. The full post still opens at 4:5 when someone taps on it, so the thumbnail and the full image are not quite the same shape anymore.
-
-This trips up a lot of people when they plan a grid, because they assume the square crop they see while uploading is the final look. If you are cropping a photo to fit a grid, always check how it looks in the thumbnail view and not just in the post preview.
+Instagram may display profile thumbnails differently from full posts. Our Grid Maker includes a 3:4 thumbnail preview to help you plan your layout. You can also choose square or portrait tile dimensions. Check Instagram's own preview before publishing because the displayed crop may vary.
 
 ## How to Use the Instagram Grid Maker
 
@@ -32,7 +30,7 @@ Each layout keeps the standard three column width of an Instagram profile, you a
 A profile grid spreads one image across separate posts on your profile. Instagram shows posts newest first, so the bottom right tile has to be published first and the top left tile goes up last. Because of this, a pinned post or anything you post afterward can shift the layout and break the picture.
 
 ### Carousel
-A carousel keeps every piece inside a single swipeable post instead of spreading them across your profile. You can use 2 to 10 slides, and all of them should use the same tile shape for a clean look. Since it is one post, there is no risk of the order breaking later.
+A carousel keeps the pieces of your image together in one swipeable post. Our Grid Maker supports between 2 and 10 carousel slides. Choose one tile shape and upload the exported slides in their intended order.
 
 ## Popular Grid Styles You Can Create
 
@@ -63,14 +61,14 @@ Keep in mind that Instagram can still crop your thumbnail a little differently f
 
 ## Posting Order: How Not to Break the Grid
 
-Instagram always shows the newest post first, so a grid has to be posted in reverse. The bottom right tile is uploaded first, and you work your way up to the top left tile, which goes up last. If you picture your grid as a 3x3 box, tile 9 goes up before tile 1.
+For a profile grid, publish tile_01 first and continue in ascending filename order. The bottom-right tile is published first and the top-left tile is published last. Do not confuse the position of a tile in the finished grid with its downloaded filename.
 
 ### Common Mistakes
 - Posting the tiles in the wrong order, which scrambles the final picture
 - Re-cropping or editing one tile after the rest are already posted
 - Letting a pinned post or a new unrelated post land in the middle of the sequence
 
-Any one of these can shift the whole layout, and once a few posts go up afterward, there is no way to fix it without deleting and reposting.
+New posts and pinned posts can change how a connected grid appears. Review your posting sequence and available Instagram profile controls before making changes. In some cases you may need to adjust or recreate the layout.
 
 ## Choosing the Right Photo
 
@@ -84,7 +82,7 @@ A carousel is the safer option if you are not planning to be careful with your f
 ## How to Post the Tiles on Your Phone
 - Download the ZIP file and extract it using your phone's Files app or Downloads folder.
 - Open Instagram and start a new post.
-- Select the tiles in the correct numerical order, starting from the highest number for a profile grid.
+- For a profile grid, publish tile_01 first and continue in ascending filename order.
 - Add your caption. Many people use the same caption on every tile, while others only write one on the first post and leave the rest blank. If you want that first caption to stand out, you can style the text with the [Instagram font generator](/instagram-font-generator) and paste it in.
 
 ## Frequently Asked Questions
@@ -113,11 +111,8 @@ Tap Create My Tiles, then Download All as ZIP, and extract it from your Files ap
 **Can I split one image into a seamless Instagram carousel?**
 Yes. Pick Carousel, choose 2 to 10 slides, and keep one tile shape across all of them.
 
-**Does posting a grid affect my reach or the algorithm?**
-No. Reach depends on saves, shares, and watch time, not on whether your grid lines up.
-
-**Can I use this tool for Highlight covers or Reels cover images too?**
-Yes, just crop a single image to the right size instead of splitting it into a grid.
+**Does posting a grid affect my reach?**
+A connected grid is primarily a visual layout choice. It does not guarantee higher reach or engagement. Focus on creating useful content and choosing a layout that suits your profile.
 
 **What happens to my grid if Instagram changes the crop ratio again?**
 Your tiles will still line up with each other. Only the thumbnail display might shift slightly, so it is worth checking your profile after any major Instagram update.
