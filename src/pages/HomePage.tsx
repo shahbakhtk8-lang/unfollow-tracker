@@ -99,23 +99,6 @@ const benefits = [
   "Need the file first? Follow the export guide, then upload it on Analyze.",
 ];
 
-const healthRanges = [
-  {
-    size: "Followers under 1k",
-    unfollows: "1 – 2 per day",
-    followBack: "10% – 20%",
-  },
-  {
-    size: "Followers 5k – 10k",
-    unfollows: "3 – 4 per day",
-    followBack: "15% – 25%",
-  },
-  {
-    size: "Followers 10k – 50k",
-    unfollows: "5 – 10 per day",
-    followBack: "20% – 30%",
-  },
-];
 
 export default function HomePage() {
   const jsonLd = useMemo(() => buildHomeJsonLd(), []);
@@ -307,58 +290,14 @@ export default function HomePage() {
           <Card className="mt-10 border-border/80 bg-card/90">
             <CardContent className="p-6 sm:p-8">
               <p className="text-sm leading-relaxed text-muted">
-                On May 7, 2026, Instagram removed millions of bot and inactive accounts, so many
-                users saw their follower count drop. Meta said the accounts that got banned or
-                penalized were mostly fake or unused. A lower number is not always bad, because bots
-                don&apos;t like, comment or share, and your real audience now makes up a bigger
-                share. Real people can still unfollow you, and Instagram won&apos;t name them. One
-                Igunfollowed export shows who does not follow you back in that file. Comparing two
-                exports shows who disappeared from your followers list between those dates.
+                A drop in your follower count can have more than one cause. Instagram does not notify you when someone unfollows you. One IGUnfollowed export shows who does not follow you back based on the information in that file. Comparing two exports from different dates shows which accounts are missing from your newer followers list. Account removal and username changes can also affect these results.
               </p>
             </CardContent>
           </Card>
         </div>
       </section>
 
-      <section className="border-t border-border/80 bg-card/30 px-4 py-20 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="font-display text-center text-3xl font-bold">
-            Instagram Follower Health Ranges
-          </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-center text-muted">
-            These rows are informal illustrations, not official Instagram statistics and not a
-            growth forecast. After you have real counts from your own export, use them only as a
-            rough sense of scale.
-          </p>
-          <div className="article-prose mx-auto mt-10" style={{ maxWidth: "72rem" }}>
-            <div className="article-table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Account size</th>
-                    <th scope="col">Informal daily unfollow example</th>
-                    <th scope="col">Informal follow-back example</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {healthRanges.map((row) => (
-                    <tr key={row.size}>
-                      <td>{row.size}</td>
-                      <td>{row.unfollows}</td>
-                      <td>{row.followBack}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-muted">
-            How to read it: if your daily unfollows are close to the example for your account size,
-            that is only a rough comparison. If they are much higher, look at who is leaving in a
-            two-export comparison rather than treating this table as a diagnosis.
-          </p>
-        </div>
-      </section>
+      
 
       <section className="border-t border-border px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-2xl">
@@ -371,17 +310,6 @@ export default function HomePage() {
               </AccordionItem>
             ))}
           </Accordion>
-        </div>
-      </section>
-      <section className="border-t border-border px-4 py-16 sm:px-6">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="font-display text-center text-2xl font-bold">Instagram Guides</h2>
-          <ul className="mt-8 space-y-3 text-center">
-            <li><Link to="/blog/who-doesnt-follow-back-instagram/">Who doesn't follow me back on Instagram</Link></li>
-            <li><Link to="/blog/ghost-followers-instagram/">How to find and remove ghost followers</Link></li>
-            <li><Link to="/blog/recent-followers/">How to see recent followers on Instagram</Link></li>
-            <li><Link to="/blog/does-instagram-notify-when-you-unfollow/">Does Instagram notify when you unfollow someone</Link></li>
-          </ul>
         </div>
       </section>
       </div>

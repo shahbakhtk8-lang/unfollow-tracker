@@ -38,7 +38,7 @@ export const homeFaqs = [
   {
     question: "Difference between unfollowers and users who don't follow you back",
     answer:
-      '"Not following back" means you follow an account that isn\'t on your followers list and may never have followed you, while an unfollower is someone who was on your older list but is missing from your newer one.',
+      '"Not following back" means you follow someone who is not on your followers list in the current export. Comparing two exports identifies accounts that appeared in an older followers list but are missing from a newer one. Read our guide on who does not follow you back on Instagram for more information.',
   },
   {
     question: "Can I see who blocked me on Instagram?",
