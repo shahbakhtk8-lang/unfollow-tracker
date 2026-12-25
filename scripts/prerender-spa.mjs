@@ -67,7 +67,7 @@ const ROUTES = [
     path: "/analyze",
     waitFor: "Analyze",
     h1: "Analyze your export",
-    lead: "Upload an Instagram ZIP or JSON export to list accounts that do not follow you back. Compare two exports to see who left. Processing stays in your browser.",
+    lead: "Upload your Instagram ZIP file containing JSON or HTML data to list accounts that do not follow you back. Compare two exports to see who left. Processing stays in your browser.",
   },
   {
     path: "/instagram-grid-maker",
