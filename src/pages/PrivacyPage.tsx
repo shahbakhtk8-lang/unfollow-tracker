@@ -13,13 +13,13 @@ export default function PrivacyPage() {
   return (
     <article className="mx-auto max-w-3xl space-y-6 px-4 py-12 text-sm leading-relaxed sm:px-6 sm:py-16">
       <h1 className="font-display text-4xl font-bold">Privacy Policy</h1>
-      <p className="text-muted">Last updated: November 16, 2026</p>
+      <p className="text-muted">Last updated: December 25, 2026</p>
 
       <section>
-        <h2 className="font-display text-xl font-bold">Instagram ZIP and JSON analysis</h2>
+        <h2 className="font-display text-xl font-bold">Instagram ZIP analysis</h2>
         <p className="mt-2 text-muted">
           Unfollow Tracker, Analyze, and the Pending Requests Checker process your official
-          Instagram data export in your web browser. When you select a ZIP or JSON file, it is read
+          Instagram data export in your web browser. When you select a ZIP file containing JSON or HTML data, it is read
           from your device and parsed in a background worker. We do not upload that archive to our
           servers, and we do not ask for your Instagram password.
         </p>
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
       <section>
         <h2 className="font-display text-xl font-bold">What we do not collect from your export</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
-          <li>Your ZIP or JSON file contents</li>
+          <li>Your ZIP file contents</li>
           <li>Your Instagram password or login</li>
           <li>Private messages, photos, or other export categories the tools do not read</li>
         </ul>
@@ -76,11 +76,16 @@ export default function PrivacyPage() {
       <section>
         <h2 className="font-display text-xl font-bold">Cookies and analytics</h2>
         <p className="mt-2 text-muted">
-          This site does not set first-party analytics or advertising cookies, and we do not run
-          first-party analytics or ad scripts. Optional snapshots, reviewed marks, ignore lists, and
-          font favorites are not cookies: they live in IndexedDB or localStorage on this device.
-          YouTube or Apify may set their own cookies if you use those features. ZIP files are not
-          uploaded, so there is no server-side auto-deletion of those files.
+          This site uses Google AdSense to display advertising. Google and third-party vendors
+          use cookies and similar technologies to serve ads based on your visits to this and other
+          websites, measure ad performance, and provide personalized or non-personalized ads
+          depending on your consent and region. You can manage ad personalization in Google Ads
+          Settings (https://adssettings.google.com) and learn how Google uses data at
+          https://policies.google.com/technologies/ads and
+          https://policies.google.com/privacy. Optional snapshots, reviewed marks, ignore lists,
+          and font favorites are not cookies: they live in IndexedDB or localStorage on this
+          device. YouTube or Apify may set their own cookies if you use those features. ZIP files
+          are not uploaded, so there is no server-side auto-deletion of those files.
         </p>
       </section>
 
@@ -91,7 +96,7 @@ export default function PrivacyPage() {
           <code>/api/*</code> run as Cloudflare Pages Functions. We do not run an account system or
           a database of your Instagram export. How you may use the tools is covered in our{" "}
           <Link
-            to="/terms"
+            to="/terms/"
             className="font-semibold text-primary underline underline-offset-2 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Terms of Use
@@ -105,7 +110,7 @@ export default function PrivacyPage() {
         <p className="mt-2 text-muted">
           Questions about privacy? See our{" "}
           <Link
-            to="/contact"
+            to="/contact/"
             className="font-semibold text-primary underline underline-offset-2 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Contact page
