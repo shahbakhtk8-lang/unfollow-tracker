@@ -24,30 +24,34 @@ const IS_CI = Boolean(process.env.CF_PAGES || process.env.CI);
 const ROUTES = [
   {
     path: "/",
-    waitFor: "Instagram Unfollow Tracker",
-    h1: "Instagram Unfollow Tracker Free online - Without Login 2026",
+    waitFor: "Unfollow Tracker",
+    h1: "Unfollow Tracker",
     lead:
-      "Igunfollowed is an Instagram unfollow tracker. Upload your official data export and compare followers with following on this device. A non-followback means you follow someone who is not following you in that file.",
+      "This free Unfollow Tracker shows who doesn't follow you back on Instagram. You upload the ZIP file from your own data export. The tool reads it inside your browser and never asks for your Instagram password.",
     faqs: [
       {
-        q: "How can we see who unfollowed you on instagram?",
-        a: "A single Instagram export shows who does not follow you back in that file. To see who left since last time, compare an older export with a newer one on Analyze. Igunfollowed does not log into Instagram.",
+        q: "Can I see who unfollowed me with one Instagram export?",
+        a: "No. One export shows only your current lists. You can see who doesn't follow you back but that is not proof of an unfollow. You need a second export or a saved snapshot to compare.",
       },
       {
-        q: "Is igunfollowed safe to use?",
-        a: "No Instagram password is required. ZIP and JSON analysis runs in your browser and is not uploaded to our servers. The Highlights Viewer is separate: it looks up a public username through our API.",
+        q: "Is an unfollow tracker safe without login?",
+        a: "A no-login tracker avoids the risk of giving it your password. You should still check how it handles your file. This tool analyzes your ZIP in your browser. It cannot guarantee complete account safety.",
       },
       {
-        q: "Can I check non followers of multiple accounts?",
-        a: "Yes, by exporting multiple zip files you can analyze their data separately.",
+        q: "Why are my followers files missing from the ZIP?",
+        a: "The export may not include Followers and following. It is also possible that you picked the wrong profile or downloaded an older file. Create a new export and check each setting. Then upload the whole ZIP again.",
       },
       {
-        q: "Difference between unfollowers and users who don't follow you back",
-        a: '"Not following back" means you follow an account that isn\'t on your followers list and may never have followed you, while an unfollower is someone who was on your older list but is missing from your newer one.',
+        q: "Should I download Instagram data in JSON or HTML format?",
+        a: "Both formats work with this tool when they are inside the ZIP. JSON is a structured data format that software reads easily. HTML is easier to open and read in a browser. Choose HTML if you also want to look through the files yourself.",
       },
       {
-        q: "Can I see who blocked me on Instagram?",
-        a: "No there is not any app or software to see this, when someone blocked you on instagram, you cannot see their profile from any other sources.",
+        q: "Does a missing username always mean someone unfollowed me?",
+        a: "No. The person may have changed their username. Their account may also be unavailable or your export may be incomplete. Check the profile on Instagram if you can find it.",
+      },
+      {
+        q: "Can I see the exact date someone unfollowed me?",
+        a: "No. The comparison only shows that a name is missing from the newer list. If the person did unfollow you, it happened between your two records. Regular exports can make that period shorter.",
       },
     ],
   },

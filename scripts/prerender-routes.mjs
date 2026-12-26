@@ -10,14 +10,14 @@ const SITE = "https://igunfollowed.com";
 const ROUTES = [
   {
     path: "/",
-    title: "Instagram Unfollow Tracker Free online - Without Login 2026",
+    title: "Unfollow Tracker for Instagram | No Password Needed",
     description:
-      "Upload your official Instagram ZIP and see who doesn't follow you back. Private in-browser analysis — no Instagram password required.",
-    h1: "Instagram Unfollow Tracker",
+      "Use this free Unfollow Tracker to see who doesn't follow you back. Compare two Instagram ZIP exports to find unfollowers. No Instagram password needed.",
+    h1: "Unfollow Tracker",
     summary:
       "IGUnfollowed compares followers and following from your official Instagram export in this browser.",
     image: `${SITE}/images/instagram-unfollow-tracker-featured.jpg`,
-    imageAlt: "Instagram Unfollow Tracker Free online - Without Login 2026",
+    imageAlt: "Unfollow Tracker for Instagram | No Password Needed",
     imageWidth: "1280",
     imageHeight: "850",
   },
