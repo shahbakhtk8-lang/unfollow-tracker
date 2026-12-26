@@ -14,8 +14,8 @@ import {
 } from "../src/content/seo";
 
 describe("home SEO", () => {
-  it("uses the 2026 title, featured image size, and full JSON-LD graph", () => {
-    expect(HOME_META_TITLE).toBe("Instagram Unfollow Tracker Free online - Without Login 2026");
+  it("uses the homepage title, featured image size, and full JSON-LD graph", () => {
+    expect(HOME_META_TITLE).toBe("Unfollow Tracker for Instagram | No Password Needed");
     expect(FEATURED_IMAGE_ALT).toBe(HOME_META_TITLE);
     expect(FEATURED_IMAGE_WIDTH).toBe(1280);
     expect(FEATURED_IMAGE_HEIGHT).toBe(850);
