@@ -1,14 +1,14 @@
 export const SITE_URL = "https://igunfollowed.com";
 
-export const HOME_META_TITLE = "Instagram Unfollow Tracker Free online - Without Login 2026";
+export const HOME_META_TITLE = "Unfollow Tracker for Instagram | No Password Needed";
 
 export const HOME_META_DESCRIPTION =
-  "Upload your official Instagram ZIP and see who doesn't follow you back. Private in-browser analysis — no Instagram password required.";
+  "Use this free Unfollow Tracker to see who doesn't follow you back. Compare two Instagram ZIP exports to find unfollowers. No Instagram password needed.";
 
 export const FEATURED_IMAGE_PATH = "/images/instagram-unfollow-tracker-featured.jpg";
 export const FEATURED_IMAGE_PATH_800 = "/images/instagram-unfollow-tracker-featured-800.jpg";
 export const FEATURED_IMAGE_URL = `${SITE_URL}${FEATURED_IMAGE_PATH}`;
-export const FEATURED_IMAGE_ALT = "Instagram Unfollow Tracker Free online - Without Login 2026";
+export const FEATURED_IMAGE_ALT = "Unfollow Tracker for Instagram | No Password Needed";
 export const FEATURED_IMAGE_WIDTH = 1280;
 export const FEATURED_IMAGE_HEIGHT = 850;
 export const FEATURED_IMAGE_WIDTH_800 = 800;
@@ -22,28 +22,34 @@ export const YOUTUBE_THUMBNAIL_URL = `https://i.ytimg.com/vi/${YOUTUBE_VIDEO_ID}
 
 export const homeFaqs = [
   {
-    question: "How can we see who unfollowed you on instagram?",
+    question: "Can I see who unfollowed me with one Instagram export?",
     answer:
-      "A single Instagram export shows who does not follow you back in that file. To see who left since last time, compare an older export with a newer one on Analyze. Igunfollowed does not log into Instagram.",
+      "No. One export shows only your current lists. You can see who doesn't follow you back but that is not proof of an unfollow. You need a second export or a saved snapshot to compare.",
   },
   {
-    question: "Is igunfollowed safe to use?",
+    question: "Is an unfollow tracker safe without login?",
     answer:
-      "No Instagram password is required. The same Instagram ZIP upload analysis runs in your browser and is not uploaded to our servers. The Highlights Viewer is separate: it looks up a public username through our API.",
+      "A no-login tracker avoids the risk of giving it your password. You should still check how it handles your file. This tool analyzes your ZIP in your browser. It cannot guarantee complete account safety.",
   },
   {
-    question: "Can I check non followers of multiple accounts?",
-    answer: "Yes, by exporting multiple zip files you can analyze their data separately.",
+    question: "Why are my followers files missing from the ZIP?",
+    answer:
+      "The export may not include Followers and following. It is also possible that you picked the wrong profile or downloaded an older file. Create a new export and check each setting. Then upload the whole ZIP again.",
   },
   {
-    question: "Difference between unfollowers and users who don't follow you back",
+    question: "Should I download Instagram data in JSON or HTML format?",
     answer:
-      '"Not following back" means you follow someone who is not on your followers list in the current export. Comparing two exports identifies accounts that appeared in an older followers list but are missing from a newer one. Read our guide on who does not follow you back on Instagram for more information.',
+      "Both formats work with this tool when they are inside the ZIP. JSON is a structured data format that software reads easily. HTML is easier to open and read in a browser. Choose HTML if you also want to look through the files yourself.",
   },
   {
-    question: "Can I see who blocked me on Instagram?",
+    question: "Does a missing username always mean someone unfollowed me?",
     answer:
-      "No there is not any app or software to see this, when someone blocked you on instagram, you cannot see their profile from any other sources.",
+      "No. The person may have changed their username. Their account may also be unavailable or your export may be incomplete. Check the profile on Instagram if you can find it.",
+  },
+  {
+    question: "Can I see the exact date someone unfollowed me?",
+    answer:
+      "No. The comparison only shows that a name is missing from the newer list. If the person did unfollow you, it happened between your two records. Regular exports can make that period shorter.",
   },
 ] as const;
 
