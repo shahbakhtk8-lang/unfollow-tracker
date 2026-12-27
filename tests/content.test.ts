@@ -9,6 +9,7 @@ import {
   isExternalArticleHref,
   loadArticle,
   renderArticleHtml,
+  renderPlainArticleHtml,
   splitArticleFaq,
 } from "../src/lib/content";
 
@@ -132,17 +133,29 @@ describe("article content", () => {
     expect(html).toContain("<table>");
     expect(html).toContain("@sample.classmate");
 
-    // Heading-only section shares one card with its subsections.
-    expect(html).toMatch(
-      /article-section-card[^>]*>(?:(?!article-section-card)[\s\S])*Why Do You Have Pending Follow Requests\?(?:(?!article-section-card)[\s\S])*Why Some Requests Stay Pending for Years(?:(?!article-section-card)[\s\S])*The button shows Follow instead of Requested/,
-    );
+    // Homepage-style plain rendering: no cards or decorative numbering.
+    const plain = renderPlainArticleHtml(body);
+    expect(plain).not.toContain("article-section-card");
+    expect(plain).not.toContain("article-section-step-number");
+    expect(plain).toContain("Why Do You Have Pending Follow Requests?");
+    expect(plain).toContain("Why Some Requests Stay Pending for Years");
 
-    const markup = renderArticleSection("pending-requests");
+    const markup = renderToStaticMarkup(
+      createElement(
+        MemoryRouter,
+        null,
+        createElement(ArticleSection, { slug: "pending-requests", variant: "home" }) as ReactElement,
+      ),
+    );
     expect(markup).toContain("Frequently Asked Questions");
     expect(markup).toContain("Can I cancel all pending follow requests using this checker?");
     expect(markup.match(/aria-expanded="true"/g)?.length).toBe(1);
     expect(markup.match(/aria-expanded="false"/g)?.length).toBe(5);
-    expect(markup).toContain("article-section-card");
+    expect(markup).toContain("article-prose--home");
+    expect(markup).toContain("max-w-3xl");
+    expect(markup).not.toContain("article-section-card");
+    expect(markup).not.toContain("article-section-step-number");
+    expect(markup).not.toContain("More tools");
   });
 
   it("mirrors the six Pending Requests FAQs in FAQPage JSON-LD", () => {

@@ -23,6 +23,8 @@ interface ToolPageLayoutProps {
   afterArticle?: ReactNode;
   /** Hide the More tools section (Pending Requests page only). */
   hideRelatedTools?: boolean;
+  /** Homepage-style plain article (Pending Requests page only). */
+  plainArticle?: boolean;
   children: ReactNode;
 }
 
@@ -75,6 +77,7 @@ export function ToolPageLayout({
   articleFeaturedImage,
   afterArticle,
   hideRelatedTools = false,
+  plainArticle = false,
   children,
 }: ToolPageLayoutProps) {
   const showArticle = useIdleMount(Boolean(articleSlug), 1600);
@@ -100,7 +103,7 @@ export function ToolPageLayout({
               </figure>
             ) : null}
             <Suspense fallback={null}>
-              <ArticleSection slug={articleSlug} />
+              <ArticleSection slug={articleSlug} variant={plainArticle ? "home" : "cards"} />
             </Suspense>
             {afterArticle}
           </>

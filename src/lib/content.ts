@@ -483,6 +483,11 @@ export function renderArticleHtml(source: string): string {
   );
 }
 
+/** Homepage-style plain article: no section cards or decorative step numbers. */
+export function renderPlainArticleHtml(source: string): string {
+  return wrapArticleTables(demoteArticleHeadings(renderMarkdownWithTables(source)));
+}
+
 /** Blog bodies already use ##/### under a page-level H1 — do not demote headings. */
 export function renderBlogHtml(source: string): string {
   return wrapArticleSectionCards(wrapArticleTables(renderMarkdownWithTables(source)), {
