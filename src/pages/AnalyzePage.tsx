@@ -5,8 +5,6 @@ import { Download, RotateCcw } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArticleSection } from "@/components/content/ArticleSection";
 import { ZipDropzone } from "@/components/analyzer/ZipDropzone";
 import { AnalyzeErrorBoundary } from "@/components/analyzer/AnalyzeErrorBoundary";
 import { StatCard } from "@/components/analyzer/StatCard";
@@ -506,7 +504,7 @@ function AnalyzePage() {
           device. One export lists who does not follow you back. Comparing two exports is required
           to see who left since last time. Need the file first? Follow the{" "}
           <Link
-            to="/guide"
+            to="/guide/"
             className="font-semibold text-primary underline underline-offset-2 hover:text-accent"
           >
             export guide
@@ -554,7 +552,7 @@ function AnalyzePage() {
           {error ? (
             <div className="rounded-xl border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
               <p>{error}</p>
-              <Link to="/guide" className="mt-2 inline-block font-semibold underline">
+              <Link to="/guide/" className="mt-2 inline-block font-semibold underline">
                 See the export guide
               </Link>
             </div>
@@ -598,19 +596,17 @@ function AnalyzePage() {
 
         <section>
           {!insights ? (
-            <Card className="border-dashed">
-              <CardHeader>
-                <CardTitle>Results appear here</CardTitle>
-                <CardDescription>
-                  Upload a ZIP, compare two exports without saving, or try the demo from the home
-                  page. To track unfollows over time, save a snapshot, then upload a newer export
-                  with Compare selected.{" "}
-                  <Link to="/guide" className="font-semibold text-primary hover:underline">
-                    Export guide
-                  </Link>
-                </CardDescription>
-              </CardHeader>
-            </Card>
+            <div className="max-w-3xl">
+              <h2 className="font-display text-2xl font-bold tracking-tight">Results appear here</h2>
+              <p className="mt-3 leading-relaxed text-muted">
+                Upload a ZIP, compare two exports without saving, or try the demo from the home
+                page. To track unfollows over time, save a snapshot, then upload a newer export
+                with Compare selected.{" "}
+                <Link to="/guide/" className="font-semibold text-primary hover:underline">
+                  Export guide
+                </Link>
+              </p>
+            </div>
           ) : (
             <>
               <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -863,7 +859,6 @@ function AnalyzePage() {
           )}
         </section>
       </div>
-      <ArticleSection slug="unfollow-tracker" />
     </div>
   );
 }
