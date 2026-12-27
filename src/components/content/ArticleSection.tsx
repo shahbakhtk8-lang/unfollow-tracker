@@ -76,9 +76,12 @@ function isModifiedClick(e: MouseEvent): boolean {
 export function ArticleSection({
   slug,
   variant = "cards",
+  preserveHeadingLevels = false,
 }: {
   slug: string;
   variant?: "cards" | "home";
+  /** Standalone article pages (e.g. /guide/) own their H1: keep #/##/### as H1/H2/H3. */
+  preserveHeadingLevels?: boolean;
 }) {
   const source = loadArticle(slug);
   const rootRef = useRef<HTMLElement>(null);
@@ -88,7 +91,10 @@ export function ArticleSection({
   if (!source || isDraftArticle(source)) return null;
 
   const { body, faqHeading, faqItems, afterFaq } = splitArticleFaq(source);
-  const render = variant === "home" ? renderPlainArticleHtml : renderArticleHtml;
+  const render = (source: string) =>
+    variant === "home"
+      ? renderPlainArticleHtml(source, { preserveHeadingLevels })
+      : renderArticleHtml(source);
   const html = body.trim() ? render(body) : "";
   const htmlTail = afterFaq.trim() ? render(afterFaq) : "";
   if (!html && faqItems.length === 0) return null;
@@ -123,16 +129,22 @@ export function ArticleSection({
       <article
         className={
           variant === "home"
-            ? "article-prose article-prose--home mx-auto max-w-3xl"
+            ? `article-prose article-prose--home mx-auto max-w-3xl${preserveHeadingLevels ? " article-prose--standalone" : ""}`
             : "article-prose mx-auto"
         }
       >
         {html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : null}
         {faqItems.length > 0 ? (
           <section className="article-faq" aria-labelledby={faqId}>
-            <h3 id={faqId} className="article-heading">
-              {faqHeading ?? "Frequently Asked Questions"}
-            </h3>
+            {preserveHeadingLevels ? (
+              <h2 id={faqId} className="article-heading">
+                {faqHeading ?? "Frequently Asked Questions"}
+              </h2>
+            ) : (
+              <h3 id={faqId} className="article-heading">
+                {faqHeading ?? "Frequently Asked Questions"}
+              </h3>
+            )}
             <Accordion
               type="single"
               collapsible

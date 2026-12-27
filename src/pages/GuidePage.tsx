@@ -16,5 +16,5 @@ export default function GuidePage() {
     jsonLdId: "guide-jsonld",
   });
 
-  return <ArticleSection slug="guide" variant="home" />;
+  return <ArticleSection slug="guide" variant="home" preserveHeadingLevels />;
 }

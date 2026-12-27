@@ -741,6 +741,31 @@ body {
   margin-top: 0;
 }
 
+/* Standalone plain article (/guide/): the article owns the page H1, so
+   #/##/### render as H1/H2/H3 in the same simple homepage style. */
+.article-prose--standalone h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-foreground);
+  overflow-wrap: break-word;
+}
+@media (min-width: 640px) {
+  .article-prose--standalone h1 {
+    font-size: 2.25rem;
+  }
+}
+.article-prose--standalone > div:first-child > h1 + p {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+.article-prose--standalone h2 {
+  overflow-wrap: break-word;
+}
+
 /* Scroll reveal — progressive enhancement (visible without JS). */
 .article-reveal-ready .article-reveal-item {
   opacity: 0;
