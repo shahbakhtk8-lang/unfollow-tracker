@@ -25,6 +25,10 @@ interface ToolPageLayoutProps {
   hideRelatedTools?: boolean;
   /** Homepage-style plain article (Pending Requests page only). */
   plainArticle?: boolean;
+  /** Keep article ##/### as H2/H3 under the tool page H1. */
+  preserveArticleHeadingLevels?: boolean;
+  /** Reduce empty space between tool, featured image and article. */
+  compactArticleTop?: boolean;
   children: ReactNode;
 }
 
@@ -78,6 +82,8 @@ export function ToolPageLayout({
   afterArticle,
   hideRelatedTools = false,
   plainArticle = false,
+  preserveArticleHeadingLevels = false,
+  compactArticleTop = false,
   children,
 }: ToolPageLayoutProps) {
   const showArticle = useIdleMount(Boolean(articleSlug), 1600);
@@ -91,7 +97,9 @@ export function ToolPageLayout({
         {articleSlug && showArticle ? (
           <>
             {articleFeaturedImage ? (
-              <figure className="mx-auto max-w-3xl px-4 pt-12 sm:px-6">
+              <figure
+                className={`mx-auto max-w-3xl px-4 sm:px-6 ${compactArticleTop ? "pt-6" : "pt-12"}`}
+              >
                 <img
                   src={articleFeaturedImage.src}
                   alt={articleFeaturedImage.alt}
@@ -103,7 +111,12 @@ export function ToolPageLayout({
               </figure>
             ) : null}
             <Suspense fallback={null}>
-              <ArticleSection slug={articleSlug} variant={plainArticle ? "home" : "cards"} />
+              <ArticleSection
+                slug={articleSlug}
+                variant={plainArticle ? "home" : "cards"}
+                preserveHeadingLevels={preserveArticleHeadingLevels}
+                compactTop={compactArticleTop}
+              />
             </Suspense>
             {afterArticle}
           </>

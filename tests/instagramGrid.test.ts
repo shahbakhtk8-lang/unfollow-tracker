@@ -145,40 +145,43 @@ describe("instagram grid image validation", () => {
 
 describe("instagram-grid-maker article", () => {
   const expectedFaqs = [
-    "Is Instagram grid maker free?",
-    "How do I split a photo into 9 for Instagram?",
-    "Do you upload or store my photos?",
-    "Which file types can I use?",
-    "Will the grid line up on Instagram?",
-    "Why does my photo look cropped or soft?",
-    "How do I download the tiles on my phone?",
-    "Can I split one image into a seamless Instagram carousel?",
-    "Does posting a grid affect my reach?",
-    "What happens to my grid if Instagram changes the crop ratio again?",
+    "Is the Instagram Grid Maker Free?",
+    "How Do I Split a Photo Into Nine Posts for Instagram?",
+    "Which Order Should I Post Grid Tiles?",
+    "Why Does My Grid Look Cropped in the Preview?",
+    "Can I Split a Photo for a Carousel Instead of a Profile Grid?",
+    "What Happens if Instagram Changes Its Crop?",
   ];
 
-  it("is published with FAQ, posting-order guidance, and tool cross-links", () => {
+  it("is the final approved article with founder byline and trailing-slash links", () => {
     const source = loadArticle("instagram-grid-maker");
     expect(source).toBeTruthy();
     expect(isDraftArticle(source!)).toBe(false);
-    expect(source).toContain("](/)");
-    expect(source).not.toContain("](/pending-requests)");
-    expect(source).toContain("](/instagram-font-generator)");
-    expect(source).toContain("](/instagram-highlights-viewer)");
-    expect(source).toMatch(/3:4|3 × 4|3×4/);
+    expect(source).toContain("By Nehrosh Jadoon, founder of IGUnfollowed.com");
+    expect(source).toContain("](/instagram-font-generator/)");
+    expect(source).toContain("[Unfollow Tracker](/)");
+    expect(source).not.toContain("More tools");
+    expect(source).not.toContain("Keep the existing interactive");
+    expect(source).toMatch(/^## Split a Photo Into an Instagram Grid$/m);
+    expect(source).toMatch(/^### Choose the Grid Layout$/m);
+    expect(source).not.toMatch(/^# /m);
+    expect(source.toLowerCase()).toContain("tile_01");
     expect(source.toLowerCase()).toContain("bottom right");
-    const { faqItems } = splitArticleFaq(source!);
+    const { faqItems, afterFaq } = splitArticleFaq(source!);
     expect(faqItems.map((item) => item.question)).toEqual(expectedFaqs);
-    expect(faqItems[0]?.answer).toMatch(/fully free/i);
+    expect(faqItems[0]?.answer).toMatch(/free to use/i);
+    expect(afterFaq).toContain("Ready to plan your layout?");
   });
 
-  it("feeds those exact FAQ Q&As into JSON-LD FAQPage", () => {
+  it("feeds those exact FAQ Q&As into JSON-LD FAQPage with canonical slash URL", () => {
     const graph = gridMakerJsonLd()["@graph"] as Array<Record<string, unknown>>;
     const faq = graph.find((node) => node["@type"] === "FAQPage");
     const entities = faq?.mainEntity as Array<{ name: string; acceptedAnswer: { text: string } }>;
     expect(entities.map((item) => item.name)).toEqual(expectedFaqs);
-    expect(entities[2]?.acceptedAnswer.text).toMatch(/nothing is sent to a server/i);
+    expect(entities[2]?.acceptedAnswer.text).toMatch(/bottom right/i);
+    expect(faq?.["@id"]).toBe("https://igunfollowed.com/instagram-grid-maker/#faq");
     const app = graph.find((node) => node["@type"] === "SoftwareApplication");
+    expect(app?.url).toBe("https://igunfollowed.com/instagram-grid-maker/");
     expect(app?.image).toBe("https://igunfollowed.com/images/instagram-grid-maker-featured.webp");
   });
 });

@@ -77,11 +77,14 @@ export function ArticleSection({
   slug,
   variant = "cards",
   preserveHeadingLevels = false,
+  compactTop = false,
 }: {
   slug: string;
   variant?: "cards" | "home";
   /** Standalone article pages (e.g. /guide/) own their H1: keep #/##/### as H1/H2/H3. */
   preserveHeadingLevels?: boolean;
+  /** Reduce space above the article when a featured image sits directly over it. */
+  compactTop?: boolean;
 }) {
   const source = loadArticle(slug);
   const rootRef = useRef<HTMLElement>(null);
@@ -122,7 +125,7 @@ export function ArticleSection({
   return (
     <section
       ref={rootRef}
-      className="border-t border-border bg-background px-4 py-16 sm:px-6"
+      className={`border-t border-border bg-background px-4 sm:px-6 ${compactTop ? "pb-16 pt-8" : "py-16"}`}
       aria-label="Article"
       onClick={handleArticleClick}
     >
