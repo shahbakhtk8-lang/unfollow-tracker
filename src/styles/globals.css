@@ -740,6 +740,12 @@ body {
 .article-prose--home .article-faq-answer p {
   margin-top: 0;
 }
+.article-prose--home .article-faq h3 {
+  margin: 0;
+  padding-left: 0;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
 
 /* Standalone plain article (/guide/): the article owns the page H1, so
    #/##/### render as H1/H2/H3 in the same simple homepage style. */

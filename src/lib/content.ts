@@ -199,7 +199,7 @@ export function splitArticleFaq(source: string): {
   let i = 0;
   while (i < rest.length) {
     const line = rest[i] ?? "";
-    if (/^#{1,3}\s+/.test(line.trim())) break;
+    if (/^#{1,3}\s+/.test(line.trim()) || line.trim() === "---") break;
     const question = line.match(questionRe);
     if (!question) {
       i += 1;
@@ -209,7 +209,7 @@ export function splitArticleFaq(source: string): {
     const answerLines: string[] = [];
     while (i < rest.length) {
       const next = rest[i] ?? "";
-      if (questionRe.test(next) || /^#{1,3}\s+/.test(next.trim())) break;
+      if (questionRe.test(next) || /^#{1,3}\s+/.test(next.trim()) || next.trim() === "---") break;
       answerLines.push(next);
       i += 1;
     }
@@ -218,7 +218,9 @@ export function splitArticleFaq(source: string): {
     if (q && answer) faqItems.push({ question: q, answer });
   }
 
-  return { body, faqHeading, faqItems, afterFaq: rest.slice(i).join("\n").trim() };
+  const afterLines = rest.slice(i);
+  if (afterLines[0]?.trim() === "---") afterLines.shift();
+  return { body, faqHeading, faqItems, afterFaq: afterLines.join("\n").trim() };
 }
 
 export function renderMarkdownFragment(source: string): string {
