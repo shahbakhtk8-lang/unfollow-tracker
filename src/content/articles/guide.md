@@ -45,7 +45,7 @@ The Instagram data download works in a similar way on both phones. Button positi
 
 10.  Tap Start export.
 
-Instagram may ask you to confirm your password on its own screen. Check that you are inside the Instagram app or an official Meta page before you type it. You can also open [Accounts Center](https://accountscenter.instagram.com/) in your phone browser.
+Instagram may ask you to confirm your password on its own screen. Check that you are inside the Instagram app or an official Meta page before you type it. You can also open Accounts Center in your phone browser.
 
 ## How to export Instagram data on a computer
 

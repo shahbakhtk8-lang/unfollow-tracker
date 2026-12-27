@@ -58,6 +58,7 @@ function SocialLinks() {
 export function SiteHeader() {
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  const isGuidePage = location.pathname === "/guide" || location.pathname === "/guide/";
 
   useEffect(() => {
     setOpen(false);
@@ -97,9 +98,11 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Button asChild size="sm">
-            <Link to="/analyze/">Upload ZIP</Link>
-          </Button>
+          {isGuidePage ? null : (
+            <Button asChild size="sm">
+              <Link to="/analyze/">Upload ZIP</Link>
+            </Button>
+          )}
           <SocialLinks />
           <Button
             type="button"

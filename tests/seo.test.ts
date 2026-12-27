@@ -114,5 +114,12 @@ describe("guide SEO", () => {
     expect(article).toContain("](/pending-requests/)");
     expect(article).toContain("](/blog/see-sent-follow-requests-instagram/)");
     expect(article.match(/^\*\*.+\?\*\*$/gm)).toHaveLength(6);
+    expect(article).toContain("open Accounts Center in your phone browser");
+    expect(article).not.toContain("[Accounts Center](https://accountscenter.instagram.com/)");
+    const header = readFileSync(resolve("src/components/layout/SiteHeader.tsx"), "utf8");
+    expect(header).toContain('location.pathname === "/guide"');
+    expect(header).toContain('location.pathname === "/guide/"');
+    expect(header).toContain("{isGuidePage ? null : (");
+    expect(header).toContain("<Link to=\"/analyze/\">Upload ZIP</Link>");
   });
 });
