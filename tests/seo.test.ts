@@ -91,4 +91,13 @@ describe("home SEO", () => {
       "<loc>https://igunfollowed.com/instagram-engagement-rate-calculator/</loc>",
     );
   });
+
+  it("keeps /analyze/ a tool workspace without repeated article content", () => {
+    const page = readFileSync(resolve("src/pages/AnalyzePage.tsx"), "utf8");
+    const prerender = readFileSync(resolve("scripts/prerender-routes.mjs"), "utf8");
+    expect(page).not.toContain("ArticleSection");
+    expect(page).toContain('to="/guide/"');
+    expect(prerender).toContain('path: "/analyze"');
+    expect(prerender).toContain('robots: "noindex, follow"');
+  });
 });

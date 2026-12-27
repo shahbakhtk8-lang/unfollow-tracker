@@ -6,7 +6,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArticleSection } from "@/components/content/ArticleSection";
 import { ZipDropzone } from "@/components/analyzer/ZipDropzone";
 import { AnalyzeErrorBoundary } from "@/components/analyzer/AnalyzeErrorBoundary";
 import { StatCard } from "@/components/analyzer/StatCard";
@@ -506,7 +505,7 @@ function AnalyzePage() {
           device. One export lists who does not follow you back. Comparing two exports is required
           to see who left since last time. Need the file first? Follow the{" "}
           <Link
-            to="/guide"
+            to="/guide/"
             className="font-semibold text-primary underline underline-offset-2 hover:text-accent"
           >
             export guide
@@ -554,7 +553,7 @@ function AnalyzePage() {
           {error ? (
             <div className="rounded-xl border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
               <p>{error}</p>
-              <Link to="/guide" className="mt-2 inline-block font-semibold underline">
+              <Link to="/guide/" className="mt-2 inline-block font-semibold underline">
                 See the export guide
               </Link>
             </div>
@@ -605,7 +604,7 @@ function AnalyzePage() {
                   Upload a ZIP, compare two exports without saving, or try the demo from the home
                   page. To track unfollows over time, save a snapshot, then upload a newer export
                   with Compare selected.{" "}
-                  <Link to="/guide" className="font-semibold text-primary hover:underline">
+                  <Link to="/guide/" className="font-semibold text-primary hover:underline">
                     Export guide
                   </Link>
                 </CardDescription>
@@ -863,7 +862,6 @@ function AnalyzePage() {
           )}
         </section>
       </div>
-      <ArticleSection slug="unfollow-tracker" />
     </div>
   );
 }
