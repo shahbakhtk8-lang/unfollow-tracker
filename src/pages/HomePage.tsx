@@ -163,7 +163,7 @@ export default function HomePage() {
   };
 
   return (
-    <ToolPageLayout toolSlug="unfollow-tracker">
+    <ToolPageLayout toolSlug="unfollow-tracker" hideRelatedTools>
       <div className="mesh-bg">
         <section className="relative overflow-hidden px-4 pb-16 pt-12 sm:px-6 sm:pt-20">
           <div
@@ -268,7 +268,12 @@ export default function HomePage() {
               These two tabs need something to compare. Unfollowed lists accounts that were
               in your older followers list but are missing from the newer one. New lists
               accounts that appear only in the newer followers list. Both tabs stay inactive
-              until you compare two points in time.
+              until you compare two points in time. To spot your newest names, read our
+              guide to{" "}
+              <Link to="/blog/recent-followers/" className={linkClass}>
+                recent followers on Instagram
+              </Link>
+              .
             </p>
 
             <h2 className={h2Class}>How to Use the Unfollow Tracker</h2>
@@ -508,10 +513,6 @@ export default function HomePage() {
                 </AccordionItem>
               ))}
             </Accordion>
-
-            <p className="mt-12 text-sm text-muted">
-              Built by Nehrosh Jadoon, founder of IGUnfollowed.com.
-            </p>
           </div>
         </article>
       </div>
