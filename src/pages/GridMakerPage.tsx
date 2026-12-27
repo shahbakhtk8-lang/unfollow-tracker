@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { LayoutGrid, Loader2 } from "lucide-react";
 import { CropStage } from "@/components/gridmaker/CropStage";
 import { ImageDropzone } from "@/components/gridmaker/ImageDropzone";
@@ -39,8 +39,6 @@ const FEATURED_IMAGE_ALT =
   "Instagram Grid Maker — split one photo into a 3:4 profile grid or carousel, free, no login";
 const FEATURED_IMAGE_WIDTH = 1280;
 const FEATURED_IMAGE_HEIGHT = 720;
-const STICKY_BAR_HEIGHT_VAR = "--grid-sticky-bar-height";
-const PREVIEW_SCROLL_MARGIN = "scroll-mb-[var(--grid-sticky-bar-height,0px)]";
 
 export default function GridMakerPage() {
   const jsonLd = useMemo(() => gridMakerJsonLd(), []);
@@ -68,36 +66,6 @@ export default function GridMakerPage() {
   const [imageH, setImageH] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
-  const stickyBarRef = useRef<HTMLDivElement>(null);
-  const toolShellRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const bar = stickyBarRef.current;
-    const shell = toolShellRef.current;
-    if (!bar) return;
-    const root = document.documentElement;
-    const apply = () => {
-      const height = Math.ceil(bar.getBoundingClientRect().height);
-      root.style.setProperty(STICKY_BAR_HEIGHT_VAR, `${height}px`);
-      root.style.scrollPaddingBottom = `${height}px`;
-      const header = document.querySelector("header");
-      const headerH = header ? Math.ceil(header.getBoundingClientRect().height) : 64;
-      if (shell) {
-        shell.style.height = `calc(100dvh - ${headerH}px)`;
-      }
-    };
-    apply();
-    const observer = new ResizeObserver(apply);
-    observer.observe(bar);
-    window.addEventListener("resize", apply);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", apply);
-      root.style.removeProperty(STICKY_BAR_HEIGHT_VAR);
-      root.style.scrollPaddingBottom = "";
-    };
-  }, []);
-
   const loadFile = useCallback((next: File) => {
     setError(null);
     setTransform(DEFAULT_TRANSFORM);
@@ -209,8 +177,7 @@ export default function GridMakerPage() {
         height: FEATURED_IMAGE_HEIGHT,
       }}
     >
-      <div ref={toolShellRef} className="flex h-[calc(100dvh-4rem)] flex-col">
-      <div className="mesh-bg min-h-0 flex-1 overflow-y-auto pb-[var(--grid-sticky-bar-height,0px)] [scroll-padding-bottom:var(--grid-sticky-bar-height,0px)]">
+      <div className="mesh-bg">
         <section className="relative overflow-hidden px-4 pb-10 pt-12 sm:px-6 sm:pt-20">
           <div
             aria-hidden
@@ -234,7 +201,7 @@ export default function GridMakerPage() {
           </div>
         </section>
 
-        <section className="mx-auto w-full min-w-0 max-w-6xl px-4 pb-10 sm:px-6">
+        <section className="mx-auto w-full min-w-0 max-w-6xl px-4 pb-8 sm:px-6">
           <div
             className={
               image
@@ -321,7 +288,6 @@ export default function GridMakerPage() {
 
               {!image ? (
                 <ImageDropzone
-                  className={PREVIEW_SCROLL_MARGIN}
                   onFile={(next) => loadFile(next)}
                   onSample={() => void createSampleGridFile().then((sample) => loadFile(sample))}
                   disabled={exporting}
@@ -384,7 +350,6 @@ export default function GridMakerPage() {
             {image ? (
               <div className="min-w-0 space-y-6">
                 <CropStage
-                  className={PREVIEW_SCROLL_MARGIN}
                   image={image}
                   imageW={imageW}
                   imageH={imageH}
@@ -397,7 +362,6 @@ export default function GridMakerPage() {
                   onChange={setTransform}
                 />
                 <ProfilePreview
-                  className={PREVIEW_SCROLL_MARGIN}
                   image={image}
                   imageW={imageW}
                   imageH={imageH}
@@ -411,12 +375,10 @@ export default function GridMakerPage() {
             ) : null}
           </div>
         </section>
-      </div>
 
       <div
-        ref={stickyBarRef}
-        data-testid="grid-sticky-actions"
-        className="sticky bottom-0 z-30 shrink-0 border-t border-border bg-card/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:px-6"
+        data-testid="grid-actions"
+        className="border-t border-border bg-card/95 px-4 py-3 sm:px-6"
       >
         <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted">
