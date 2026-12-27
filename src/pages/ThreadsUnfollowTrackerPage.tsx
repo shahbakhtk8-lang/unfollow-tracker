@@ -280,6 +280,10 @@ export default function ThreadsUnfollowTrackerPage() {
     <ToolPageLayout
       articleSlug="threads-unfollow-tracker"
       toolSlug="threads-unfollow-tracker"
+      hideRelatedTools
+      plainArticle
+      preserveArticleHeadingLevels
+      compactArticleTop
       articleFeaturedImage={{
         src: THREADS_FEATURED_IMAGE_PATH,
         alt: THREADS_FEATURED_IMAGE_ALT,
@@ -329,12 +333,15 @@ export default function ThreadsUnfollowTrackerPage() {
                 }}
                 disabled={parsing}
                 label="Drop Threads export .zip"
+                description="Upload your Threads export ZIP file containing JSON or HTML data."
+                ariaLabel="Upload Threads ZIP export"
+                invalidFileMessage="Please upload a .zip file from Threads data export."
               />
             </div>
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,320px)_1fr]">
             <aside className="space-y-4">
               <TwoZipPanel
@@ -576,7 +583,7 @@ export default function ThreadsUnfollowTrackerPage() {
         </section>
       </div>
 
-      <section id="video" className="border-t border-border/80 px-4 py-16 sm:px-6 sm:py-20">
+      <section id="video" className="border-t border-border/80 px-4 py-10 sm:px-6 sm:py-12">
         <div className="mx-auto max-w-4xl">
           <h2 className="font-display text-center text-3xl font-bold">Watch the demo</h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-muted">

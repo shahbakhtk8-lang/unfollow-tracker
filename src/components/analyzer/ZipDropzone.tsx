@@ -6,12 +6,15 @@ interface ZipDropzoneProps {
   onFile: (file: File) => void;
   disabled?: boolean;
   label?: string;
+  description?: string;
+  ariaLabel?: string;
+  invalidFileMessage?: string;
   compact?: boolean;
 }
 
 const LARGE_ZIP_BYTES = 500 * 1024 * 1024;
 
-export function ZipDropzone({ onFile, disabled, label, compact }: ZipDropzoneProps) {
+export function ZipDropzone({ onFile, disabled, label, description, ariaLabel, invalidFileMessage, compact }: ZipDropzoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -31,7 +34,7 @@ export function ZipDropzone({ onFile, disabled, label, compact }: ZipDropzonePro
       if (!file || disabled) return;
       if (!file.name.toLowerCase().endsWith(".zip")) {
         setPendingLarge(null);
-        setMessage("Please upload a .zip file from Instagram's data export.");
+        setMessage(invalidFileMessage ?? "Please upload a .zip file from Instagram's data export.");
         return;
       }
       if (file.size > LARGE_ZIP_BYTES) {
@@ -41,7 +44,7 @@ export function ZipDropzone({ onFile, disabled, label, compact }: ZipDropzonePro
       }
       acceptFile(file);
     },
-    [acceptFile, disabled],
+    [acceptFile, disabled, invalidFileMessage],
   );
 
   return (
@@ -70,7 +73,7 @@ export function ZipDropzone({ onFile, disabled, label, compact }: ZipDropzonePro
         className="sr-only"
         tabIndex={-1}
         disabled={disabled}
-        aria-label="Upload Instagram ZIP export"
+        aria-label={ariaLabel ?? "Upload Instagram ZIP export"}
         onChange={(e) => handleFile(e.target.files?.[0])}
       />
       <div className="flex flex-col items-center text-center">
@@ -83,7 +86,7 @@ export function ZipDropzone({ onFile, disabled, label, compact }: ZipDropzonePro
           {label ?? "Drop your Instagram export .zip"}
         </p>
         <p className="mt-1 max-w-md text-sm text-muted">
-          Upload your Instagram ZIP file containing JSON or HTML data.
+          {description ?? "Upload your Instagram ZIP file containing JSON or HTML data."}
         </p>
         <button
           type="button"

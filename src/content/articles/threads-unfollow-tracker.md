@@ -1,140 +1,144 @@
-# Threads Unfollow Tracker: See Who Unfollowed You (2026)
+By Nehrosh Jadoon, founder of IGUnfollowed.com
 
-Threads does not have a page that lists everyone who stopped following you. If your follower count keeps dropping and you want names, not just numbers, you have to pull that information out yourself. The good news is that Meta already gives you this data for free. You just need to know where to find it and how to read it. This guide walks through the whole process, from requesting your data to actually spotting who left.
+The Threads Unfollow Tracker reads your own Threads data export. It shows who does not follow you back. With two exports it can also show who left between them. You do not enter your Threads password into the tool.
 
-## Does Threads Tell You Who Unfollowed You?
+## What This Threads Unfollow Tracker Checks
 
-No, not directly. Threads shows your current follower and following counts, and it keeps a record of profiles you blocked or unfollowed yourself, but it never shows you who stopped following you. There is no "recent unfollowers" screen anywhere in the app. Most social apps leave this feature out on purpose, since it tends to make people check obsessively instead of actually using the app.
+The tool compares two lists from your export. One list shows your followers. The other shows the accounts you follow. A name that is only on your following list does not follow you back.
 
-That is why every Threads unfollow tracker, including this one, works the same way. It does not pull live data from Threads servers. Instead it reads the official data file Meta already lets you download, and compares your follower list against your following list, or compares two exports taken at different times.
+This answers the question “who doesn’t follow me back on Threads” for the day your export was made. It does not watch your account live. It cannot send an alert when someone leaves. A single export also cannot tell you if a person ever followed you before.
 
-## One Export or Two? A Simple Example
+## Non-follower Versus Unfollower
 
-Here is the part most people get confused about first. A single Threads data export only shows you a snapshot, meaning the people who follow you and the people you follow right now, today. It can't tell you who unfollowed you last week, because that person is simply missing from the list, with no record that they were ever there.
+These two words sound alike but they mean different things. A non-follower is someone you follow who is not on your followers list right now. That person may have never followed you at all.
 
-Say you have 500 followers today and you download your data. Next month you check again and you have 480. Your one export from today only tells you who is in your following list that is not following back right now. To actually see the 20 names that disappeared, you need a second export from next month, then compare the two follower lists side by side.
+An unfollower was on your followers list earlier and is missing later. You need an older list to prove that change. The lists can overlap because an unfollower you still follow may also appear as a non-follower. A missing username is not always proof of an actual unfollow.
 
-This is the same logic every unfollow tracker uses, whether it's for Instagram, Twitter, or Threads. One export gives you a non-followers list. Two exports, taken apart in time, give you an actual unfollow history. You can use the same idea with our [Instagram Unfollow Tracker](/) if your Instagram export is ready.
+## One Export Versus Two Exports
 
-## How Do You Download Your Threads Followers List?
+One export is a picture of your lists at one point in time. Two exports from different dates give you something to compare. Your goal decides how many you need.
 
-There are two separate ways to request this data, and they don't give you the exact same thing. One route goes through the Threads app directly, and the other goes through Instagram's Accounts Center. Picking the wrong one can leave you missing data you actually needed, so it helps to understand both before you start.
+### What One Export Can Show
 
-### Method 1: From the Threads App
+One export can show who does not follow you back. The results also group your Mutuals and Fans. Mutuals are accounts where you both follow each other. Fans follow you but you do not follow them.
 
-Open Threads, go to your profile, tap the menu, then Settings, then Account, then Download information. Threads explains what is included, and once you confirm, it builds a ZIP file you download straight to your device. This method only includes your Threads data, not your Instagram data, even though both accounts are connected.
+One export cannot show who unfollowed you. There is no earlier list to check against.
 
-### Method 2: Through Instagram's Accounts Center
+### What Two Exports Can Show
 
-This is the route most people should use. Open Instagram (app or browser), go to Settings → Accounts Center → Your information and permissions, then start an export. Each step below pairs the action with the matching screen.
+Two exports let the tool look for changes in your followers. Names that were there before and are now missing appear under Unfollowed. Names that appear only in the newer list show under New.
 
-:::step wide
-**Step 1 — Open Your information and permissions.** In Accounts Center, open **Your information and permissions**, then choose **Export your information** (some screens say Download).
+The dates matter. The result covers only the time between your two files. Someone who followed and left in that gap may not appear in either one.
+
+### A Worked Example
+
+This is a made-up example with demo names. It is not a real user result. Say you follow alex_demo and mia_demo and jay_demo on both dates.
+
+| Account | Followers on March 1 | Followers on April 1 | What it means |
+|---|---|---|---|
+| alex_demo | Yes | Yes | Mutual |
+| mia_demo | Yes | No | Unfollowed between the two dates |
+| jay_demo | No | No | Non follower |
+| lee_demo | No | Yes | New follower |
+
+The April export alone would list both mia_demo and jay_demo as not following back. It could not tell them apart. The comparison shows that only mia_demo left. There is no sign that jay_demo followed you on either date.
+
+## How to Download Your Threads Data
+
+Threads has its own data export. Follow the export labels shown in your account. Screen labels can vary.
+
+Meta manages exports inside Accounts Center. Some users may see it called Meta Account. Screen labels can change so follow what your app shows.
 
 ![Instagram Accounts Center – Your information and permissions](/images/articles/threads-unfollow-tracker/threads-step1-export-info.webp)
-:::
 
-:::step wide
-**Step 2 — Choose your Threads profile.** When Meta asks which profile to export, select your **Threads** account specifically — not only Instagram — so follower data for Threads is included.
+1. Open Accounts Center from your account settings.
+2. Choose Your information and permissions.
+3. Choose Export your information and start a new export.
+4. Select your Threads profile and not only your Instagram profile.
+5. Choose the option to export to your device.
+6. Include your followers and following information if the screen lets you choose.
+7. Pick JSON if a format choice appears.
 
-![Choosing the Threads profile to export](/images/articles/threads-unfollow-tracker/threads-step2-choose-profile.webp)
-:::
+The tool accepts a ZIP export with JSON or HTML data. We suggest JSON. Choose the widest date range offered so older follows are not left out. Download the ZIP when Meta shows that it is ready.
 
-:::step wide
-**Step 3 — Pick JSON format.** Under export options / customize information, keep the Threads-related data you need and set the format to **JSON** (recommended for this tool). HTML also works, but JSON is cleaner.
+Our [Instagram export guide](/guide/) covers Instagram only. Do not use an Instagram ZIP to check Threads.
 
-![Customize information with JSON format selected](/images/articles/threads-unfollow-tracker/threads-step3-customize.webp)
-:::
+## How to Check Who Does Not Follow You Back
 
-:::step wide
-**Step 4 — Request, then download the ZIP.** Submit the export. When Meta emails you (or shows Available downloads), open the ready export and download the ZIP to your device. Same flow works on desktop if you prefer a laptop — see also our [Instagram export guide](/guide).
-
-![Download your Threads export files](/images/articles/threads-unfollow-tracker/threads-step4-download.webp)
-:::
-
-| Method | Where you request it | What you get | Works on desktop? |
-|---|---|---|---|
-| Threads app | Settings > Account > Download information | Threads data only | No, app only |
-| Instagram Accounts Center | Settings > Accounts Center > Download your information | Threads data (can include Instagram too) | Yes |
-
-Either way, Meta does not deliver the file instantly. You get an email, usually titled something like "Your Threads Data," with a link to download the ZIP once it's ready. For most people this takes a few minutes to a few hours, though Meta's own help pages mention a longer wait of up to 30 days in rare cases.
-
-## Where Is Threads Follower Data Inside the Export?
-
-Once you unzip the download, the file names are not always obvious. Different guides online describe this part differently, which is exactly why it pays to be careful here instead of trusting one source blindly. Here is what to actually look for, along with a note on where the information conflicts.
-
-| File (name can vary by export) | What it usually contains |
-|---|---|
-| `followers_and_following.json`, or separate `followers.json` / `following.json` | Your followers and following lists, sometimes combined into one file, sometimes split, depending on the export |
-| `blocked_and_unfollowed.json` | Profiles you personally blocked or unfollowed |
-| `threads_and_replies.json` | Your own posts and replies |
-| `profile.json` | Your basic profile information |
-
-### Why File Names Don't Always Match
-
-Sources genuinely disagree on whether Threads gives you one combined followers-and-following file or two separate ones. Don't be surprised if your export looks different from what another article describes. The safest move is to open whatever JSON file you get and check its structure yourself before assuming anything, since Meta has changed export formats before without much notice.
-
-### Don't Confuse blocked_and_unfollowed.json With Unfollowers
-
-The `blocked_and_unfollowed.json` file's name makes it sound like a list of people who unfollowed you, but it's actually the opposite. It only holds accounts that you personally blocked or unfollowed, not accounts that left you. Treating it as an unfollowers list will give you completely wrong results, so skip it when you're trying to find out who stopped following you.
-
-## Why Do Some Threads Unfollower Tools Show Display Names Instead of Usernames?
-
-Every account in your export carries both a username and a display name, and the display name is the one most people barely bother to fill in properly. It's often missing, outdated, or set to something unrelated like an emoji or a nickname. Some tools default to showing the display name anyway because it looks friendlier in a list. The problem is that display names are not unique and can be changed at any time, so two different accounts can end up looking identical in a results list.
-
-A tool built properly should always lead with the username, since that's the one fixed identifier tied to the account. The display name can sit next to it as extra context, not as the main label. If you're comparing a tool's results against your own memory of who follows you, check the username first before assuming an unfamiliar name means a stranger unfollowed you.
-
-## How Do You Actually Find Your Threads Unfollowers?
-
-Once the ZIP is on your device, you can either compare lists by hand or let the tool do it in your browser.
-
-:::step wide
-**Upload the export.** Open the [Threads Unfollow Tracker](/threads-unfollow-tracker) and drop your Meta ZIP on the upload area (or tap **Try demo** to preview sample results without your own file). Analysis stays on this device — the ZIP is not uploaded to a server.
+You can check your lists in a few steps. Keep the ZIP as you downloaded it. You can tap Try demo first to see sample results.
 
 ![Threads Unfollow Tracker dropzone for uploading a Meta export ZIP](/images/articles/threads-unfollow-tracker/threads-step5-upload-real.webp)
-:::
 
-Once you have two exports from two different dates, the actual comparison is simple in principle. You're only looking for names that were present before and are missing now. The tricky part is doing this accurately once your follower count gets into the hundreds or thousands, where a manual scan starts missing names.
-
-1. Open both follower files, one from your older export and one from your newer one.
-2. Pull out the list of usernames that were following you in the older file.
-3. Check each of those usernames against the newer file.
-4. Anyone present in the old list but missing from the new one has unfollowed you in that window.
-
-:::step wide
-**Read the results.** After analysis you get stats (followers, following, not following back) plus tabs like Not back, Mutuals, and Fans. Two exports unlock Unfollowed / New history. Search, sort, and CSV export stay local.
+1. Go to the tool at the top of this page.
+2. Add your Threads export ZIP to the upload box.
+3. Open the Not back tab to see accounts that do not follow you.
+4. Use search or sort to find a name.
+5. Download a CSV file if you want to keep the list.
 
 ![Threads Unfollow Tracker results with follower stats and Not back tab](/images/articles/threads-unfollow-tracker/threads-step6-results-real.webp)
-:::
 
-Doing this by hand works fine if you only have a few hundred followers. It gets tedious fast once the list grows into the thousands, and it's easy to miss a name or mistype one while scrolling. A free tool that reads both files and runs the comparison automatically in your browser saves that manual work, and keeps your files on your own device instead of uploading them anywhere.
+## How to See Unfollowers on Threads
 
-If your export includes a timestamp next to each follower, that field can be genuinely useful too. It tells you roughly when each follow happened, which lets you sort by most recent followers instead of just an alphabetical list. It can also help you spot a batch of people who all followed around the same post or event, which says more about what worked than a raw unfollow count does.
+Use Compare two exports when you have an older file and a newer one. Make sure both came from the same Threads profile. Then open the Unfollowed tab. That list answers “who unfollowed me on Threads” for the time between the two files.
 
-## Is a Threads Unfollow Tracker Accurate and Safe to Use?
+The tool can also save snapshots on your device. It keeps up to 10 Threads snapshots. They are stored apart from Instagram snapshots. Keep your original ZIP files too in case your browser data gets cleared.
 
-This part matters more than most unfollow tracker pages are willing to admit. A tool like this is only ever as good as the data you feed it, and it comes with real limits that deserve to be said plainly instead of glossed over. Knowing the limits upfront saves you from reading too much into a result that's actually just a gap in your export timing.
+## Privacy and Safety
 
-### How Accurate Is It?
+The analysis runs in your browser. Your ZIP file is not uploaded to our servers. The tool does not ask for your Threads password. Saved snapshots stay on your device.
 
-An export based tracker is only as fresh as your last export. It can't alert you the moment someone unfollows, and it will never catch someone who followed and then unfollowed again between your two exports, since that person never shows up in either file. If you want a real history, export every month or so and keep the old files around so you always have something to compare against.
+Be careful with any app that asks for your password. Sharing it can give someone else access to your account. Meta may ask you to confirm your identity when you request an export. Do that only inside Meta’s own app or website.
 
-### Is It Safe?
+Your export may hold more than follower lists. Keep the ZIP private and do not send it to strangers. Delete old copies you no longer need. Take extra care on a shared phone or computer.
 
-This method never needs your Threads password and never logs into your account through a third party server. Nobody gets notified when you check, since you're only reading a file Meta already built for you and gave you permission to download. That's different from apps that ask for your login credentials directly, something Meta's own terms discourage and that can get an account flagged for unusual activity.
+## Troubleshooting
 
-With the same Meta Accounts Center habits you can also check [pending Instagram follow requests](/pending-requests), style a bio with the [Instagram font generator](/instagram-font-generator), or browse public [Instagram Highlights](/instagram-highlights-viewer) without logging in.
+Most problems start with the export file. Check the profile and the selected information and the date range first. Then try the fixes below.
+
+### Followers File Is Missing
+
+The tool needs your followers and following data to compare. Your export may not include it if the wrong information was selected. Request a new Threads export and check your choices. Do not rename or edit files to force a result.
+
+A list of accounts you blocked or unfollowed is not the same thing. It shows actions you took. It does not show people who unfollowed you.
+
+### Display Names Look Different
+
+A display name is the name shown on a profile. A username is the account handle. People can use the same display name so check the username before you decide who someone is.
+
+An account that changed its username may look like one person left and a new one arrived. A deactivated or removed account may also be missing from a newer list. Visit the profile before you assume someone chose to unfollow you.
+
+### Export Is Incomplete
+
+A short date range can leave out older records. A download can also stop before it finishes. Download the file again while it is still available. If names are still missing then request a new export with a wider date range.
+
+If you see an error that followers or following files cannot be found then check that you chose your Threads profile. A new export in JSON is worth a try. If it still fails you can [contact us](/contact/). Never email your password.
+
+### Threads and Instagram Exports Look Different
+
+Threads and Instagram are separate profiles with separate follower lists. Their export files may not use the same layout. A person can follow you on one app and not on the other.
+
+Use your Threads file in this Threads tool. Use our [Instagram Unfollow Tracker](/) for your Instagram export. You can also check [pending Instagram follow requests](/pending-requests/) with a separate tool.
+
+## Start With One Export
+
+Add your Threads ZIP to the tool above to see who does not follow you back. Save that file. Compare it with a newer export later to see what changed. You can tap Try demo if your file is not ready yet.
 
 ## Frequently Asked Questions
 
-**Does this work for private Threads accounts?**
-Yes, the export is tied to your own account's data, not to whether your profile is public or private. A private Threads account gets the same follower and following data in its export as a public one.
+**Does Threads tell you who unfollowed you?**
+We did not find an official Threads list of people who unfollowed you. Your follower count can change without showing you why. Comparing two exports is one way to find missing names.
 
-**How long does the Threads data request take?**
-Usually a few minutes to a few hours for most accounts. Meta's help pages mention a maximum wait of up to 30 days, though that's rare in practice.
+**Is one export enough?**
+One export is enough to find who does not follow you back. It is not enough to prove that someone unfollowed you. You need an earlier followers list for that.
 
-**Can I check someone else's Threads followers this way?**
-No, this method only works with your own export, since you need your own account password to request it. Seeing another account's followers this way would require their login, which no legitimate tool should ever ask you for.
+**Does the tool need my password?**
+No. You add your export file and the tool reads it in your browser. Meta may ask for your password during the export request but that step happens with Meta.
 
-**Is this the same as the Instagram Unfollow Tracker tool?**
-The underlying idea is the same, comparing one export against another, but the file structure isn't guaranteed to match. Instagram's export format is more consistently documented, while Threads exports have shown some inconsistency in file naming across different guides and tools, so a tool built for one usually needs small adjustments before it reads the other correctly.
+**How long does a Threads data request take?**
+We cannot promise a set time. We could not confirm one from Meta’s Threads help pages. Watch for Meta’s notice and check the export screen in Accounts Center.
+
+**Can I check someone else’s Threads followers?**
+This method is made for your own export. The tool does not look up another person by username. Do not ask anyone for their password. Only work with another account’s file if you have clear permission.
+
+**Is a Threads export the same as an Instagram export?**
+No. You need to select the profile you want to export. Check that your file is for Threads before you upload it here. An Instagram follower list does not show your Threads followers.
