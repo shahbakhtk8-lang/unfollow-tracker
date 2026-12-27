@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
@@ -22,9 +22,15 @@ const ContactPage = lazy(() => import("@/pages/ContactPage"));
 const BlogPage = lazy(() => import("@/pages/BlogPage"));
 const BlogPostPage = lazy(() => import("@/pages/BlogPostPage"));
 
-function PageLoader() {
+function PageLoader({ reserveGuideHeight = false }: { reserveGuideHeight?: boolean }) {
   return (
-    <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">
+    <div
+      className={
+        reserveGuideHeight
+          ? "guide-page-loader flex items-start justify-center pt-16 text-sm text-muted"
+          : "flex min-h-[40vh] items-center justify-center text-sm text-muted"
+      }
+    >
       Loading…
     </div>
   );
@@ -32,11 +38,13 @@ function PageLoader() {
 
 /** Header/footer shell for non-tool pages. Tool pages bring their own via ToolPageLayout. */
 function SiteShell() {
+  const { pathname } = useLocation();
+  const isGuide = pathname === "/guide" || pathname === "/guide/";
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
       <main className="flex-1">
-        <Suspense fallback={<PageLoader />}>
+        <Suspense fallback={<PageLoader reserveGuideHeight={isGuide} />}>
           <Outlet />
         </Suspense>
       </main>
