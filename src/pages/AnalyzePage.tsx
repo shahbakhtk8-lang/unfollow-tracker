@@ -5,7 +5,6 @@ import { Download, RotateCcw } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ZipDropzone } from "@/components/analyzer/ZipDropzone";
 import { AnalyzeErrorBoundary } from "@/components/analyzer/AnalyzeErrorBoundary";
 import { StatCard } from "@/components/analyzer/StatCard";
@@ -597,19 +596,17 @@ function AnalyzePage() {
 
         <section>
           {!insights ? (
-            <Card className="border-dashed">
-              <CardHeader>
-                <CardTitle>Results appear here</CardTitle>
-                <CardDescription>
-                  Upload a ZIP, compare two exports without saving, or try the demo from the home
-                  page. To track unfollows over time, save a snapshot, then upload a newer export
-                  with Compare selected.{" "}
-                  <Link to="/guide/" className="font-semibold text-primary hover:underline">
-                    Export guide
-                  </Link>
-                </CardDescription>
-              </CardHeader>
-            </Card>
+            <div className="max-w-3xl">
+              <h2 className="font-display text-2xl font-bold tracking-tight">Results appear here</h2>
+              <p className="mt-3 leading-relaxed text-muted">
+                Upload a ZIP, compare two exports without saving, or try the demo from the home
+                page. To track unfollows over time, save a snapshot, then upload a newer export
+                with Compare selected.{" "}
+                <Link to="/guide/" className="font-semibold text-primary hover:underline">
+                  Export guide
+                </Link>
+              </p>
+            </div>
           ) : (
             <>
               <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
