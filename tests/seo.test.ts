@@ -137,3 +137,16 @@ describe("guide CLS guard", () => {
     expect(prerender).toContain('rel="modulepreload"');
   });
 });
+
+describe("footer navigation", () => {
+  it("keeps only approved footer links in order and preserves header links", () => {
+    const footer = readFileSync(resolve("src/components/layout/SiteFooter.tsx"), "utf8");
+    const header = readFileSync(resolve("src/components/layout/SiteHeader.tsx"), "utf8");
+    const links = [...footer.matchAll(/to="([^"]+)"/g)].map((match) => match[1]);
+    expect(links).toEqual(["/about/", "/contact/", "/privacy/", "/terms/", "/disclaimer/"]);
+    expect(footer).not.toContain("Export guide");
+    expect(footer).not.toContain(">Analyze<");
+    expect(header).toContain('{ to: "/guide/", label: "Export guide" }');
+    expect(header).toContain('{ to: "/analyze/", label: "Analyze" }');
+  });
+});

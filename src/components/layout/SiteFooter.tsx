@@ -19,10 +19,10 @@ export function SiteFooter() {
             About
           </Link>
           <Link
-            to="/guide/"
+            to="/contact/"
             className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            Export guide
+            Contact
           </Link>
           <Link
             to="/privacy/"
@@ -31,28 +31,16 @@ export function SiteFooter() {
             Privacy
           </Link>
           <Link
-            to="/disclaimer/"
-            className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-          >
-            Disclaimer
-          </Link>
-          <Link
             to="/terms/"
             className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             Terms
           </Link>
           <Link
-            to="/contact/"
+            to="/disclaimer/"
             className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            Contact
-          </Link>
-          <Link
-            to="/analyze/"
-            className="hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-          >
-            Analyze
+            Disclaimer
           </Link>
         </nav>
       </div>
