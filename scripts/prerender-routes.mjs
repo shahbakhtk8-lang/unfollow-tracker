@@ -191,11 +191,11 @@ const ROUTES = [
   },
   {
     path: "/instagram-font-generator",
-    title: "Instagram Font Generator: 60+ Styles to Copy & Paste",
+    title: "Instagram Bio Fonts: 59 Styles to Copy and Paste Free",
     description:
-      "Free Instagram font generator with 60+ styles. Type your text, preview it for your bio, name or caption, and copy it in one tap. No signup needed.",
-    h1: "Instagram Font Generator",
-    summary: "Convert text to Unicode Instagram fonts in your browser and copy them into a bio or caption.",
+      "Free Instagram bio font generator with 59 styles plus Plain. Copy styled text for your bio and get clear tips on empty boxes and search and screen readers.",
+    h1: "Instagram Bio Fonts with 59 Styles plus Plain to Copy and Paste",
+    summary: "Instagram bio fonts are styled Unicode characters you can copy and paste into your profile.",
   },
   {
     path: "/instagram-highlights-viewer",

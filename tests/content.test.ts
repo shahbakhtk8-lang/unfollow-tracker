@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { ArticleSection } from "../src/components/content/ArticleSection";
 import { pendingRequestsJsonLd } from "../src/components/pending/jsonLd";
+import { fontJsonLd } from "../src/components/fontgen/breadcrumbJsonLd";
 import {
   isDraftArticle,
   isExternalArticleHref,
@@ -168,6 +169,14 @@ describe("article content", () => {
     );
   });
 
+  it("mirrors the six Font Generator FAQs in FAQPage JSON-LD", () => {
+    const graph = fontJsonLd()["@graph"] as Array<Record<string, unknown>>;
+    const faq = graph.find((node) => node["@type"] === "FAQPage");
+    const entities = faq?.mainEntity as Array<Record<string, unknown>>;
+    expect(entities).toHaveLength(6);
+    expect(entities[0]?.name).toBe("Where can I use Instagram fonts?");
+  });
+
   it("treats first-line <!-- draft --> as a hidden draft article", () => {
     expect(isDraftArticle("<!-- draft -->\n## Title\n\nBody")).toBe(true);
     expect(isDraftArticle("<!-- draft -->")).toBe(true);
@@ -180,29 +189,28 @@ describe("article content", () => {
     expect(source).not.toBeNull();
     expect(isDraftArticle(source ?? "")).toBe(false);
     expect(source).not.toContain("<!-- draft -->");
-    expect(source).toContain("# How to Use the Instagram Font Generator");
+    expect(source).toContain("# How to Use the Instagram Bio Font Generator");
 
     const { body, faqItems } = splitArticleFaq(source ?? "");
-    expect(faqItems).toHaveLength(7);
+    expect(faqItems).toHaveLength(6);
     const html = renderArticleHtml(body);
     expect(html).not.toMatch(/<style/i);
     expect(html).toMatch(/<h2\b/);
     expect(html).not.toMatch(/<h1\b/);
     expect(html).toContain("<ol>");
     expect(html).toContain("article-table-wrap--cols-2");
-    expect(html).toContain("<blockquote>");
     expect(html).toContain("<ol>");
     // Demoted # headings → h2 only (page hero keeps the sole h1).
     expect(html.match(/<h2\b/g)?.length).toBeGreaterThanOrEqual(3);
     expect(html).not.toMatch(/<h1\b/);
 
     const markup = renderArticleSection("instagram-font-generator");
-    expect(markup).toContain("How to Use the Instagram Font Generator");
+    expect(markup).toContain("How to Use the Instagram Bio Font Generator");
     expect(markup).toContain("Frequently Asked Questions");
     expect(markup).toContain("Where can I use Instagram fonts?");
-    expect(markup).toContain("Is my text saved or sent anywhere?");
+    expect(markup).toContain("Are Instagram fonts free and is my text saved?");
     expect(markup.match(/aria-expanded="true"/g)?.length).toBe(1);
-    expect(markup.match(/aria-expanded="false"/g)?.length).toBe(6);
+    expect(markup.match(/aria-expanded="false"/g)?.length).toBe(5);
   });
 
   it("renders internal and external article links with the correct attributes", () => {

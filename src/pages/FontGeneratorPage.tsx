@@ -8,7 +8,7 @@ import {
 } from "react";
 import { Link } from "react-router-dom";
 import { CopyToast, type ToastState } from "@/components/fontgen/CopyToast";
-import { fontBreadcrumbJsonLd } from "@/components/fontgen/breadcrumbJsonLd";
+import { fontJsonLd } from "@/components/fontgen/breadcrumbJsonLd";
 import { FontBreadcrumb } from "@/components/fontgen/FontBreadcrumb";
 import { FontHero } from "@/components/fontgen/FontHero";
 import { FontInputCard } from "@/components/fontgen/FontInputCard";
@@ -32,19 +32,19 @@ import {
   type StyleMeta,
 } from "@/lib/fontStyles";
 
-const META_TITLE = "Instagram Font Generator: 59 Styles + Plain to Copy & Paste";
+const META_TITLE = "Instagram Bio Fonts: 59 Styles to Copy and Paste Free";
 const META_DESCRIPTION =
-  "Free Instagram font generator with 59 font styles plus a plain text option. Type your text, preview it for your bio, name or caption, and copy it in one tap. No signup needed.";
+  "Free Instagram bio font generator with 59 styles plus Plain. Copy styled text for your bio and get clear tips on empty boxes and search and screen readers.";
 
 export default function FontGeneratorPage() {
-  const breadcrumbLd = useMemo(() => fontBreadcrumbJsonLd(), []);
+  const jsonLd = useMemo(() => fontJsonLd(), []);
 
   useDocumentMeta({
     title: META_TITLE,
     description: META_DESCRIPTION,
     canonical: `${SITE_URL}/instagram-font-generator/`,
-    jsonLd: breadcrumbLd,
-    jsonLdId: "fontgen-breadcrumb-jsonld",
+    jsonLd,
+    jsonLdId: "fontgen-jsonld",
   });
 
   const [rawText, setRawText] = useState("");
@@ -143,6 +143,8 @@ export default function FontGeneratorPage() {
     <ToolPageLayout
       articleSlug="instagram-font-generator"
       toolSlug="instagram-font-generator"
+      hideRelatedTools
+      plainArticle
     >
       <div className="mesh-bg fontgen-page">
         <div className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12">

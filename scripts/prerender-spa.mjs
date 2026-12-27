@@ -171,9 +171,9 @@ const ROUTES = [
   },
   {
     path: "/instagram-font-generator",
-    waitFor: "Instagram Font Generator",
-    h1: "Instagram Font Generator",
-    lead: "Free Instagram font generator with 60+ styles. Type your text, preview it for your bio, name or caption, and copy it in one tap. No signup needed.",
+    waitFor: "Instagram Bio Fonts with 59 Styles",
+    h1: "Instagram Bio Fonts with 59 Styles plus Plain to Copy and Paste",
+    lead: "Instagram bio fonts are styled Unicode characters you can copy and paste into your profile.",
   },
   {
     path: "/instagram-engagement-rate-calculator",
