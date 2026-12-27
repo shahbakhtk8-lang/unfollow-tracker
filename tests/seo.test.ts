@@ -123,3 +123,17 @@ describe("guide SEO", () => {
     expect(header).toContain("<Link to=\"/analyze/\">Upload ZIP</Link>");
   });
 });
+
+describe("guide CLS guard", () => {
+  it("reserves article height in the lazy loader and preloads guide chunks", () => {
+    const app = readFileSync(resolve("src/App.tsx"), "utf8");
+    const css = readFileSync(resolve("src/styles/globals.css"), "utf8");
+    const prerender = readFileSync(resolve("scripts/prerender-spa.mjs"), "utf8");
+    expect(app).toContain("guide-page-loader");
+    expect(app).toContain('pathname === "/guide/"');
+    expect(css).toContain(".guide-page-loader");
+    expect(css).toContain("min-height: 11200px");
+    expect(prerender).toContain("injectGuidePreloads");
+    expect(prerender).toContain('rel="modulepreload"');
+  });
+});

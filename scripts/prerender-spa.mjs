@@ -12,7 +12,7 @@
  */
 import { execSync } from "node:child_process";
 import { createServer } from "node:http";
-import { readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { join, extname } from "node:path";
 
 const dist = join(process.cwd(), "dist");
@@ -386,6 +386,39 @@ function captureStaticFallback() {
   }
 }
 
+/**
+ * Guide-only: preload the lazy Guide chunks (and the two text fonts) in the
+ * prerendered HTML so they download in parallel with the main bundle instead
+ * of after React mounts. Shortens the loader window that caused footer CLS;
+ * no other route's HTML changes.
+ */
+function injectGuidePreloads() {
+  const file = outFileFor("/guide");
+  if (!existsSync(file)) return;
+  const assets = readdirSync(join(dist, "assets"));
+  const pick = (prefix, ext) =>
+    assets.find((name) => name.startsWith(prefix) && name.endsWith(ext));
+  const modules = ["GuidePage-", "ArticleSection-", "content-"]
+    .map((prefix) => pick(prefix, ".js"))
+    .filter(Boolean)
+    .map((name) => `<link rel="modulepreload" crossorigin href="/assets/${name}">`);
+  const fonts = ["inter-latin-400-normal-", "plus-jakarta-sans-latin-800-normal-"]
+    .map((prefix) => pick(prefix, ".woff2"))
+    .filter(Boolean)
+    .map(
+      (name) =>
+        `<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${name}">`,
+    );
+  let html = readFileSync(file, "utf8");
+  const tags = [...modules, ...fonts]
+    .filter((tag) => !html.includes(tag.match(/href="([^"]+)"/)?.[1] ?? tag))
+    .join("");
+  if (!tags) return;
+  html = html.replace("</head>", `${tags}</head>`);
+  writeFileSync(file, html);
+  console.log(`prerender-spa: guide preloads → ${modules.length} modules, ${fonts.length} fonts`);
+}
+
 async function main() {
   if (!existsSync(join(dist, "index.html"))) {
     throw new Error("prerender-spa: dist/index.html missing — run vite build first");
@@ -396,6 +429,7 @@ async function main() {
     console.error("prerender-spa: browser capture failed:", err);
     captureStaticFallback();
   }
+  injectGuidePreloads();
   console.log(`prerender-spa: wrote HTML for ${String(ROUTES.length)} routes`);
 }
 

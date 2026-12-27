@@ -766,6 +766,31 @@ body {
   overflow-wrap: break-word;
 }
 
+/*
+ * Guide CLS guard: the prerendered article is replaced by the lazy-route
+ * loader while its chunk loads. Reserve at least the article height so the
+ * footer never jumps into the viewport and back down (CLS 0.352 culprit).
+ * Heights measured from the approved article; final layout is unchanged.
+ */
+.guide-page-loader {
+  min-height: 11200px;
+}
+@media (min-width: 480px) {
+  .guide-page-loader {
+    min-height: 9800px;
+  }
+}
+@media (min-width: 640px) {
+  .guide-page-loader {
+    min-height: 7600px;
+  }
+}
+@media (min-width: 1024px) {
+  .guide-page-loader {
+    min-height: 6600px;
+  }
+}
+
 /* Scroll reveal — progressive enhancement (visible without JS). */
 .article-reveal-ready .article-reveal-item {
   opacity: 0;
