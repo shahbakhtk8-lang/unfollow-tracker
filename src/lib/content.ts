@@ -484,8 +484,12 @@ export function renderArticleHtml(source: string): string {
 }
 
 /** Homepage-style plain article: no section cards or decorative step numbers. */
-export function renderPlainArticleHtml(source: string): string {
-  return wrapArticleTables(demoteArticleHeadings(renderMarkdownWithTables(source)));
+export function renderPlainArticleHtml(
+  source: string,
+  options?: { preserveHeadingLevels?: boolean },
+): string {
+  const html = renderMarkdownWithTables(source);
+  return wrapArticleTables(options?.preserveHeadingLevels ? html : demoteArticleHeadings(html));
 }
 
 /** Blog bodies already use ##/### under a page-level H1 — do not demote headings. */

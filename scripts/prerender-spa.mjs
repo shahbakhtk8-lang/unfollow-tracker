@@ -93,9 +93,9 @@ const ROUTES = [
   },
   {
     path: "/guide",
-    waitFor: "download your Instagram export",
-    h1: "How to download your Instagram export",
-    lead: "Request an official Meta export with Followers and following, then upload the ZIP on Analyze.",
+    waitFor: "How to Download Instagram Data for Followers and Following",
+    h1: "How to Download Instagram Data for Followers and Following",
+    lead: "Here is how to download Instagram data for your followers and following lists.",
   },
   {
     path: "/privacy",

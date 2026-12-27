@@ -159,6 +159,39 @@ describe("article content", () => {
     expect(markup).not.toContain("More tools");
   });
 
+  it("renders the Guide as a standalone H1 article with H2 sections and H2/H3 FAQs", () => {
+    const markup = renderToStaticMarkup(
+      createElement(
+        MemoryRouter,
+        null,
+        createElement(ArticleSection, {
+          slug: "guide",
+          variant: "home",
+          preserveHeadingLevels: true,
+        }) as ReactElement,
+      ),
+    );
+    // Exactly one H1: the article title. Sections stay H2, subsections H3.
+    expect(markup.match(/<h1\b/g)).toHaveLength(1);
+    expect(markup).toContain(
+      '<h1 id="how-to-download-instagram-data-for-followers-and-following">How to Download Instagram Data for Followers and Following</h1>',
+    );
+    expect(markup).toContain('<h2 id="quick-export-settings-checklist">');
+    expect(markup).toContain('<h3 id="pick-the-correct-instagram-profile">');
+    expect(markup).not.toMatch(/<h4\b/);
+    // FAQ heading is H2 and each of the six questions is an H3 accordion header.
+    expect(markup).toContain('<h2 id="frequently-asked-questions" class="article-heading">');
+    const faqMarkup = markup.slice(markup.indexOf('id="frequently-asked-questions"'));
+    expect(faqMarkup.match(/<h3\b/g)).toHaveLength(6);
+    expect(faqMarkup).toContain("How long does an Instagram data download take?");
+    expect(faqMarkup).toContain("Can I export another account’s followers list?");
+    // Exact sent-requests internal link with trailing slash.
+    expect(markup).toContain('href="/blog/see-sent-follow-requests-instagram/"');
+    expect(markup).toContain("how to see sent follow requests");
+    expect(markup).not.toContain("article-section-card");
+    expect(markup).not.toContain("More tools");
+  });
+
   it("mirrors the six Pending Requests FAQs in FAQPage JSON-LD", () => {
     const graph = pendingRequestsJsonLd()["@graph"] as Array<Record<string, unknown>>;
     const faq = graph.find((node) => node["@type"] === "FAQPage");
