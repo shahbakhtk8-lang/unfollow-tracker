@@ -634,6 +634,113 @@ body {
   margin-bottom: 0;
 }
 
+
+/* Homepage article style (Pending Requests only): plain max-w-3xl column,
+   matching HomePage h2/h3/p classes. No cards, bars or step numbers. */
+.article-prose--home {
+  max-width: 48rem;
+  font-size: 1rem;
+  line-height: 1.625;
+}
+.article-prose--home h2,
+.article-prose--home .article-heading {
+  margin: 3.5rem 0 0;
+  padding-left: 0;
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+.article-prose--home > div:first-child > p:first-child {
+  margin-top: 0;
+  font-size: 0.875rem;
+}
+.article-prose--home > div:first-child > h2:first-of-type {
+  margin-top: 1rem;
+}
+.article-prose--home h2::before,
+.article-prose--home h3::before,
+.article-prose--home .article-heading::before {
+  content: none;
+}
+.article-prose--home h3:not(.article-heading) {
+  margin: 2rem 0 0;
+  padding-left: 0;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.article-prose--home p {
+  margin: 1rem 0 0;
+  line-height: 1.625;
+  color: var(--color-muted);
+}
+.article-prose--home ul,
+.article-prose--home ol {
+  margin: 1rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--color-muted);
+}
+.article-prose--home ul li + li,
+.article-prose--home ol li + li {
+  margin-top: 0.5rem;
+}
+.article-prose--home ol {
+  display: block;
+  list-style-type: decimal;
+}
+.article-prose--home ol > li {
+  display: list-item;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.article-prose--home ol > li:hover {
+  transform: none;
+  box-shadow: none;
+}
+.article-prose--home ol > li::before,
+.article-prose--home ol > li::after {
+  content: none;
+}
+.article-prose--home .article-table-wrap {
+  margin: 1.5rem 0 0;
+  border-radius: 1rem;
+  background: transparent;
+  box-shadow: none;
+}
+.article-prose--home table {
+  font-size: 0.875rem;
+}
+.article-prose--home th {
+  background: var(--color-card);
+  color: var(--color-foreground);
+  font-family: inherit;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+}
+.article-prose--home td {
+  padding: 0.75rem 1rem;
+  color: var(--color-muted);
+}
+.article-prose--home tbody tr:nth-child(odd),
+.article-prose--home tbody tr:nth-child(even),
+.article-prose--home tbody tr:hover {
+  background: transparent;
+}
+.article-prose--home tbody td:first-child {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+.article-prose--home .article-faq {
+  margin-top: 0;
+}
+.article-prose--home .article-faq-accordion {
+  margin-top: 2rem;
+}
+.article-prose--home .article-faq-answer p {
+  margin-top: 0;
+}
+
 /* Scroll reveal — progressive enhancement (visible without JS). */
 .article-reveal-ready .article-reveal-item {
   opacity: 0;

@@ -423,8 +423,24 @@ export function wrapArticleSectionCards(
   options?: { numberH3Steps?: boolean },
 ): string {
   const numberH3Steps = options?.numberH3Steps !== false;
-  const parts = html.split(/(?=<h[23]\b)/i);
-  if (parts.length <= 1) return html;
+  const rawParts = html.split(/(?=<h[23]\b)/i);
+  if (rawParts.length <= 1) return html;
+  // A heading-only h2 (immediately followed by h3 subsections) shares one
+  // card with its subsections instead of rendering as an empty card.
+  const parts: string[] = [];
+  for (let i = 0; i < rawParts.length; i += 1) {
+    const part = rawParts[i]!;
+    if (/^\s*<h2\b[^>]*>[\s\S]*?<\/h2>\s*$/i.test(part)) {
+      let merged = part;
+      while (i + 1 < rawParts.length && /^\s*<h3\b/i.test(rawParts[i + 1]!)) {
+        i += 1;
+        merged += rawParts[i];
+      }
+      parts.push(merged);
+    } else {
+      parts.push(part);
+    }
+  }
   let step = 0;
   let sawFirstH2 = false;
   return parts
@@ -439,8 +455,15 @@ export function wrapArticleSectionCards(
           // Title block with nested subheads (homepage) — leave outside cards.
           if (h2PartHasNestedHeading(part)) return part;
         }
-        // Lead or later body h2: card chrome, no step number.
-        return `<div class="${ARTICLE_SECTION_CARD_CLASSES}">${part}</div>`;
+        // Lead or later body h2: card chrome, no step number. Merged
+        // subsections keep their step numbers inside the shared card.
+        const inner = numberH3Steps
+          ? part.replace(/<h3\b/gi, () => {
+              step += 1;
+              return `<span class="${ARTICLE_SECTION_STEP_NUMBER_CLASSES}" aria-hidden="true">${String(step)}</span><h3`;
+            })
+          : part;
+        return `<div class="${ARTICLE_SECTION_CARD_CLASSES}">${inner}</div>`;
       }
 
       if (!numberH3Steps) {
@@ -458,6 +481,11 @@ export function renderArticleHtml(source: string): string {
   return wrapArticleSectionCards(
     wrapArticleTables(demoteArticleHeadings(renderMarkdownWithTables(source))),
   );
+}
+
+/** Homepage-style plain article: no section cards or decorative step numbers. */
+export function renderPlainArticleHtml(source: string): string {
+  return wrapArticleTables(demoteArticleHeadings(renderMarkdownWithTables(source)));
 }
 
 /** Blog bodies already use ##/### under a page-level H1 — do not demote headings. */

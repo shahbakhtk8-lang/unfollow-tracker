@@ -3,11 +3,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { ArticleSection } from "../src/components/content/ArticleSection";
+import { pendingRequestsJsonLd } from "../src/components/pending/jsonLd";
 import {
   isDraftArticle,
   isExternalArticleHref,
   loadArticle,
   renderArticleHtml,
+  renderPlainArticleHtml,
   splitArticleFaq,
 } from "../src/lib/content";
 
@@ -104,12 +106,16 @@ describe("article content", () => {
   it("parses and renders the Pending Requests article FAQ accordion", () => {
     const source = loadArticle("pending-requests");
     expect(source).not.toBeNull();
-    expect(source).not.toMatch(/[—–]/);
+    expect(source).not.toMatch(/[\u2014\u2013]/);
+    expect(source).toContain("By Nehrosh Jadoon. Updated December 2026.");
+    expect(source).toContain("https://help.instagram.com/181231772500920");
+    expect(source).toContain("pending days shown");
+    expect(source).not.toContain("request dates shown");
     const { body, faqHeading, faqItems } = splitArticleFaq(source ?? "");
     expect(faqHeading).toBe("Frequently Asked Questions");
     expect(faqItems).toHaveLength(6);
     expect(faqItems.map((item) => item.question)).toEqual([
-      "How long can a pending request stay unaccepted?",
+      "Can I cancel all pending follow requests using this checker?",
       'What happens when I click "Cancel on Instagram"?',
       "Can I check pending requests for multiple accounts?",
       "Do I need to give my login credentials to check pending requests?",
@@ -117,61 +123,48 @@ describe("article content", () => {
       "Why does my export show no pending requests?",
     ]);
     expect(faqItems.every((item) => item.answer.length > 0)).toBe(true);
-    expect(body).not.toContain("Understanding Your Pending Follow Requests");
-    expect(body).toContain("Why Do You Have Pending Follow Requests?");
+    expect(body).toContain("How the Instagram Pending Requests Checker Works");
+    expect(body).toContain("A Practical Example of Reviewing Your List");
+    expect(body).not.toContain("Instagram Font Generator");
 
     const html = renderArticleHtml(body);
     expect(html).not.toMatch(/<h1\b/);
-    expect(html).not.toContain("Understanding Your Pending Follow Requests");
-    expect(html).toContain("How Our Tool Reads Your Pending Requests");
-    // Lead body is h2 card with no step number; remaining four body sections are numbered h3 cards.
-    const cardBlocks = [
-      ...html.matchAll(
-        /<div class="article-section-card[^"]*">([\s\S]*?)(?=<div class="article-section-card|$)/g,
-      ),
-    ];
-    expect(cardBlocks.length).toBe(5);
-    const bodyHeadings = cardBlocks.map((match) => {
-      const hasStepNumber = /article-section-step-number/.test(match[1] ?? "");
-      const heading = match[1]?.match(/<h([23])\b[^>]*>([\s\S]*?)<\/h\1>/i);
-      expect(heading).not.toBeNull();
-      return {
-        level: heading![1],
-        text: heading![2]?.replace(/<[^>]+>/g, "").trim(),
-        hasStepNumber,
-      };
-    });
-    expect(bodyHeadings.map((item) => item.level)).toEqual(["2", "3", "3", "3", "3"]);
-    expect(bodyHeadings.map((item) => item.hasStepNumber)).toEqual([
-      false,
-      true,
-      true,
-      true,
-      true,
-    ]);
-    expect(bodyHeadings.map((item) => item.text)).toEqual([
-      "Why Do You Have Pending Follow Requests?",
-      "How Our Tool Reads Your Pending Requests",
-      "Your Data Stays Safe in Your Browser",
-      "Why Some Requests Stay Pending for Years",
-      "How to Act on Your Pending Requests",
-    ]);
-    expect(html).toContain("rounded-2xl border border-border/80 bg-card/90");
-    expect(html).toContain("shadow-sm p-6");
-    expect(html).toContain("text-4xl font-extrabold text-primary/40");
-    expect(html).toContain(">1</span>");
-    expect(html).toContain(">4</span>");
-    expect(html).not.toContain(">5</span>");
+    expect(html).toContain("How the Instagram Pending Requests Checker Works");
+    expect(html).toContain("<table>");
+    expect(html).toContain("@sample.classmate");
 
-    const markup = renderArticleSection("pending-requests");
+    // Homepage-style plain rendering: no cards or decorative numbering.
+    const plain = renderPlainArticleHtml(body);
+    expect(plain).not.toContain("article-section-card");
+    expect(plain).not.toContain("article-section-step-number");
+    expect(plain).toContain("Why Do You Have Pending Follow Requests?");
+    expect(plain).toContain("Why Some Requests Stay Pending for Years");
+
+    const markup = renderToStaticMarkup(
+      createElement(
+        MemoryRouter,
+        null,
+        createElement(ArticleSection, { slug: "pending-requests", variant: "home" }) as ReactElement,
+      ),
+    );
     expect(markup).toContain("Frequently Asked Questions");
-    expect(markup).toContain("How long can a pending request stay unaccepted?");
+    expect(markup).toContain("Can I cancel all pending follow requests using this checker?");
     expect(markup.match(/aria-expanded="true"/g)?.length).toBe(1);
     expect(markup.match(/aria-expanded="false"/g)?.length).toBe(5);
-    expect(markup).not.toContain("**How long can a pending request");
-    expect(markup).toContain("article-section-card");
-    expect(markup).toMatch(
-      /<\/div><section class="article-faq"[\s\S]*Frequently Asked Questions/,
+    expect(markup).toContain("article-prose--home");
+    expect(markup).toContain("max-w-3xl");
+    expect(markup).not.toContain("article-section-card");
+    expect(markup).not.toContain("article-section-step-number");
+    expect(markup).not.toContain("More tools");
+  });
+
+  it("mirrors the six Pending Requests FAQs in FAQPage JSON-LD", () => {
+    const graph = pendingRequestsJsonLd()["@graph"] as Array<Record<string, unknown>>;
+    const faq = graph.find((node) => node["@type"] === "FAQPage");
+    const entities = faq?.mainEntity as Array<Record<string, unknown>>;
+    expect(entities).toHaveLength(6);
+    expect(entities[0]?.name).toBe(
+      "Can I cancel all pending follow requests using this checker?",
     );
   });
 

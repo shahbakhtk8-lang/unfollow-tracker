@@ -21,6 +21,10 @@ interface ToolPageLayoutProps {
   articleFeaturedImage?: ArticleFeaturedImage;
   /** Optional block between the article and the More tools cards. */
   afterArticle?: ReactNode;
+  /** Hide the More tools section (Pending Requests page only). */
+  hideRelatedTools?: boolean;
+  /** Homepage-style plain article (Pending Requests page only). */
+  plainArticle?: boolean;
   children: ReactNode;
 }
 
@@ -72,10 +76,12 @@ export function ToolPageLayout({
   toolSlug,
   articleFeaturedImage,
   afterArticle,
+  hideRelatedTools = false,
+  plainArticle = false,
   children,
 }: ToolPageLayoutProps) {
   const showArticle = useIdleMount(Boolean(articleSlug), 1600);
-  const showRelated = useIdleMount(true, 1200);
+  const showRelated = useIdleMount(!hideRelatedTools, 1200);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -97,12 +103,12 @@ export function ToolPageLayout({
               </figure>
             ) : null}
             <Suspense fallback={null}>
-              <ArticleSection slug={articleSlug} />
+              <ArticleSection slug={articleSlug} variant={plainArticle ? "home" : "cards"} />
             </Suspense>
             {afterArticle}
           </>
         ) : null}
-        {showRelated ? <RelatedTools toolSlug={toolSlug} /> : null}
+        {!hideRelatedTools && showRelated ? <RelatedTools toolSlug={toolSlug} /> : null}
       </main>
       <SiteFooter />
     </div>

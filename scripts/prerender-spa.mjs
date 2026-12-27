@@ -64,8 +64,8 @@ const ROUTES = [
   {
     path: "/pending-requests",
     waitFor: "Pending Follow Requests",
-    h1: "Instagram Pending Follow Requests Checker",
-    lead: "See which Instagram follow requests you sent are still waiting — even from years ago. Upload your official export ZIP. Private, in-browser analysis, no login.",
+    h1: "See Pending Follow Requests on Instagram",
+    lead: "You can see pending follow requests on Instagram with your official data export. Upload it to see which requests you sent were still waiting including ones from years ago. Everything runs on your device.",
   },
   {
     path: "/analyze",

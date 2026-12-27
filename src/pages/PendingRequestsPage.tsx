@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { Download, ExternalLink, Hourglass } from "lucide-react";
 import { ZipDropzone } from "@/components/analyzer/ZipDropzone";
 import { ParseProgressBar } from "@/components/analyzer/ParseProgressBar";
@@ -21,16 +20,20 @@ import {
   type PendingSortMode,
 } from "@/lib/pendingRequests";
 import { cn } from "@/lib/utils";
+import { pendingRequestsJsonLd } from "@/components/pending/jsonLd";
 
-const META_TITLE = "Instagram Pending Follow Requests Checker";
+const META_TITLE = "See Pending Follow Requests on Instagram | Free Checker";
 const META_DESCRIPTION =
-  "See which Instagram follow requests you sent are still waiting — even from years ago. Upload your official export ZIP. Private, in-browser analysis, no login.";
+  "See pending follow requests on Instagram that you sent. Check your official export in your browser and find requests still waiting. No password for this tool.";
 
 export default function PendingRequestsPage() {
+  const jsonLd = useMemo(() => pendingRequestsJsonLd(), []);
   useDocumentMeta({
     title: META_TITLE,
     description: META_DESCRIPTION,
     canonical: `${SITE_URL}/pending-requests/`,
+    jsonLd,
+    jsonLdId: "pending-requests-jsonld",
   });
 
   const [parsing, setParsing] = useState(false);
@@ -80,7 +83,7 @@ export default function PendingRequestsPage() {
   };
 
   return (
-    <ToolPageLayout articleSlug="pending-requests" toolSlug="pending-requests">
+    <ToolPageLayout articleSlug="pending-requests" toolSlug="pending-requests" hideRelatedTools plainArticle>
       <div className="mesh-bg">
         <section className="relative overflow-hidden px-4 pb-16 pt-12 sm:px-6 sm:pt-20">
           <div
@@ -93,21 +96,21 @@ export default function PendingRequestsPage() {
                 No password · Local analysis
               </p>
               <h1 className="font-display text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl">
-                Instagram Pending Follow Requests{" "}
+                See Pending Follow Requests on{" "}
                 <span className="bg-gradient-to-r from-primary to-violet-400 bg-clip-text text-transparent">
-                  Checker
+                  Instagram
                 </span>
               </h1>
               <p className="mt-5 max-w-lg text-lg text-muted">
-                Upload your official Instagram data export to see which follow requests you sent are
-                still waiting — including ones from years ago. Everything runs on your device. Need
-                the ZIP first? Follow the export steps on the{" "}
-                <Link
-                  to="/guide"
+                You can see pending follow requests on Instagram with your official data export.
+                Upload it to see which requests you sent were still waiting including ones from
+                years ago. Everything runs on your device. Need the ZIP first? Follow the{" "}
+                <a
+                  href="#download-your-instagram-data"
                   className="font-semibold text-primary underline underline-offset-2 hover:text-accent"
                 >
-                  Instagram export guide
-                </Link>
+                  export steps below
+                </a>
                 .
               </p>
               <div className="mt-8 flex flex-wrap gap-3">

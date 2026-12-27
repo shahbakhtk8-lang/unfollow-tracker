@@ -10,6 +10,7 @@ import {
   isDraftArticle,
   loadArticle,
   renderArticleHtml,
+  renderPlainArticleHtml,
   renderMarkdownFragment,
   slugifyHeading,
   splitArticleFaq,
@@ -72,7 +73,13 @@ function isModifiedClick(e: MouseEvent): boolean {
   return e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
 }
 
-export function ArticleSection({ slug }: { slug: string }) {
+export function ArticleSection({
+  slug,
+  variant = "cards",
+}: {
+  slug: string;
+  variant?: "cards" | "home";
+}) {
   const source = loadArticle(slug);
   const rootRef = useRef<HTMLElement>(null);
   const navigate = useNavigate();
@@ -81,8 +88,9 @@ export function ArticleSection({ slug }: { slug: string }) {
   if (!source || isDraftArticle(source)) return null;
 
   const { body, faqHeading, faqItems, afterFaq } = splitArticleFaq(source);
-  const html = body.trim() ? renderArticleHtml(body) : "";
-  const htmlTail = afterFaq.trim() ? renderArticleHtml(afterFaq) : "";
+  const render = variant === "home" ? renderPlainArticleHtml : renderArticleHtml;
+  const html = body.trim() ? render(body) : "";
+  const htmlTail = afterFaq.trim() ? render(afterFaq) : "";
   if (!html && faqItems.length === 0) return null;
 
   const faqId = slugifyHeading(faqHeading ?? "Frequently Asked Questions");
@@ -112,7 +120,13 @@ export function ArticleSection({ slug }: { slug: string }) {
       aria-label="Article"
       onClick={handleArticleClick}
     >
-      <article className="article-prose mx-auto">
+      <article
+        className={
+          variant === "home"
+            ? "article-prose article-prose--home mx-auto max-w-3xl"
+            : "article-prose mx-auto"
+        }
+      >
         {html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : null}
         {faqItems.length > 0 ? (
           <section className="article-faq" aria-labelledby={faqId}>
@@ -123,7 +137,11 @@ export function ArticleSection({ slug }: { slug: string }) {
               type="single"
               collapsible
               defaultValue="faq-0"
-              className="article-faq-accordion rounded-2xl border border-border bg-card px-4 shadow-sm"
+              className={
+                variant === "home"
+                  ? "article-faq-accordion"
+                  : "article-faq-accordion rounded-2xl border border-border bg-card px-4 shadow-sm"
+              }
             >
               {faqItems.map((item, index) => (
                 <AccordionItem key={item.question} value={`faq-${String(index)}`}>
