@@ -224,14 +224,14 @@ const ROUTES = [
   },
   {
     path: "/threads-unfollow-tracker",
-    title: "Threads Unfollow Tracker — See Who Unfollowed You",
+    title: "Threads Unfollow Tracker | See Who Unfollowed You",
     description:
-      "Find out who unfollowed you on Threads using your official Meta export. Free, no login — comparison runs fully in your browser.",
+      "Use the Threads Unfollow Tracker with your own Threads export to see who does not follow you back. Compare two exports to find who left. No password needed.",
     h1: "Threads Unfollow Tracker",
     summary:
       "Upload a Threads export ZIP to see who doesn’t follow back. Compare two exports for unfollow history — all in this browser.",
     image: `${SITE}/images/threads-unfollow-tracker-featured.webp`,
-    imageAlt: "Threads Unfollow Tracker — See Who Unfollowed You",
+    imageAlt: "Threads Unfollow Tracker | See Who Unfollowed You",
     imageWidth: "1280",
     imageHeight: "850",
     imageType: "image/webp",
