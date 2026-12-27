@@ -33,11 +33,11 @@ const ROUTES = [
   },
   {
     path: "/guide",
-    title: "How to Download Your Instagram Export (Followers & Following)",
+    title: "How to Download Instagram Data: Followers and Following",
     description:
-      "Step-by-step: request Instagram information, choose Followers and following, pick JSON, download the ZIP, and upload it on Analyze.",
-    h1: "How to download your Instagram export",
-    summary: "Request an official Meta export with Followers and following, then upload the ZIP on Analyze.",
+      "Learn how to download Instagram data on iPhone, Android or computer. Choose Followers and following, All time and JSON. Then save your ZIP within 4 days.",
+    h1: "How to Download Instagram Data for Followers and Following",
+    summary: "Here is how to download Instagram data for your followers and following lists. Open Meta Account or Accounts Center and go to Your information and permissions.",
   },
   {
     path: "/pending-requests",

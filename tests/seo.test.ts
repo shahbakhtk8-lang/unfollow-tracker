@@ -101,3 +101,18 @@ describe("home SEO", () => {
     expect(prerender).toContain('robots: "noindex, follow"');
   });
 });
+
+describe("guide SEO", () => {
+  it("uses final article, meta, FAQ schema and simple design", () => {
+    const page = readFileSync(resolve("src/pages/GuidePage.tsx"), "utf8");
+    const article = readFileSync(resolve("src/content/articles/guide.md"), "utf8");
+    expect(page).toContain("How to Download Instagram Data: Followers and Following");
+    expect(page).toContain('variant="home"');
+    expect(page).not.toContain("More tools");
+    expect(article).toContain("# How to Download Instagram Data for Followers and Following");
+    expect(article).toContain("](/analyze/)");
+    expect(article).toContain("](/pending-requests/)");
+    expect(article).toContain("](/blog/see-sent-follow-requests-instagram/)");
+    expect(article.match(/^\*\*.+\?\*\*$/gm)).toHaveLength(6);
+  });
+});
