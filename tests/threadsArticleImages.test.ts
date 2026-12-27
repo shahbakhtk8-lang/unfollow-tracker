@@ -21,7 +21,11 @@ describe("threads final article", () => {
     expect(html).toContain('href="/pending-requests/"');
     expect(faqItems).toHaveLength(6);
     expect(THREADS_FAQS).toHaveLength(6);
-    expect(afterFaq).toContain("Start With One Export");
+    expect(body).toContain("## Start With One Export");
+    expect(body.indexOf("## Start With One Export")).toBeLessThan(
+      source!.indexOf("## Frequently Asked Questions"),
+    );
+    expect(afterFaq).not.toContain("Start With One Export");
     expect(source).not.toMatch(/\d+\/9|publishing notes|Keep the existing interactive tool/);
   });
 });

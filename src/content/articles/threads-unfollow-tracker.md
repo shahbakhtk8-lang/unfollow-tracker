@@ -119,6 +119,10 @@ Threads and Instagram are separate profiles with separate follower lists. Their 
 
 Use your Threads file in this Threads tool. Use our [Instagram Unfollow Tracker](/) for your Instagram export. You can also check [pending Instagram follow requests](/pending-requests/) with a separate tool.
 
+## Start With One Export
+
+Add your Threads ZIP to the tool above to see who does not follow you back. Save that file. Compare it with a newer export later to see what changed. You can tap Try demo if your file is not ready yet.
+
 ## Frequently Asked Questions
 
 **Does Threads tell you who unfollowed you?**
@@ -138,7 +142,3 @@ This method is made for your own export. The tool does not look up another perso
 
 **Is a Threads export the same as an Instagram export?**
 No. You need to select the profile you want to export. Check that your file is for Threads before you upload it here. An Instagram follower list does not show your Threads followers.
-
-## Start With One Export
-
-Add your Threads ZIP to the tool above to see who does not follow you back. Save that file. Compare it with a newer export later to see what changed. You can tap Try demo if your file is not ready yet.
