@@ -513,10 +513,6 @@ export default function HomePage() {
                 </AccordionItem>
               ))}
             </Accordion>
-
-            <p className="mt-12 text-sm text-muted">
-              Built by Nehrosh Jadoon, founder of IGUnfollowed.com.
-            </p>
           </div>
         </article>
       </div>
