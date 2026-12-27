@@ -5,10 +5,10 @@ export function FontHero() {
     <header className="fontgen-hero relative">
       <div aria-hidden className="fontgen-hero-drift pointer-events-none absolute inset-0 -z-10" />
       <h1 className="fontgen-hero-title font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-        Instagram Font Generator
+        Instagram Bio Fonts with 59 Styles plus Plain to Copy and Paste
       </h1>
-      <p className="fontgen-hero-sub mt-3 max-w-xl text-base text-muted sm:text-lg">
-        Style bio, display name, or caption text with Unicode lettering — copy and paste into Instagram.
+      <p className="fontgen-hero-sub mt-3 max-w-3xl text-base text-muted sm:text-lg">
+        Instagram bio fonts are styled Unicode characters you can copy and paste into your profile. This free Instagram bio font generator offers 59 styles plus a Plain option. You can also use it for a display name or caption.
       </p>
       <ul className="mt-5 flex list-none flex-wrap gap-2 p-0">
         {CHIPS.map((label) => (
