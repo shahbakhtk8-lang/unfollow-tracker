@@ -132,6 +132,11 @@ describe("article content", () => {
     expect(html).toContain("<table>");
     expect(html).toContain("@sample.classmate");
 
+    // Heading-only section shares one card with its subsections.
+    expect(html).toMatch(
+      /article-section-card[^>]*>(?:(?!article-section-card)[\s\S])*Why Do You Have Pending Follow Requests\?(?:(?!article-section-card)[\s\S])*Why Some Requests Stay Pending for Years(?:(?!article-section-card)[\s\S])*The button shows Follow instead of Requested/,
+    );
+
     const markup = renderArticleSection("pending-requests");
     expect(markup).toContain("Frequently Asked Questions");
     expect(markup).toContain("Can I cancel all pending follow requests using this checker?");

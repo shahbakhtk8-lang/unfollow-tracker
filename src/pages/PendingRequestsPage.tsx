@@ -83,7 +83,7 @@ export default function PendingRequestsPage() {
   };
 
   return (
-    <ToolPageLayout articleSlug="pending-requests" toolSlug="pending-requests">
+    <ToolPageLayout articleSlug="pending-requests" toolSlug="pending-requests" hideRelatedTools>
       <div className="mesh-bg">
         <section className="relative overflow-hidden px-4 pb-16 pt-12 sm:px-6 sm:pt-20">
           <div
