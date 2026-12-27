@@ -601,10 +601,7 @@ function AnalyzePage() {
               <p className="mt-3 leading-relaxed text-muted">
                 Upload a ZIP, compare two exports without saving, or try the demo from the home
                 page. To track unfollows over time, save a snapshot, then upload a newer export
-                with Compare selected.{" "}
-                <Link to="/guide/" className="font-semibold text-primary hover:underline">
-                  Export guide
-                </Link>
+                with Compare selected.
               </p>
             </div>
           ) : (
