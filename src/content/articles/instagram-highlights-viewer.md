@@ -1,6 +1,6 @@
 # Instagram Highlights Viewer
 
-Instagram Highlights are the Stories a public account chooses to keep on its profile after the normal 24-hour window ends. This viewer lets you open any public account's Highlights by typing in a username, with no Instagram account or password required. Enter a username below, wait a few seconds, and up to 20 Highlights the account has pinned will load with its title and story count. You can then step through each Highlight and save the photos or videos you want to keep. For follower lists from your own export, use our [Unfollow Tracker](/) instead — that analysis stays in your browser.
+Instagram Highlights are the Stories a public account chooses to keep on its profile after the normal 24-hour window ends. This viewer lets you open any public account's Highlights by typing in a username, with no Instagram account or password required. Enter a username below, wait a few seconds, and up to 10 Highlights the account has pinned will load with its title and story count. You can then step through each Highlight and save the photos or videos you want to keep. For follower lists from your own export, use our [Unfollow Tracker](/) instead — that analysis stays in your browser.
 
 # What Are Instagram Highlights?
 

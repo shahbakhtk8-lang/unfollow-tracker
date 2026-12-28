@@ -94,31 +94,52 @@ describe("Apify request safeguards", () => {
     await fetchHighlightsFromApify("demo", "secret-test-token");
     const [url, init] = fetchMock.mock.calls[0] as unknown as [URL, RequestInit];
     expect(url.toString()).not.toContain("secret-test-token");
-    expect(url.searchParams.get("maxTotalChargeUsd")).toBe("0.125");
+    expect(url.searchParams.get("maxTotalChargeUsd")).toBe("0.25");
     expect(url.searchParams.get("maxItems")).toBe("200");
-    expect(url.pathname).toContain("data-slayer~instagram-highlights-scraper");
+    expect(url.pathname).toContain("benthepythondev~instagram-highlights-scraper");
     expect(url.searchParams.get("timeout")).toBe("60");
     expect(init.headers).toMatchObject({ Authorization: "Bearer secret-test-token" });
-    expect(JSON.parse(String(init.body))).toEqual({ username: "demo", maxResults: 20 });
+    expect(JSON.parse(String(init.body))).toEqual({ usernames: ["demo"], maxHighlightsPerUser: 10 });
     vi.unstubAllGlobals();
   });
 });
 
-describe("Apify transient empty dataset", () => {
-  it("retries once within the existing lookup charge cap", async () => {
-    const fetchMock = vi.fn()
-      .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 }))
-      .mockResolvedValueOnce(new Response(JSON.stringify([{
-        id: "album-1", title: "Travel", coverUrl: "https://example.com/c.jpg",
-        stories: [{ id: "s1", mediaType: "image", imageUrl: "https://example.com/a.jpg" }],
-      }]), { status: 200 }));
+describe("Apify dataset handling", () => {
+  it("does not duplicate a run for metadata-only rows without stories or covers", async () => {
+    const metadataOnly = Array.from({ length: 7 }, (_, index) => ({
+      id: String(index + 1),
+      title: `Highlight ${index + 1}`,
+      media_count: 10,
+      created_at: 1_700_000_000,
+      is_pinned_highlight: false,
+      latest_reel_media: 1_700_000_100,
+      reel_type: "highlight_reel",
+      is_archived: false,
+    }));
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify(metadataOnly), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(fetchHighlightsFromApify("nasa", "secret-test-token")).rejects.toMatchObject({
+      code: "SERVICE_UNAVAILABLE",
+      status: 503,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+  });
+
+  it("maps nested stories from the stories-returning Actor in one run", async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify([{
+      username: "nasa",
+      highlightId: "album-1",
+      title: "Travel",
+      coverUrl: "https://example.com/c.jpg",
+      mediaCount: 1,
+      stories: [{ id: "s1", mediaType: "image", imageUrl: "https://example.com/a.jpg", timestamp: 1_700_000_000 }],
+    }]), { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
     const result = await fetchHighlightsFromApify("nasa", "secret-test-token");
     expect(result.highlights).toHaveLength(1);
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-    for (const [url] of fetchMock.mock.calls as unknown as [URL, RequestInit][]) {
-      expect(url.searchParams.get("maxTotalChargeUsd")).toBe("0.125");
-    }
+    expect(result.highlights[0]!.stories).toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
     vi.unstubAllGlobals();
   });
 });

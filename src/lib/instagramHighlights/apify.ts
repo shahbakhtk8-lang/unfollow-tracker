@@ -1,6 +1,6 @@
 import { HighlightsApiError, type HighlightStory, type HighlightTray, type HighlightsResult } from "./types";
 
-const APIFY_ACTOR_PATH = "data-slayer~instagram-highlights-scraper";
+const APIFY_ACTOR_PATH = "benthepythondev~instagram-highlights-scraper";
 
 type ApifyMediaCandidate = { url?: string };
 type ApifyStoryItem = {
@@ -66,8 +66,6 @@ export const APIFY_SAFETY_LIMITS = {
   maxDatasetItems: 200,
   maxStoriesPerHighlight: 100,
   maxTotalChargeUsd: 0.25,
-  maxChargePerAttemptUsd: 0.125,
-  maxProviderAttempts: 2,
   timeoutSeconds: 60,
 } as const;
 
@@ -103,9 +101,9 @@ function storyFromItem(rawItem: ApifyStoryItem, trayId: string, index: number): 
 
 /**
  * Map Apify dataset items into the UI HighlightTray shape.
- * data-slayer returns highlight albums with stories included; row and nested
- * story shapes are both normalized. Both shapes are normalized here so
- * the existing design/viewer/download flow stays unchanged.
+ * benthepythondev returns one row per Highlight with nested stories.
+ * Metadata-only rows are not usable by the viewer and must not be treated
+ * as successful Highlights or retried as though the dataset were empty.
  */
 export function mapApifyItemsToResult(
   username: string,
@@ -183,22 +181,19 @@ function messageLooksNotFound(text: string): boolean {
 }
 
 /**
- * Call Apify run-sync-get-dataset-items for data-slayer/instagram-highlights-scraper.
- * Stories-included input fields: `username` and `maxResults`.
+ * Call Apify run-sync-get-dataset-items for
+ * benthepythondev/instagram-highlights-scraper.
+ * Input fields: `usernames` and `maxHighlightsPerUser` (Actor maximum 10).
+ * Exactly one provider run is made per uncached lookup: a non-empty but
+ * metadata-only/unusable dataset is an integration/provider failure, not a
+ * reason to spend free allowance on a duplicate retry.
  */
 export async function fetchHighlightsFromApify(
   username: string,
   apifyToken: string,
 ): Promise<HighlightsResult> {
-  // The Actor intermittently returns an empty dataset for profiles that do
-  // have Highlights. One bounded retry distinguishes that transient empty
-  // response from a genuine empty profile without weakening safeguards:
-  // attempts are serialized by fetchHighlights.ts and each attempt gets
-  // half of the existing $0.25 lookup charge cap.
-  for (let attempt = 1; attempt <= APIFY_SAFETY_LIMITS.maxProviderAttempts; attempt += 1) {
-    const result = await fetchHighlightsAttempt(username, apifyToken);
-    if (result) return result;
-  }
+  const result = await fetchHighlightsAttempt(username, apifyToken);
+  if (result) return result;
   throw new HighlightsApiError(
     "SERVICE_UNAVAILABLE",
     "Highlights are temporarily unavailable. Please try again later.",
@@ -215,7 +210,7 @@ async function fetchHighlightsAttempt(
   );
   url.searchParams.set("maxItems", String(APIFY_SAFETY_LIMITS.maxDatasetItems));
   url.searchParams.set("limit", String(APIFY_SAFETY_LIMITS.maxDatasetItems));
-  url.searchParams.set("maxTotalChargeUsd", String(APIFY_SAFETY_LIMITS.maxChargePerAttemptUsd));
+  url.searchParams.set("maxTotalChargeUsd", String(APIFY_SAFETY_LIMITS.maxTotalChargeUsd));
   url.searchParams.set("timeout", String(APIFY_SAFETY_LIMITS.timeoutSeconds));
 
   let response: Response;
@@ -229,8 +224,8 @@ async function fetchHighlightsAttempt(
       },
       signal: AbortSignal.timeout((APIFY_SAFETY_LIMITS.timeoutSeconds + 5) * 1000),
       body: JSON.stringify({
-        username,
-        maxResults: APIFY_SAFETY_LIMITS.maxHighlightsPerUser,
+        usernames: [username],
+        maxHighlightsPerUser: Math.min(APIFY_SAFETY_LIMITS.maxHighlightsPerUser, 10),
       }),
     });
   } catch {
@@ -293,7 +288,13 @@ async function fetchHighlightsAttempt(
   if (!Array.isArray(payload)) return null;
 
   const items = payload as ApifyHighlightItem[];
-  if (items.length === 0) return null;
+  if (items.length === 0) {
+    throw new HighlightsApiError(
+      "NO_HIGHLIGHTS",
+      "No Highlights were returned for this account.",
+      404,
+    );
+  }
 
   const combinedError = items
     .map((item) => `${item.error ?? ""} ${item.message ?? ""}`)
