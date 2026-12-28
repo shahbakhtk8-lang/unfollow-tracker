@@ -2,9 +2,12 @@ import { HighlightsApiError, type HighlightStory, type HighlightTray, type Highl
 
 const APIFY_ACTOR_PATH = "data-slayer~instagram-highlights-scraper";
 
+type ApifyMediaCandidate = { url?: string };
 type ApifyStoryItem = {
   id?: string | number;
-  mediaType?: string;
+  pk?: string | number;
+  mediaType?: string | number;
+  media_type?: string | number;
   type?: string;
   imageUrl?: string;
   photoUrl?: string;
@@ -17,8 +20,13 @@ type ApifyStoryItem = {
   media_url?: string;
   timestamp?: number | string;
   takenAt?: number | string;
+  taken_at?: number | string;
   createdAt?: number | string;
+  created_at?: number | string;
   isVideo?: boolean;
+  image_versions2?: { candidates?: ApifyMediaCandidate[] };
+  video_versions?: ApifyMediaCandidate[];
+  media?: ApifyStoryItem;
 };
 
 type ApifyHighlightItem = ApifyStoryItem & {
@@ -37,6 +45,10 @@ type ApifyHighlightItem = ApifyStoryItem & {
   cover_image_url?: string;
   thumbnail_url?: string;
   image_url?: string;
+  media_count?: number;
+  mediaCount?: number;
+  cover_media?: ApifyStoryItem;
+  cover_media_cropped_thumbnail?: ApifyMediaCandidate;
   stories?: ApifyStoryItem[];
   items?: ApifyStoryItem[];
   error?: string;
@@ -54,6 +66,8 @@ export const APIFY_SAFETY_LIMITS = {
   maxDatasetItems: 200,
   maxStoriesPerHighlight: 100,
   maxTotalChargeUsd: 0.25,
+  maxChargePerAttemptUsd: 0.125,
+  maxProviderAttempts: 2,
   timeoutSeconds: 60,
 } as const;
 
@@ -61,15 +75,16 @@ function httpsUrl(value: unknown): string | undefined {
   return typeof value === "string" && value.trim().startsWith("https://") ? value.trim() : undefined;
 }
 
-function storyFromItem(item: ApifyStoryItem, trayId: string, index: number): HighlightStory | null {
-  const videoUrl = httpsUrl(item.videoUrl) ?? httpsUrl(item.video_url);
-  const imageUrl = httpsUrl(item.imageUrl) ?? httpsUrl(item.image_url) ?? httpsUrl(item.photoUrl) ?? httpsUrl(item.thumbnailUrl) ?? httpsUrl(item.thumbnail_url);
+function storyFromItem(rawItem: ApifyStoryItem, trayId: string, index: number): HighlightStory | null {
+  const item = rawItem.media ?? rawItem;
+  const videoUrl = httpsUrl(item.videoUrl) ?? httpsUrl(item.video_url) ?? httpsUrl(item.video_versions?.[0]?.url);
+  const imageUrl = httpsUrl(item.imageUrl) ?? httpsUrl(item.image_url) ?? httpsUrl(item.photoUrl) ?? httpsUrl(item.thumbnailUrl) ?? httpsUrl(item.thumbnail_url) ?? httpsUrl(item.image_versions2?.candidates?.[0]?.url);
   const genericUrl = httpsUrl(item.mediaUrl) ?? httpsUrl(item.media_url);
-  const declared = `${item.mediaType ?? ""} ${item.type ?? ""}`.toLowerCase();
-  const isVideo = Boolean(videoUrl) || declared.includes("video") || item.isVideo === true;
+  const declared = `${item.mediaType ?? ""} ${item.media_type ?? ""} ${item.type ?? ""}`.toLowerCase();
+  const isVideo = Boolean(videoUrl) || declared.includes("video") || declared.trim() === "2" || item.isVideo === true;
   const mediaUrl = isVideo ? videoUrl ?? genericUrl : imageUrl ?? genericUrl;
   if (!mediaUrl) return null;
-  const rawTime = item.timestamp ?? item.takenAt ?? item.createdAt;
+  const rawTime = item.timestamp ?? item.takenAt ?? item.taken_at ?? item.createdAt ?? item.created_at;
   let takenAt: string | undefined;
   if (typeof rawTime === "number" && Number.isFinite(rawTime)) {
     takenAt = new Date(rawTime > 10_000_000_000 ? rawTime : rawTime * 1000).toISOString();
@@ -78,7 +93,7 @@ function storyFromItem(item: ApifyStoryItem, trayId: string, index: number): Hig
     if (!Number.isNaN(parsed.getTime())) takenAt = parsed.toISOString();
   }
   return {
-    id: String(item.id ?? `${trayId}-${String(index)}`),
+    id: String(item.id ?? item.pk ?? `${trayId}-${String(index)}`),
     type: isVideo ? "video" : "image",
     mediaUrl,
     thumbnailUrl: imageUrl,
@@ -98,24 +113,25 @@ export function mapApifyItemsToResult(
 ): HighlightsResult {
   const traysById = new Map<string, HighlightTray>();
 
-  const ensureTray = (item: ApifyHighlightItem): HighlightTray | null => {
+  const ensureTray = (item: ApifyHighlightItem, isAlbum: boolean): HighlightTray | null => {
     const title = (item.highlightTitle ?? item.title ?? item.name ?? "").trim() || "Highlight";
-    const id = String(item.highlightId ?? title);
+    const id = String(item.highlightId ?? (isAlbum ? item.id : undefined) ?? title);
     let tray = traysById.get(id);
     if (!tray) {
       if (traysById.size >= APIFY_SAFETY_LIMITS.maxHighlightsPerUser) return null;
       tray = { id, title, coverUrl: "", stories: [] };
       traysById.set(id, tray);
     }
+    const coverStory = item.cover_media ? storyFromItem(item.cover_media, id, 0) : null;
     const cover = httpsUrl(item.highlightCoverUrl) ?? httpsUrl(item.coverUrl) ??
-      httpsUrl(item.coverImageUrl) ?? httpsUrl(item.cover_image) ?? httpsUrl(item.cover_url) ?? httpsUrl(item.cover_image_url) ?? httpsUrl(item.thumbnail_url) ?? httpsUrl(item.image_url);
+      httpsUrl(item.coverImageUrl) ?? httpsUrl(item.cover_image) ?? httpsUrl(item.cover_url) ?? httpsUrl(item.cover_image_url) ?? httpsUrl(item.cover_media_cropped_thumbnail?.url) ?? coverStory?.thumbnailUrl ?? coverStory?.mediaUrl ?? httpsUrl(item.thumbnail_url) ?? httpsUrl(item.image_url);
     if (cover && !tray.coverUrl) tray.coverUrl = cover;
     return tray;
   };
 
   for (const item of items.slice(0, APIFY_SAFETY_LIMITS.maxDatasetItems)) {
     const nested = item.stories ?? item.items;
-    const tray = ensureTray(item);
+    const tray = ensureTray(item, Array.isArray(nested));
     if (!tray) continue;
     if (Array.isArray(nested)) {
       for (const storyItem of nested.slice(0, APIFY_SAFETY_LIMITS.maxStoriesPerHighlight)) {
@@ -134,10 +150,24 @@ export function mapApifyItemsToResult(
   }
 
   if (trays.length === 0) {
+    const explicitlyEmpty = items.length > 0 && items.every((item) =>
+      (item.media_count ?? item.mediaCount) === 0 &&
+      !(item.stories?.length || item.items?.length),
+    );
+    if (explicitlyEmpty) {
+      throw new HighlightsApiError(
+        "NO_HIGHLIGHTS",
+        "No Highlights were returned for this account.",
+        404,
+      );
+    }
+    // An empty or unusable Actor dataset is not proof that the profile has
+    // no Highlights. Treat it as a transient provider failure so it is not
+    // negative-cached and can be retried by the caller below.
     throw new HighlightsApiError(
-      "NO_HIGHLIGHTS",
-      "No Highlights were returned for this account.",
-      404,
+      "SERVICE_UNAVAILABLE",
+      "Highlights are temporarily unavailable. Please try again later.",
+      503,
     );
   }
 
@@ -160,12 +190,32 @@ export async function fetchHighlightsFromApify(
   username: string,
   apifyToken: string,
 ): Promise<HighlightsResult> {
+  // The Actor intermittently returns an empty dataset for profiles that do
+  // have Highlights. One bounded retry distinguishes that transient empty
+  // response from a genuine empty profile without weakening safeguards:
+  // attempts are serialized by fetchHighlights.ts and each attempt gets
+  // half of the existing $0.25 lookup charge cap.
+  for (let attempt = 1; attempt <= APIFY_SAFETY_LIMITS.maxProviderAttempts; attempt += 1) {
+    const result = await fetchHighlightsAttempt(username, apifyToken);
+    if (result) return result;
+  }
+  throw new HighlightsApiError(
+    "SERVICE_UNAVAILABLE",
+    "Highlights are temporarily unavailable. Please try again later.",
+    503,
+  );
+}
+
+async function fetchHighlightsAttempt(
+  username: string,
+  apifyToken: string,
+): Promise<HighlightsResult | null> {
   const url = new URL(
     `https://api.apify.com/v2/actors/${APIFY_ACTOR_PATH}/run-sync-get-dataset-items`,
   );
   url.searchParams.set("maxItems", String(APIFY_SAFETY_LIMITS.maxDatasetItems));
   url.searchParams.set("limit", String(APIFY_SAFETY_LIMITS.maxDatasetItems));
-  url.searchParams.set("maxTotalChargeUsd", String(APIFY_SAFETY_LIMITS.maxTotalChargeUsd));
+  url.searchParams.set("maxTotalChargeUsd", String(APIFY_SAFETY_LIMITS.maxChargePerAttemptUsd));
   url.searchParams.set("timeout", String(APIFY_SAFETY_LIMITS.timeoutSeconds));
 
   let response: Response;
@@ -240,18 +290,10 @@ export async function fetchHighlightsFromApify(
     );
   }
 
-  if (!Array.isArray(payload)) {
-    throw new HighlightsApiError("SERVICE_UNAVAILABLE", "Highlights are temporarily unavailable. Please try again later.", 503);
-  }
+  if (!Array.isArray(payload)) return null;
 
   const items = payload as ApifyHighlightItem[];
-  if (items.length === 0) {
-    throw new HighlightsApiError(
-      "NO_HIGHLIGHTS",
-      "No Highlights were returned for this account.",
-      404,
-    );
-  }
+  if (items.length === 0) return null;
 
   const combinedError = items
     .map((item) => `${item.error ?? ""} ${item.message ?? ""}`)
@@ -261,6 +303,13 @@ export async function fetchHighlightsFromApify(
       "USAGE_LIMIT_REACHED",
       "Highlights are temporarily unavailable because the lookup limit was reached. Please try again later.",
       503,
+    );
+  }
+  if (/no highlights?|has no highlights?/i.test(combinedError)) {
+    throw new HighlightsApiError(
+      "NO_HIGHLIGHTS",
+      "No Highlights were returned for this account.",
+      404,
     );
   }
   if (messageLooksPrivate(combinedError)) {
@@ -278,5 +327,10 @@ export async function fetchHighlightsFromApify(
     );
   }
 
-  return mapApifyItemsToResult(username, items);
+  try {
+    return mapApifyItemsToResult(username, items);
+  } catch (error) {
+    if (error instanceof HighlightsApiError && error.code === "SERVICE_UNAVAILABLE") return null;
+    throw error;
+  }
 }

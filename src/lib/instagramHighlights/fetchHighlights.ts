@@ -93,7 +93,7 @@ export async function fetchInstagramHighlights(
     } catch (error) {
       if (
         error instanceof HighlightsApiError &&
-        ["PRIVATE_ACCOUNT", "NOT_FOUND", "NO_HIGHLIGHTS"].includes(error.code)
+        ["PRIVATE_ACCOUNT", "NOT_FOUND"].includes(error.code)
       ) {
         cache.set(username, {
           error,

@@ -68,6 +68,16 @@ describe("fetchInstagramHighlights safeguards", () => {
     expect(provider).toHaveBeenCalledTimes(5);
   });
 
+  it("does not negative-cache NO_HIGHLIGHTS", async () => {
+    const provider = vi.fn(async () => {
+      throw new HighlightsApiError("NO_HIGHLIGHTS", "No Highlights were returned for this account.", 404);
+    });
+    const options = { apifyToken: "test-token", clientIp: "9.9.9.9", provider };
+    await expect(fetchInstagramHighlights("demo", options)).rejects.toMatchObject({ code: "NO_HIGHLIGHTS" });
+    await expect(fetchInstagramHighlights("demo", options)).rejects.toMatchObject({ code: "NO_HIGHLIGHTS" });
+    expect(provider).toHaveBeenCalledTimes(2);
+  });
+
   it("rejects invalid usernames before provider use", async () => {
     const provider = vi.fn();
     await expect(fetchInstagramHighlights("!!!", { apifyToken: "x", provider })).rejects.toMatchObject({ code: "INVALID_USERNAME" });
@@ -84,12 +94,31 @@ describe("Apify request safeguards", () => {
     await fetchHighlightsFromApify("demo", "secret-test-token");
     const [url, init] = fetchMock.mock.calls[0] as unknown as [URL, RequestInit];
     expect(url.toString()).not.toContain("secret-test-token");
-    expect(url.searchParams.get("maxTotalChargeUsd")).toBe("0.25");
+    expect(url.searchParams.get("maxTotalChargeUsd")).toBe("0.125");
     expect(url.searchParams.get("maxItems")).toBe("200");
     expect(url.pathname).toContain("data-slayer~instagram-highlights-scraper");
     expect(url.searchParams.get("timeout")).toBe("60");
     expect(init.headers).toMatchObject({ Authorization: "Bearer secret-test-token" });
     expect(JSON.parse(String(init.body))).toEqual({ username: "demo", maxResults: 20 });
+    vi.unstubAllGlobals();
+  });
+});
+
+describe("Apify transient empty dataset", () => {
+  it("retries once within the existing lookup charge cap", async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify([]), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify([{
+        id: "album-1", title: "Travel", coverUrl: "https://example.com/c.jpg",
+        stories: [{ id: "s1", mediaType: "image", imageUrl: "https://example.com/a.jpg" }],
+      }]), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await fetchHighlightsFromApify("nasa", "secret-test-token");
+    expect(result.highlights).toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    for (const [url] of fetchMock.mock.calls as unknown as [URL, RequestInit][]) {
+      expect(url.searchParams.get("maxTotalChargeUsd")).toBe("0.125");
+    }
     vi.unstubAllGlobals();
   });
 });
@@ -140,13 +169,28 @@ describe("mapApifyItemsToResult", () => {
     expect(result.highlights[1]!.coverUrl).toBe("https://example.com/c.jpg");
   });
 
-  it("throws NO_HIGHLIGHTS when Apify returns nothing usable", () => {
+  it("treats an empty Actor dataset as transient, not proof of no Highlights", () => {
     expect(() => mapApifyItemsToResult("x", [])).toThrowError(HighlightsApiError);
     try {
       mapApifyItemsToResult("x", []);
     } catch (error) {
-      expect(error).toMatchObject({ code: "NO_HIGHLIGHTS" });
+      expect(error).toMatchObject({ code: "SERVICE_UNAVAILABLE", status: 503 });
     }
+  });
+
+  it("maps documented album ids and Instagram-style nested media fields", () => {
+    const result = mapApifyItemsToResult("mr_nehrosh", [{
+      id: "album-1",
+      title: "Travel",
+      media_count: 2,
+      cover_media_cropped_thumbnail: { url: "https://example.com/cover.jpg" },
+      items: [
+        { pk: "s1", media_type: 1, taken_at: 1_700_000_000, image_versions2: { candidates: [{ url: "https://example.com/a.jpg" }] } },
+        { pk: "s2", media_type: 2, taken_at: 1_700_000_100, image_versions2: { candidates: [{ url: "https://example.com/thumb.jpg" }] }, video_versions: [{ url: "https://example.com/b.mp4" }] },
+      ],
+    }]);
+    expect(result.highlights[0]).toMatchObject({ id: "album-1", title: "Travel", coverUrl: "https://example.com/cover.jpg" });
+    expect(result.highlights[0]!.stories.map((story) => story.type)).toEqual(["image", "video"]);
   });
 });
 

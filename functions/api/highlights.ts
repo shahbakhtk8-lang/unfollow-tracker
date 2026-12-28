@@ -29,11 +29,15 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
   const normalized = parseInstagramUsername(username);
   const edgeCache = (globalThis as { caches?: { default?: EdgeCache } }).caches?.default;
   const cacheKey = normalized
-    ? new Request(`${new URL(context.request.url).origin}/api/highlights-cache-v6/${encodeURIComponent(normalized)}`)
+    ? new Request(`${new URL(context.request.url).origin}/api/highlights-cache-v7/${encodeURIComponent(normalized)}`)
     : null;
   if (edgeCache && cacheKey) {
     const cached = await edgeCache.match(cacheKey).catch(() => undefined);
-    if (cached) return cached;
+    if (cached) {
+      const hit = new Response(cached.body, cached);
+      hit.headers.set("X-Highlights-Cache", "HIT");
+      return hit;
+    }
   }
 
   try {
@@ -42,7 +46,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
       context.request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
       "unknown";
     const data = await fetchInstagramHighlights(username, { apifyToken, clientIp });
-    const response = json(200, { ok: true, data } satisfies HighlightsApiSuccessBody);
+    const response = json(200, { ok: true, data } satisfies HighlightsApiSuccessBody, "MISS");
     if (edgeCache && cacheKey) {
       const cacheResponse = new Response(response.clone().body, {
         status: 200,
@@ -61,11 +65,11 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
         ok: false,
         code: error.code,
         message: error.message,
-      } satisfies HighlightsApiErrorBody);
+      } satisfies HighlightsApiErrorBody, "MISS");
       if (
         edgeCache &&
         cacheKey &&
-        ["PRIVATE_ACCOUNT", "NOT_FOUND", "NO_HIGHLIGHTS"].includes(error.code)
+        ["PRIVATE_ACCOUNT", "NOT_FOUND"].includes(error.code)
       ) {
         const cacheResponse = new Response(response.clone().body, {
           status: error.status,
@@ -98,12 +102,13 @@ export async function onRequest(context: PagesContext): Promise<Response> {
   return onRequestGet(context);
 }
 
-function json(status: number, body: unknown): Response {
+function json(status: number, body: unknown, cacheState?: "HIT" | "MISS"): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
+      ...(cacheState ? { "X-Highlights-Cache": cacheState } : {}),
     },
   });
 }
