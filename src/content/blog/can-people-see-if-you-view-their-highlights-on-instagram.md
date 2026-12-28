@@ -87,6 +87,10 @@ There are privacy risks on your side too. A website can record the username you 
 
 Instagram says not to share your password with people you do not trust and to revoke access for third party applications that may expose login information. If you already shared it then change your password right away. Remove access for apps you do not recognize. Turning on two factor authentication adds another layer of protection.
 
+## The Bottom Line
+
+Someone may see your view when the story in their Highlight is still recent. Instagram documents a 48 hour window for checking story viewers. It does not guarantee that older Highlight views are anonymous. Watch only what you are comfortable having the owner know about. To check follower changes on your own account you can try our [Unfollow Tracker](/).
+
 ## Frequently Asked Questions
 
 **Does Instagram send a notification when you view a Highlight?**
@@ -101,6 +105,3 @@ They do not expire after 24 hours like a normal story. A Highlight stays until i
 
 Do not count on it. Do not assume a public profile will always open while logged out. Creating an account and using the official app is the more reliable choice. A private profile will still require the owner’s approval.
 
-## The Bottom Line
-
-Someone may see your view when the story in their Highlight is still recent. Instagram documents a 48 hour window for checking story viewers. It does not guarantee that older Highlight views are anonymous. Watch only what you are comfortable having the owner know about. To check follower changes on your own account you can try our [Unfollow Tracker](/).

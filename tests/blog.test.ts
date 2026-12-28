@@ -221,7 +221,8 @@ describe("blog can-people-see-if-you-view-their-highlights-on-instagram post", (
       "Do Instagram Highlights expire?",
       "Can you view highlights without an Instagram account?",
     ]);
-    expect(afterFaq).toContain("## The Bottom Line");
+    expect(body).toContain("## The Bottom Line");
+    expect(afterFaq).toBe("");
     const html = renderBlogHtml(body);
     expect(html.match(/article-table-wrap--cols-2/g)).toHaveLength(1);
     expect(html.match(/article-table-wrap--cols-many/g)).toHaveLength(1);
