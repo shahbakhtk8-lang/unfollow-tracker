@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from "react";
-import { Loader2, Sparkles } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { HighlightsGrid } from "@/components/highlights/HighlightsGrid";
 import { HighlightViewer } from "@/components/highlights/HighlightViewer";
 import { ToolPageLayout } from "@/components/layout/ToolPageLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { HIGHLIGHTS_BLOG_LISTING_POST } from "@/content/blog/posts";
 import { SITE_URL } from "@/content/seo";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { requestHighlights } from "@/lib/instagramHighlights/client";
@@ -66,82 +68,94 @@ export default function HighlightsViewerPage() {
     setStoryIndex(0);
   };
 
+  const publishedLabel = new Date(
+    `${HIGHLIGHTS_BLOG_LISTING_POST.publishedAt}T12:00:00`,
+  ).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
   return (
     <ToolPageLayout
       articleSlug="instagram-highlights-viewer"
       toolSlug="instagram-highlights-viewer"
-      articleFeaturedImage={{
-        src: FEATURED_IMAGE_PATH,
-        alt: FEATURED_IMAGE_ALT,
-        width: FEATURED_IMAGE_WIDTH,
-        height: FEATURED_IMAGE_HEIGHT,
-      }}
+      hideRelatedTools
+      blogArticle
+      compactArticleTop
     >
-      <div className="mesh-bg">
-        <section className="relative overflow-hidden px-4 pb-12 pt-12 sm:px-6 sm:pt-20">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-primary/20 blur-3xl"
+      <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+        <p className="text-sm text-muted">
+          <Link
+            to="/blog/"
+            className="font-semibold text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            Blog
+          </Link>
+          <span aria-hidden="true"> · </span>
+          <time dateTime={HIGHLIGHTS_BLOG_LISTING_POST.publishedAt}>{publishedLabel}</time>
+        </p>
+
+        <h1 className="mt-3 font-display text-4xl font-bold tracking-tight">
+          Instagram Highlights Viewer
+        </h1>
+        <p className="mt-4 text-lg text-muted">
+          Paste a public Instagram username or profile link to browse Highlights, step through
+          stories, and download photos — without signing in.
+        </p>
+
+        <figure className="mt-8 overflow-hidden rounded-2xl border border-border bg-card">
+          <img
+            src={FEATURED_IMAGE_PATH}
+            alt={FEATURED_IMAGE_ALT}
+            width={FEATURED_IMAGE_WIDTH}
+            height={FEATURED_IMAGE_HEIGHT}
+            className="h-auto w-full object-cover"
+            decoding="async"
           />
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />
-              Free · No login
-            </p>
-            <h1 className="font-display text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl">
-              Instagram{" "}
-              <span className="bg-gradient-to-r from-primary to-violet-400 bg-clip-text text-transparent">
-                Highlights Viewer
-              </span>
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-lg text-muted">
-              Paste a public Instagram username or profile link to browse Highlights, step through
-              stories, and download photos — without signing in.
-            </p>
+        </figure>
 
-            <form
-              onSubmit={(e) => void onSubmit(e)}
-              className="mx-auto mt-8 flex w-full max-w-xl flex-col gap-3 sm:flex-row"
-            >
-              <label className="sr-only" htmlFor="highlights-username">
-                Instagram username or profile link
-              </label>
-              <Input
-                id="highlights-username"
-                name="username"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="@username or instagram.com/username"
-                autoComplete="off"
-                spellCheck={false}
-                disabled={loading}
-                className="sm:flex-1"
-              />
-              <Button type="submit" size="lg" disabled={loading || query.trim().length === 0}>
-                {loading ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                    Loading…
-                  </>
-                ) : (
-                  "View Highlights"
-                )}
-              </Button>
-            </form>
-            <p className="mt-3 text-xs text-muted">
-              Try <span className="font-medium text-foreground">demo</span> for sample data, or{" "}
-              <span className="font-medium text-foreground">private</span> /{" "}
-              <span className="font-medium text-foreground">notfound</span> /{" "}
-              <span className="font-medium text-foreground">empty</span> /{" "}
-              <span className="font-medium text-foreground">ratelimit</span> to preview error states.
-            </p>
-          </div>
-        </section>
+        <section className="mt-10" aria-label="Instagram Highlights Viewer">
+          <form
+            onSubmit={(e) => void onSubmit(e)}
+            className="flex w-full flex-col gap-3 sm:flex-row"
+          >
+            <label className="sr-only" htmlFor="highlights-username">
+              Instagram username or profile link
+            </label>
+            <Input
+              id="highlights-username"
+              name="username"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="@username or instagram.com/username"
+              autoComplete="off"
+              spellCheck={false}
+              disabled={loading}
+              className="sm:flex-1"
+            />
+            <Button type="submit" size="lg" disabled={loading || query.trim().length === 0}>
+              {loading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                  Loading…
+                </>
+              ) : (
+                "View Highlights"
+              )}
+            </Button>
+          </form>
+          <p className="mt-3 text-xs text-muted">
+            Try <span className="font-medium text-foreground">demo</span> for sample data, or{" "}
+            <span className="font-medium text-foreground">private</span> /{" "}
+            <span className="font-medium text-foreground">notfound</span> /{" "}
+            <span className="font-medium text-foreground">empty</span> /{" "}
+            <span className="font-medium text-foreground">ratelimit</span> to preview error states.
+          </p>
 
-        <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
           {loading ? (
             <div
-              className="flex min-h-40 flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card p-8 text-sm text-muted"
+              className="mt-8 flex min-h-40 flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card p-8 text-sm text-muted"
               role="status"
               aria-live="polite"
             >
@@ -152,7 +166,7 @@ export default function HighlightsViewerPage() {
 
           {!loading && error ? (
             <div
-              className="rounded-2xl border border-danger/30 bg-danger/5 px-5 py-4 text-sm text-foreground"
+              className="mt-8 rounded-2xl border border-danger/30 bg-danger/5 px-5 py-4 text-sm text-foreground"
               role="alert"
             >
               <p className="font-display font-semibold text-danger">Couldn’t load Highlights</p>
@@ -161,14 +175,16 @@ export default function HighlightsViewerPage() {
           ) : null}
 
           {!loading && result ? (
-            <HighlightsGrid
-              username={result.username}
-              highlights={result.highlights}
-              onSelect={openTray}
-            />
+            <div className="mt-8">
+              <HighlightsGrid
+                username={result.username}
+                highlights={result.highlights}
+                onSelect={openTray}
+              />
+            </div>
           ) : null}
         </section>
-      </div>
+      </article>
 
       {activeTray ? (
         <HighlightViewer

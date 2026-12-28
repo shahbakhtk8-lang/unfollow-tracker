@@ -43,7 +43,6 @@ const moreTools = [
     label: "Instagram Engagement Rate Calculator",
     to: "/instagram-engagement-rate-calculator/",
   },
-  { label: "Instagram Highlights Viewer", to: "/instagram-highlights-viewer/" },
 ];
 
 const exampleRows: [string, string][] = [

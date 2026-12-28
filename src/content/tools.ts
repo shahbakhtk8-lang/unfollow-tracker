@@ -49,15 +49,6 @@ export const tools: ToolEntry[] = [
     icon: "type",
   },
   {
-    slug: "instagram-highlights-viewer",
-    name: "Instagram Highlights Viewer",
-    shortDescription:
-      "View public Instagram Highlights by username — browse covers, stories, and download photos. No Instagram login.",
-    href: "/instagram-highlights-viewer/",
-    status: "live",
-    icon: "sparkles",
-  },
-  {
     slug: "instagram-grid-maker",
     name: "Instagram Grid Maker",
     shortDescription:

@@ -25,6 +25,8 @@ interface ToolPageLayoutProps {
   hideRelatedTools?: boolean;
   /** Homepage-style plain article (Pending Requests page only). */
   plainArticle?: boolean;
+  /** Existing blog-page article chrome without numbered step cards. */
+  blogArticle?: boolean;
   /** Keep article ##/### as H2/H3 under the tool page H1. */
   preserveArticleHeadingLevels?: boolean;
   /** Reduce empty space between tool, featured image and article. */
@@ -82,6 +84,7 @@ export function ToolPageLayout({
   afterArticle,
   hideRelatedTools = false,
   plainArticle = false,
+  blogArticle = false,
   preserveArticleHeadingLevels = false,
   compactArticleTop = false,
   children,
@@ -113,7 +116,7 @@ export function ToolPageLayout({
             <Suspense fallback={null}>
               <ArticleSection
                 slug={articleSlug}
-                variant={plainArticle ? "home" : "cards"}
+                variant={plainArticle ? "home" : blogArticle ? "blog" : "cards"}
                 preserveHeadingLevels={preserveArticleHeadingLevels}
                 compactTop={compactArticleTop}
               />

@@ -80,7 +80,7 @@ export function ArticleSection({
   compactTop = false,
 }: {
   slug: string;
-  variant?: "cards" | "home";
+  variant?: "cards" | "home" | "blog";
   /** Standalone article pages (e.g. /guide/) own their H1: keep #/##/### as H1/H2/H3. */
   preserveHeadingLevels?: boolean;
   /** Reduce space above the article when a featured image sits directly over it. */
@@ -97,7 +97,7 @@ export function ArticleSection({
   const render = (source: string) =>
     variant === "home"
       ? renderPlainArticleHtml(source, { preserveHeadingLevels })
-      : renderArticleHtml(source);
+      : renderArticleHtml(source, { numberH3Steps: variant !== "blog" });
   const html = body.trim() ? render(body) : "";
   const htmlTail = afterFaq.trim() ? render(afterFaq) : "";
   if (!html && faqItems.length === 0) return null;
@@ -125,7 +125,11 @@ export function ArticleSection({
   return (
     <section
       ref={rootRef}
-      className={`border-t border-border bg-background px-4 sm:px-6 ${compactTop ? "pb-16 pt-8" : "py-16"}`}
+      className={
+        variant === "blog"
+          ? "bg-background px-4 pb-16 pt-2 sm:px-6"
+          : `border-t border-border bg-background px-4 sm:px-6 ${compactTop ? "pb-16 pt-8" : "py-16"}`
+      }
       aria-label="Article"
       onClick={handleArticleClick}
     >
@@ -133,7 +137,9 @@ export function ArticleSection({
         className={
           variant === "home"
             ? `article-prose article-prose--home mx-auto max-w-3xl${preserveHeadingLevels ? " article-prose--standalone" : ""}`
-            : "article-prose mx-auto"
+            : variant === "blog"
+              ? "article-prose mx-auto max-w-3xl"
+              : "article-prose mx-auto"
         }
       >
         {html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : null}
