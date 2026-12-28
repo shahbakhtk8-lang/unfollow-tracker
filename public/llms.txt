@@ -11,7 +11,6 @@
 ## Instagram utilities
 
 - [Instagram Font Generator](https://igunfollowed.com/instagram-font-generator): Style bio, display name, or caption text with Unicode lettering — free, in your browser.
-- [Instagram Highlights Viewer](https://igunfollowed.com/instagram-highlights-viewer): View public Instagram Highlights by username — browse covers, stories, and download photos. No Instagram login.
 - [Instagram Grid Maker](https://igunfollowed.com/instagram-grid-maker): Split one photo into a profile grid or carousel — crop, preview 3:4 thumbnails, download tiles in your browser.
 
 ## Guides
@@ -23,4 +22,5 @@
 - [Followers vs Following on Instagram: Ratio and Meaning (2026)](https://igunfollowed.com/blog/followers-vs-following-instagram): Learn what followers vs following means and how to work out your ratio. See the lists behind the numbers with no password.
 - [Does Instagram Notify When You Unfollow Someone? (2026)](https://igunfollowed.com/blog/does-instagram-notify-when-you-unfollow): See what Instagram says about unfollow and mute and block and remove follower in one table.
 - [Ghost Followers on Instagram: How to Find and Remove Them](https://igunfollowed.com/blog/ghost-followers-instagram): Learn what ghost followers on Instagram are and how to find inactive or fake accounts. Remove unwanted followers safely without sharing your password.
+- [Can People See If You View Their Highlights on Instagram?](https://igunfollowed.com/blog/can-people-see-if-you-view-their-highlights-on-instagram/): What the 48 hour story viewer limit means for public and private Highlights.
 - [Blog](https://igunfollowed.com/blog): Articles on Instagram export workflows and related tools.

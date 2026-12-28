@@ -84,6 +84,7 @@ export default function BlogPostPage() {
   const rootRef = useRef<HTMLElement>(null);
   const navigate = useNavigate();
   useArticleReveal(rootRef);
+  const faqData = post && source ? splitArticleFaq(source) : null;
 
   useDocumentMeta(
     post
@@ -105,7 +106,9 @@ export default function BlogPostPage() {
                 image: blogPostImageUrl(post),
                 datePublished: post.publishedAt,
                 mainEntityOfPage: blogPostCanonical(post.slug),
-                author: { "@type": "Organization", name: "IGUnfollowed" },
+                author: post.authorName
+                  ? { "@type": "Person", name: post.authorName }
+                  : { "@type": "Organization", name: "IGUnfollowed" },
                 publisher: { "@type": "Organization", name: "IGUnfollowed" },
               },
               {
@@ -116,6 +119,21 @@ export default function BlogPostPage() {
                   { "@type": "ListItem", position: 3, name: post.title, item: blogPostCanonical(post.slug) },
                 ],
               },
+              ...(post.includeFaqSchema && faqData && faqData.faqItems.length > 0
+                ? [
+                    {
+                      "@type": "FAQPage",
+                      mainEntity: faqData.faqItems.map((item) => ({
+                        "@type": "Question",
+                        name: item.question,
+                        acceptedAnswer: {
+                          "@type": "Answer",
+                          text: item.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
+                        },
+                      })),
+                    },
+                  ]
+                : []),
             ],
           },
           jsonLdId: "blog-post-jsonld",
@@ -131,7 +149,7 @@ export default function BlogPostPage() {
     return <Navigate to="/blog" replace />;
   }
 
-  const { body, faqHeading, faqItems, afterFaq } = splitArticleFaq(source);
+  const { body, faqHeading, faqItems, afterFaq } = faqData ?? splitArticleFaq(source);
   const VIDEO_MARKER = "<!-- blog-video -->";
   const markerAt = body.indexOf(VIDEO_MARKER);
   const bodyBefore = markerAt >= 0 ? body.slice(0, markerAt) : body;

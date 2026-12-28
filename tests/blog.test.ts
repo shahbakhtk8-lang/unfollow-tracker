@@ -199,3 +199,32 @@ describe("blog app-to-monitor-instagram-followers post", () => {
     expect(html).not.toMatch(/<h3\b[^>]*>Do follower trackers work\?/);
   });
 });
+
+
+describe("blog can-people-see-if-you-view-their-highlights-on-instagram post", () => {
+  it("registers approved metadata and parses exact FAQs", () => {
+    const post = getBlogPost("can-people-see-if-you-view-their-highlights-on-instagram");
+    expect(post?.title).toBe("Can People See If You View Their Highlights on Instagram?");
+    expect(post?.metaTitle).toBe("Can People See If You View Their Instagram Highlights?");
+    expect(post?.metaDescription).toBe(
+      "Can people see if you view their highlights on Instagram? Learn what the 48 hour story viewer limit means and who can see public and private Highlights.",
+    );
+    expect(post?.authorName).toBe("Nehrosh Jadoon");
+    expect(post?.includeFaqSchema).toBe(true);
+    const source = loadBlogMarkdown("can-people-see-if-you-view-their-highlights-on-instagram");
+    expect(source).toContain("By Nehrosh Jadoon, founder of IGUnfollowed.com");
+    expect(source).toContain("Our previous Instagram Highlights Viewer has been retired.");
+    expect(source).not.toContain("Publishing Notes");
+    const { body, faqItems, afterFaq } = splitArticleFaq(source!);
+    expect(faqItems.map((item) => item.question)).toEqual([
+      "Does Instagram send a notification when you view a Highlight?",
+      "Do Instagram Highlights expire?",
+      "Can you view highlights without an Instagram account?",
+    ]);
+    expect(afterFaq).toContain("## The Bottom Line");
+    const html = renderBlogHtml(body);
+    expect(html.match(/article-table-wrap--cols-2/g)).toHaveLength(1);
+    expect(html.match(/article-table-wrap--cols-many/g)).toHaveLength(1);
+    expect(html).toContain("/images/instagram-highlights-viewer-timeline.webp");
+  });
+});

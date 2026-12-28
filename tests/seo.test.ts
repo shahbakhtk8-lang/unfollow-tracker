@@ -83,7 +83,8 @@ describe("home SEO", () => {
     expect(xml).toContain("<lastmod>2026-11-25</lastmod>");
     expect(xml).toContain("<loc>https://igunfollowed.com/guide/</loc>");
     expect(xml).toContain("<loc>https://igunfollowed.com/privacy/</loc>");
-    expect(xml).toContain("<loc>https://igunfollowed.com/instagram-highlights-viewer/</loc>");
+    expect(xml).not.toContain("<loc>https://igunfollowed.com/instagram-highlights-viewer/</loc>");
+    expect(xml).toContain("<loc>https://igunfollowed.com/blog/can-people-see-if-you-view-their-highlights-on-instagram/</loc>");
     expect(xml).toContain("<loc>https://igunfollowed.com/instagram-grid-maker/</loc>");
     expect(xml).toContain("<loc>https://igunfollowed.com/blog/recent-followers/</loc>");
     expect(xml).toContain("<loc>https://igunfollowed.com/blog/app-to-monitor-instagram-followers/</loc>");
