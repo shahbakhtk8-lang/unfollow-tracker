@@ -797,6 +797,30 @@ body {
   }
 }
 
+/* Highlights blog loader reserves the article height so the footer is not
+   pushed out of the viewport when the lazy blog chunk replaces the loader. */
+.highlights-blog-page-loader {
+  min-height: 9600px;
+}
+@media (min-width: 480px) {
+  .highlights-blog-page-loader {
+    min-height: 8600px;
+  }
+}
+@media (min-width: 640px) {
+  .highlights-blog-page-loader {
+    min-height: 6200px;
+  }
+}
+
+/* 16:9 inline article images reserve their box before the file loads. */
+.article-prose img.article-img--16x9 {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 /* Scroll reveal — progressive enhancement (visible without JS). */
 .article-reveal-ready .article-reveal-item {
   opacity: 0;

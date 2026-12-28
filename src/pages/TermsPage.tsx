@@ -22,8 +22,7 @@ export default function TermsPage() {
       <h2 className="font-display text-xl font-bold">Service description</h2>
       <p className="mt-2 text-muted">
         Unfollow Tracker helps you analyze follower and following lists from your official Meta
-        (Instagram) or Threads data export in this browser. The former Highlights Viewer has been
-        retired and is no longer offered. The tools display information for your review; any follow or unfollow actions must
+        (Instagram) or Threads data export in this browser. The tools display information for your review; any follow or unfollow actions must
         be performed by you in the official Instagram app. Details on how we handle data are in our{" "}
         <Link to="/privacy/" className={linkClass}>
           Privacy Policy
