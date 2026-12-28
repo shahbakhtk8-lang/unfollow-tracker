@@ -71,7 +71,7 @@ export function engagementRateJsonLd(): Record<string, unknown> {
           "No Instagram login or password",
           "By-followers and by-reach formulas",
           "Optional averages from up to 12 posts",
-          "2026 reference ranges by account size",
+          "Manual likes and comments calculation",
           "Free, client-side only",
         ],
       },
