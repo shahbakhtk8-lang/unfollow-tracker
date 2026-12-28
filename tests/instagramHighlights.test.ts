@@ -85,10 +85,11 @@ describe("Apify request safeguards", () => {
     const [url, init] = fetchMock.mock.calls[0] as unknown as [URL, RequestInit];
     expect(url.toString()).not.toContain("secret-test-token");
     expect(url.searchParams.get("maxTotalChargeUsd")).toBe("0.25");
-    expect(url.searchParams.get("maxItems")).toBe("20");
+    expect(url.searchParams.get("maxItems")).toBe("200");
+    expect(url.pathname).toContain("khadinakbar~instagram-highlights-scraper");
     expect(url.searchParams.get("timeout")).toBe("60");
     expect(init.headers).toMatchObject({ Authorization: "Bearer secret-test-token" });
-    expect(JSON.parse(String(init.body))).toMatchObject({ maxHighlightsPerUser: 20 });
+    expect(JSON.parse(String(init.body))).toMatchObject({ usernames: ["demo"], includeStories: true, includeActiveStories: false, maxHighlightsPerUser: 20, maxItems: 200 });
     vi.unstubAllGlobals();
   });
 });
@@ -124,6 +125,19 @@ describe("mapApifyItemsToResult", () => {
     expect(result.highlights[0]!.stories).toHaveLength(2);
     expect(result.highlights[0]!.stories[1]!.type).toBe("video");
     expect(result.highlights[0]!.stories[1]!.mediaUrl).toContain("b.mp4");
+  });
+
+  it("groups khadinakbar one-row-per-story records into trays", () => {
+    const result = mapApifyItemsToResult("mr_nehrosh", [
+      { highlightId: "h1", highlightTitle: "Travel", highlightCoverUrl: "https://example.com/cover.jpg" },
+      { id: "s1", highlightId: "h1", highlightTitle: "Travel", mediaType: "image", imageUrl: "https://example.com/a.jpg", takenAt: "2026-12-01T00:00:00.000Z" },
+      { id: "s2", highlightId: "h1", highlightTitle: "Travel", mediaType: "video", imageUrl: "https://example.com/thumb.jpg", videoUrl: "https://example.com/b.mp4" },
+      { id: "s3", highlightId: "h2", highlightTitle: "Food", mediaUrl: "https://example.com/c.jpg" },
+    ]);
+    expect(result.highlights).toHaveLength(2);
+    expect(result.highlights[0]).toMatchObject({ id: "h1", title: "Travel", coverUrl: "https://example.com/cover.jpg" });
+    expect(result.highlights[0]!.stories.map((story) => story.type)).toEqual(["image", "video"]);
+    expect(result.highlights[1]!.coverUrl).toBe("https://example.com/c.jpg");
   });
 
   it("throws NO_HIGHLIGHTS when Apify returns nothing usable", () => {

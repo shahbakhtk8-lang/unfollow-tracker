@@ -9,7 +9,7 @@ export const HIGHLIGHTS_SAFETY_LIMITS = {
   globalUncachedPerDay: 20,
   maxQueuedProviderRuns: 5,
   maxHighlightsPerUser: 20,
-  maxDatasetItems: 20,
+  maxDatasetItems: 200,
   maxTotalChargeUsd: 0.25,
   providerTimeoutSeconds: 60,
 } as const;

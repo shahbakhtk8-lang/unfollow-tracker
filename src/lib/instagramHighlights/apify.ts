@@ -1,23 +1,39 @@
 import { HighlightsApiError, type HighlightStory, type HighlightTray, type HighlightsResult } from "./types";
 
-const APIFY_ACTOR_PATH = "seemuapps~instagram-highlights-scraper";
+const APIFY_ACTOR_PATH = "khadinakbar~instagram-highlights-scraper";
 
 type ApifyStoryItem = {
-  id?: string;
+  id?: string | number;
   mediaType?: string;
+  type?: string;
   imageUrl?: string;
+  photoUrl?: string;
+  mediaUrl?: string;
   videoUrl?: string;
-  timestamp?: number;
+  thumbnailUrl?: string;
+  timestamp?: number | string;
+  takenAt?: number | string;
+  createdAt?: number | string;
+  isVideo?: boolean;
 };
 
-type ApifyHighlightItem = {
+type ApifyHighlightItem = ApifyStoryItem & {
   username?: string;
-  highlightId?: string;
+  ownerUsername?: string;
+  highlightId?: string | number;
+  id?: string | number;
   title?: string;
+  highlightTitle?: string;
+  name?: string;
   coverUrl?: string;
+  highlightCoverUrl?: string;
+  coverImageUrl?: string;
+  cover_image?: string;
   stories?: ApifyStoryItem[];
+  items?: ApifyStoryItem[];
   error?: string;
   message?: string;
+  recordType?: string;
 };
 
 export type FetchHighlightsOptions = {
@@ -27,48 +43,86 @@ export type FetchHighlightsOptions = {
 
 export const APIFY_SAFETY_LIMITS = {
   maxHighlightsPerUser: 20,
-  maxDatasetItems: 20,
+  maxDatasetItems: 200,
   maxStoriesPerHighlight: 100,
   maxTotalChargeUsd: 0.25,
   timeoutSeconds: 60,
 } as const;
 
-/** Map Apify dataset items into the UI HighlightTray shape. */
+function httpsUrl(value: unknown): string | undefined {
+  return typeof value === "string" && value.trim().startsWith("https://") ? value.trim() : undefined;
+}
+
+function storyFromItem(item: ApifyStoryItem, trayId: string, index: number): HighlightStory | null {
+  const videoUrl = httpsUrl(item.videoUrl);
+  const imageUrl = httpsUrl(item.imageUrl) ?? httpsUrl(item.photoUrl) ?? httpsUrl(item.thumbnailUrl);
+  const genericUrl = httpsUrl(item.mediaUrl);
+  const declared = `${item.mediaType ?? ""} ${item.type ?? ""}`.toLowerCase();
+  const isVideo = Boolean(videoUrl) || declared.includes("video") || item.isVideo === true;
+  const mediaUrl = isVideo ? videoUrl ?? genericUrl : imageUrl ?? genericUrl;
+  if (!mediaUrl) return null;
+  const rawTime = item.timestamp ?? item.takenAt ?? item.createdAt;
+  let takenAt: string | undefined;
+  if (typeof rawTime === "number" && Number.isFinite(rawTime)) {
+    takenAt = new Date(rawTime > 10_000_000_000 ? rawTime : rawTime * 1000).toISOString();
+  } else if (typeof rawTime === "string" && rawTime.trim()) {
+    const parsed = new Date(rawTime);
+    if (!Number.isNaN(parsed.getTime())) takenAt = parsed.toISOString();
+  }
+  return {
+    id: String(item.id ?? `${trayId}-${String(index)}`),
+    type: isVideo ? "video" : "image",
+    mediaUrl,
+    thumbnailUrl: imageUrl,
+    takenAt,
+  };
+}
+
+/**
+ * Map Apify dataset items into the UI HighlightTray shape.
+ * khadinakbar returns one row per story (plus highlight records), while the
+ * previous Actor returned nested stories. Both shapes are normalized here so
+ * the existing design/viewer/download flow stays unchanged.
+ */
 export function mapApifyItemsToResult(
   username: string,
   items: ApifyHighlightItem[],
 ): HighlightsResult {
-  const trays: HighlightTray[] = [];
+  const traysById = new Map<string, HighlightTray>();
 
-  for (const item of items.slice(0, APIFY_SAFETY_LIMITS.maxHighlightsPerUser)) {
-    const title = (item.title ?? "").trim() || "Highlight";
+  const ensureTray = (item: ApifyHighlightItem): HighlightTray | null => {
+    const title = (item.highlightTitle ?? item.title ?? item.name ?? "").trim() || "Highlight";
     const id = String(item.highlightId ?? title);
-    const coverUrl = item.coverUrl?.trim() ?? "";
-    const stories: HighlightStory[] = [];
-
-    for (const [index, story] of (item.stories ?? []).slice(0, APIFY_SAFETY_LIMITS.maxStoriesPerHighlight).entries()) {
-      const isVideo = (story.mediaType ?? "").toLowerCase() === "video" && Boolean(story.videoUrl);
-      const mediaUrl = (isVideo ? story.videoUrl : story.imageUrl)?.trim();
-      if (!mediaUrl || !mediaUrl.startsWith("https://")) continue;
-      stories.push({
-        id: String(story.id ?? `${id}-${String(index)}`),
-        type: isVideo ? "video" : "image",
-        mediaUrl,
-        thumbnailUrl: story.imageUrl?.trim().startsWith("https://") ? story.imageUrl.trim() : undefined,
-        takenAt:
-          typeof story.timestamp === "number" && Number.isFinite(story.timestamp)
-            ? new Date(story.timestamp * 1000).toISOString()
-            : undefined,
-      });
+    let tray = traysById.get(id);
+    if (!tray) {
+      if (traysById.size >= APIFY_SAFETY_LIMITS.maxHighlightsPerUser) return null;
+      tray = { id, title, coverUrl: "", stories: [] };
+      traysById.set(id, tray);
     }
+    const cover = httpsUrl(item.highlightCoverUrl) ?? httpsUrl(item.coverUrl) ??
+      httpsUrl(item.coverImageUrl) ?? httpsUrl(item.cover_image);
+    if (cover && !tray.coverUrl) tray.coverUrl = cover;
+    return tray;
+  };
 
-    if (!coverUrl && stories.length === 0) continue;
-    trays.push({
-      id,
-      title,
-      coverUrl: coverUrl.startsWith("https://") ? coverUrl : stories[0]?.thumbnailUrl || stories[0]?.mediaUrl || "",
-      stories,
-    });
+  for (const item of items.slice(0, APIFY_SAFETY_LIMITS.maxDatasetItems)) {
+    const nested = item.stories ?? item.items;
+    const tray = ensureTray(item);
+    if (!tray) continue;
+    if (Array.isArray(nested)) {
+      for (const storyItem of nested.slice(0, APIFY_SAFETY_LIMITS.maxStoriesPerHighlight)) {
+        const story = storyFromItem(storyItem, tray.id, tray.stories.length);
+        if (story && tray.stories.length < APIFY_SAFETY_LIMITS.maxStoriesPerHighlight) tray.stories.push(story);
+      }
+    } else {
+      const story = storyFromItem(item, tray.id, tray.stories.length);
+      if (story && tray.stories.length < APIFY_SAFETY_LIMITS.maxStoriesPerHighlight) tray.stories.push(story);
+    }
+  }
+
+  const trays = [...traysById.values()].filter((tray) => tray.coverUrl || tray.stories.length > 0);
+  for (const tray of trays) {
+    if (!tray.coverUrl) tray.coverUrl = tray.stories[0]?.thumbnailUrl || tray.stories[0]?.mediaUrl || "";
   }
 
   if (trays.length === 0) {
@@ -91,8 +145,8 @@ function messageLooksNotFound(text: string): boolean {
 }
 
 /**
- * Call Apify run-sync-get-dataset-items for seemuapps/instagram-highlights-scraper.
- * Input schema field: `usernames` (string[]).
+ * Call Apify run-sync-get-dataset-items for khadinakbar/instagram-highlights-scraper.
+ * Input fields: `usernames`, `includeStories`, and `includeActiveStories`.
  */
 export async function fetchHighlightsFromApify(
   username: string,
@@ -118,7 +172,11 @@ export async function fetchHighlightsFromApify(
       signal: AbortSignal.timeout((APIFY_SAFETY_LIMITS.timeoutSeconds + 5) * 1000),
       body: JSON.stringify({
         usernames: [username],
+        includeStories: true,
+        includeActiveStories: false,
         maxHighlightsPerUser: APIFY_SAFETY_LIMITS.maxHighlightsPerUser,
+        maxHighlightsPerProfile: APIFY_SAFETY_LIMITS.maxHighlightsPerUser,
+        maxItems: APIFY_SAFETY_LIMITS.maxDatasetItems,
       }),
     });
   } catch {
