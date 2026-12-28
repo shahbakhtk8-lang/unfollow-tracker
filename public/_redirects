@@ -23,4 +23,6 @@
 
 
 /instagram-pending-follow-requests /pending-requests/ 301
+/instagram-pending-follow-requests/ /pending-requests/ 301
 /blog/recent-followers-instagram /blog/recent-followers/ 301
+/blog/recent-followers-instagram/ /blog/recent-followers/ 301
