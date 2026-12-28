@@ -6,7 +6,7 @@ export default function PrivacyPage() {
   useDocumentMeta({
     title: "Privacy Policy — Unfollow Tracker",
     description:
-      "How IGUnfollowed handles data: local ZIP analysis, optional IndexedDB snapshots, Highlights API lookups, and YouTube embeds.",
+      "How IGUnfollowed handles data: local ZIP analysis, optional IndexedDB snapshots, and YouTube embeds.",
     canonical: `${SITE_URL}/privacy/`,
   });
 
@@ -56,17 +56,14 @@ export default function PrivacyPage() {
       </section>
 
       <section>
-        <h2 className="font-display text-xl font-bold">Highlights Viewer</h2>
+        <h2 className="font-display text-xl font-bold">Retired Highlights Viewer</h2>
         <p className="mt-2 text-muted">
-          The Highlights Viewer does not use your Instagram export. When you look up a public
-          username, your browser requests <code>/api/highlights</code> on this site. That Cloudflare
-          Pages Function uses a third-party scraping service (Apify) to fetch publicly visible
-          Highlight metadata and media URLs. The username you typed is sent so the public profile
-          can be loaded. We do not ask for your Instagram password. We do not operate an application
-          user database of Highlights results. Apify processes the lookup under its own policies.
-          Your browser may load cover, image, or video files directly from the media URLs returned
-          for the lookup, so the media host receives the standard request information needed to
-          deliver those files. Media you download is saved to your device.
+          The former Highlights Viewer has been retired and this site no longer offers a Highlights
+          username lookup. When that tool was available, a public username was sent through this
+          site&apos;s former API endpoint to a third-party scraping service (Apify) so publicly
+          visible Highlight metadata and media URLs could load. We did not ask for your Instagram
+          password or operate an application user database of Highlights results. Apify processed
+          those historical lookups under its own policies.
         </p>
       </section>
 
@@ -75,8 +72,7 @@ export default function PrivacyPage() {
         <p className="mt-2 text-muted">
           The homepage and some articles can show a YouTube video. Thumbnails may be requested from
           Google&apos;s i.ytimg.com. Playing the video loads YouTube (Google) in an iframe. Those
-          requests follow Google&apos;s and YouTube&apos;s own policies. Highlights lookups also
-          contact Apify, as described above.
+          requests follow Google&apos;s and YouTube&apos;s own policies.
         </p>
       </section>
 
@@ -88,7 +84,7 @@ export default function PrivacyPage() {
           websites, measure ad performance, and provide personalized or non-personalized ads
           depending on your region and Google ad settings. You can manage ad personalization in Google <a href="https://adssettings.google.com/" className="font-semibold text-primary underline underline-offset-2 hover:text-accent">Ads Settings</a> and learn how Google uses data in its <a href="https://policies.google.com/technologies/ads" className="font-semibold text-primary underline underline-offset-2 hover:text-accent">advertising technologies policy</a> and <a href="https://policies.google.com/privacy" className="font-semibold text-primary underline underline-offset-2 hover:text-accent">privacy policy</a>. Optional snapshots, reviewed marks, ignore lists,
           and font favorites are not cookies: they live in IndexedDB or localStorage on this
-          device. YouTube or Apify may set their own cookies if you use those features. ZIP files
+          device. YouTube may set its own cookies if you use that feature. ZIP files
           are not uploaded, so there is no server-side auto-deletion of those files.
         </p>
       </section>
@@ -96,8 +92,7 @@ export default function PrivacyPage() {
       <section>
         <h2 className="font-display text-xl font-bold">Hosting</h2>
         <p className="mt-2 text-muted">
-          Public pages are static files on Cloudflare Pages over HTTPS. API routes under{" "}
-          <code>/api/*</code> run as Cloudflare Pages Functions. Cloudflare and other service
+          Public pages are static files on Cloudflare Pages over HTTPS. Cloudflare and other service
           providers necessarily receive standard request information, such as your IP address,
           browser details, requested URL, and request time, to deliver and protect the service.
           We do not run an account system or a database of your Instagram export. How you may use the tools is covered in our{" "}

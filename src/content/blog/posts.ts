@@ -16,9 +16,27 @@ export type BlogPostMeta = {
   imageHeight: number;
   youtubeVideoId: string;
   youtubeTitle: string;
+  authorName?: string;
+  includeFaqSchema?: boolean;
 };
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
+  {
+    slug: "can-people-see-if-you-view-their-highlights-on-instagram",
+    title: "Can People See If You View Their Highlights on Instagram?",
+    metaTitle: "Can People See If You View Their Instagram Highlights?",
+    metaDescription:
+      "Can people see if you view their highlights on Instagram? Learn what the 48 hour story viewer limit means and who can see public and private Highlights.",
+    publishedAt: "2026-12-28",
+    imagePath: "/images/can-people-see-if-you-view-their-highlights-on-instagram-featured.webp",
+    imageAlt: "Phone profile with round Highlight covers and an eye icon",
+    imageWidth: 1280,
+    imageHeight: 720,
+    youtubeVideoId: "",
+    youtubeTitle: "",
+    authorName: "Nehrosh Jadoon",
+    includeFaqSchema: true,
+  },
   {
     slug: "see-sent-follow-requests-instagram",
     title: "How to See Sent Follow Requests on Instagram",

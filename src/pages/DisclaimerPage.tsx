@@ -37,9 +37,8 @@ export default function DisclaimerPage() {
           Unfollow Tracker reads and compares the data inside the official export file Instagram
           provides to you. The accuracy and completeness of your results depend entirely on the
           export Instagram generates — we have no way to verify or correct Instagram&apos;s own
-          data. Results may not reflect real-time changes to your account. Highlights results
-          depend on the public information returned by the third-party lookup provider, and
-          calculator results depend on the numbers you enter.
+          data. Results may not reflect real-time changes to your account. Calculator results depend
+          on the numbers you enter.
         </p>
       </section>
 

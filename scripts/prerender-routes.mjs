@@ -51,9 +51,9 @@ const ROUTES = [
     path: "/privacy",
     title: "Privacy Policy — Unfollow Tracker",
     description:
-      "How IGUnfollowed handles data: local ZIP analysis, optional IndexedDB snapshots, Highlights API lookups, and YouTube embeds.",
+      "How IGUnfollowed handles data: local ZIP analysis, optional IndexedDB snapshots, and YouTube embeds.",
     h1: "Privacy Policy",
-    summary: "ZIP analysis stays in the browser. Highlights lookups go through our API. Optional snapshots stay on this device.",
+    summary: "ZIP analysis stays in the browser. Optional snapshots stay on this device.",
   },
   {
     path: "/terms",
@@ -198,17 +198,18 @@ const ROUTES = [
     summary: "Instagram bio fonts are styled Unicode characters you can copy and paste into your profile.",
   },
   {
-    path: "/instagram-highlights-viewer",
-    title: "View Instagram Highlights Anonymously – Free, No Login",
+    path: "/blog/can-people-see-if-you-view-their-highlights-on-instagram",
+    title: "Can People See If You View Their Instagram Highlights?",
     description:
-      "View anyone's public Instagram Highlights anonymously by username — no login needed. Browse stories, download photos and videos in original quality, free.",
-    h1: "Instagram Highlights Viewer",
-    summary: "Look up a public Instagram username to browse Highlights. This tool uses a server API, not your ZIP file.",
-    image: `${SITE}/images/instagram-highlights-viewer-featured.webp`,
-    imageAlt:
-      "Instagram Highlights Viewer — browse public highlight covers and download stories without login",
+      "Can people see if you view their highlights on Instagram? Learn what the 48 hour story viewer limit means and who can see public and private Highlights.",
+    h1: "Can People See If You View Their Highlights on Instagram?",
+    summary:
+      "They may be able to, especially when the story inside the Highlight is new. Instagram lets people see who viewed their story for up to 48 hours after they post it.",
+    image: `${SITE}/images/can-people-see-if-you-view-their-highlights-on-instagram-featured.webp`,
+    imageAlt: "Phone profile with round Highlight covers and an eye icon",
     imageWidth: "1280",
     imageHeight: "720",
+    imageType: "image/webp",
   },
   {
     path: "/instagram-grid-maker",

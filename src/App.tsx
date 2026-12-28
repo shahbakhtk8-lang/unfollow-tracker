@@ -8,7 +8,6 @@ import HomePage from "@/pages/HomePage";
 
 const PendingRequestsPage = lazy(() => import("@/pages/PendingRequestsPage"));
 const FontGeneratorPage = lazy(() => import("@/pages/FontGeneratorPage"));
-const HighlightsViewerPage = lazy(() => import("@/pages/HighlightsViewerPage"));
 const GridMakerPage = lazy(() => import("@/pages/GridMakerPage"));
 const ThreadsUnfollowTrackerPage = lazy(() => import("@/pages/ThreadsUnfollowTrackerPage"));
 const EngagementRateCalculatorPage = lazy(() => import("@/pages/EngagementRateCalculatorPage"));
@@ -83,14 +82,6 @@ export default function App() {
           element={
             <Suspense fallback={<PageLoader />}>
               <FontGeneratorPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/instagram-highlights-viewer"
-          element={
-            <Suspense fallback={<PageLoader />}>
-              <HighlightsViewerPage />
             </Suspense>
           }
         />

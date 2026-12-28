@@ -86,10 +86,10 @@ const ROUTES = [
     lead: "Upload your official Threads data export. One ZIP shows who doesn't follow back; two exports show who left. Everything runs in your browser.",
   },
   {
-    path: "/instagram-highlights-viewer",
-    waitFor: "Instagram Highlights Viewer",
-    h1: "Instagram Highlights Viewer",
-    lead: "View anyone's public Instagram Highlights anonymously by username — no login needed. Browse stories, download photos and videos in original quality, free.",
+    path: "/blog/can-people-see-if-you-view-their-highlights-on-instagram",
+    waitFor: "Can People See If You View Their Highlights",
+    h1: "Can People See If You View Their Highlights on Instagram?",
+    lead: "Can people see if you view their highlights on Instagram? They may be able to, especially when the story inside the Highlight is new.",
   },
   {
     path: "/guide",
@@ -101,7 +101,7 @@ const ROUTES = [
     path: "/privacy",
     waitFor: "Privacy Policy",
     h1: "Privacy Policy",
-    lead: "ZIP analysis stays in the browser. Highlights lookups go through our API. Optional snapshots stay on this device.",
+    lead: "ZIP analysis stays in the browser. Optional snapshots stay on this device.",
   },
   {
     path: "/terms",
