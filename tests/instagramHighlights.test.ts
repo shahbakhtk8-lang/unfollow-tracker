@@ -8,6 +8,10 @@ import {
 import { loadArticle, isDraftArticle, splitArticleFaq } from "../src/lib/content";
 import { resetHighlightsSafeguardsForTests } from "../src/lib/instagramHighlights/fetchHighlights";
 import { fetchHighlightsFromApify } from "../src/lib/instagramHighlights/apify";
+import type {
+  PersistentHighlightsCache,
+  PersistentHighlightsCacheEntry,
+} from "../src/lib/instagramHighlights/persistentCache";
 import { beforeEach, vi } from "vitest";
 
 describe("parseInstagramUsername", () => {
@@ -48,6 +52,110 @@ describe("fetchInstagramHighlights safeguards", () => {
     const c = await fetchInstagramHighlights("demo", options);
     expect(a).toEqual(b);
     expect(c).toEqual(a);
+    expect(provider).toHaveBeenCalledTimes(1);
+  });
+
+
+  it("serves normalized repeats from persistent cache after local reset", async () => {
+    const store = new Map<string, PersistentHighlightsCacheEntry>();
+    const persistentCache: PersistentHighlightsCache = {
+      async get(username) { return store.get(username) ?? null; },
+      async put(username, entry) { store.set(username, entry); },
+      async acquireLock() { return true; },
+      async releaseLock() {},
+    };
+    const provider = vi.fn(async (username: string) => ({
+      username,
+      highlights: [{ id: "1", title: "Travel", coverUrl: "https://example.com/c.jpg", stories: [] }],
+    }));
+    const base = { apifyToken: "test-token", clientIp: "2.2.2.2", provider, persistentCache };
+    const states: string[] = [];
+    const options = { ...base, onCacheState: (state: "HIT" | "MISS") => states.push(state) };
+    await fetchInstagramHighlights("NatGeo", options);
+    // Simulate a different Cloudflare isolate/data center: local Map and
+    // in-flight state are gone, only persistent storage remains.
+    resetHighlightsSafeguardsForTests();
+    const repeat = await fetchInstagramHighlights("https://www.instagram.com/@NATGEO/", options);
+    expect(repeat.username).toBe("natgeo");
+    expect(provider).toHaveBeenCalledTimes(1);
+    expect(states).toEqual(["MISS", "HIT"]);
+    expect([...store.keys()]).toEqual(["natgeo"]);
+  });
+
+  it("does not serve expired persistent entries", async () => {
+    let now = 1_700_000_000_000;
+    const store = new Map<string, PersistentHighlightsCacheEntry>([["demo", {
+      expiresAt: now - 1,
+      data: { username: "demo", highlights: [{ id: "old", title: "Old", coverUrl: "https://example.com/old.jpg", stories: [] }] },
+    }]]);
+    const persistentCache: PersistentHighlightsCache = {
+      async get(username) { return store.get(username) ?? null; },
+      async put(username, entry) { store.set(username, entry); },
+      async acquireLock() { return true; },
+      async releaseLock() {},
+    };
+    const provider = vi.fn(async (username: string) => ({
+      username,
+      highlights: [{ id: "new", title: "New", coverUrl: "https://example.com/new.jpg", stories: [] }],
+    }));
+    const result = await fetchInstagramHighlights("demo", {
+      apifyToken: "test-token", clientIp: "3.3.3.3", provider, persistentCache, now: () => now,
+    });
+    expect(result.highlights[0]!.id).toBe("new");
+    expect(provider).toHaveBeenCalledTimes(1);
+    now += 1;
+  });
+
+  it("waits for a cross-isolate lock holder instead of duplicating the run", async () => {
+    let now = 1_700_000_000_000;
+    const store = new Map<string, PersistentHighlightsCacheEntry>();
+    let lockAttempts = 0;
+    const persistentCache: PersistentHighlightsCache = {
+      async get(username) { return store.get(username) ?? null; },
+      async put(username, entry) { store.set(username, entry); },
+      async acquireLock() { lockAttempts += 1; return false; },
+      async releaseLock() {},
+    };
+    const provider = vi.fn();
+    const result = await fetchInstagramHighlights("demo", {
+      apifyToken: "test-token",
+      clientIp: "4.4.4.4",
+      provider,
+      persistentCache,
+      now: () => now,
+      sleep: async (ms) => {
+        now += ms;
+        // The other isolate finishes and writes the persistent cache.
+        store.set("demo", {
+          expiresAt: now + 60_000,
+          data: { username: "demo", highlights: [{ id: "1", title: "Travel", coverUrl: "https://example.com/c.jpg", stories: [] }] },
+        });
+      },
+    });
+    expect(result.highlights).toHaveLength(1);
+    expect(provider).not.toHaveBeenCalled();
+    expect(lockAttempts).toBe(1);
+  });
+
+  it("persistent-caches private-account errors without repeat provider runs", async () => {
+    const store = new Map<string, PersistentHighlightsCacheEntry>();
+    const persistentCache: PersistentHighlightsCache = {
+      async get(username) { return store.get(username) ?? null; },
+      async put(username, entry) { store.set(username, entry); },
+      async acquireLock() { return true; },
+      async releaseLock() {},
+    };
+    const provider = vi.fn(async () => {
+      throw new HighlightsApiError(
+        "PRIVATE_ACCOUNT",
+        "This account is private. Highlights are only available for public profiles.",
+        403,
+      );
+    });
+    const options = { apifyToken: "test-token", clientIp: "6.6.6.6", provider, persistentCache };
+    await expect(fetchInstagramHighlights("private_user", options)).rejects.toMatchObject({ code: "PRIVATE_ACCOUNT", status: 403 });
+    resetHighlightsSafeguardsForTests();
+    await expect(fetchInstagramHighlights("@PRIVATE_USER", options)).rejects.toMatchObject({ code: "PRIVATE_ACCOUNT", status: 403 });
     expect(provider).toHaveBeenCalledTimes(1);
   });
 
@@ -143,6 +251,27 @@ describe("Apify dataset handling", () => {
     vi.unstubAllGlobals();
   });
 });
+
+
+  it("maps private-account dataset and HTTP errors honestly", async () => {
+    const datasetFetch = vi.fn(async () => new Response(JSON.stringify([
+      { error: "This account is private" },
+    ]), { status: 200 }));
+    vi.stubGlobal("fetch", datasetFetch);
+    await expect(fetchHighlightsFromApify("private_user", "secret-test-token")).rejects.toMatchObject({
+      code: "PRIVATE_ACCOUNT",
+      status: 403,
+    });
+    const httpFetch = vi.fn(async () => new Response(JSON.stringify({
+      error: { message: "Forbidden: private account" },
+    }), { status: 403 }));
+    vi.stubGlobal("fetch", httpFetch);
+    await expect(fetchHighlightsFromApify("private_user", "secret-test-token")).rejects.toMatchObject({
+      code: "PRIVATE_ACCOUNT",
+      status: 403,
+    });
+    vi.unstubAllGlobals();
+  });
 
 describe("mapApifyItemsToResult", () => {
   it("maps Apify highlight records into trays and stories", () => {

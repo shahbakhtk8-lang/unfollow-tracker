@@ -29,7 +29,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
   const normalized = parseInstagramUsername(username);
   const edgeCache = (globalThis as { caches?: { default?: EdgeCache } }).caches?.default;
   const cacheKey = normalized
-    ? new Request(`${new URL(context.request.url).origin}/api/highlights-cache-v7/${encodeURIComponent(normalized)}`)
+    ? new Request(`${new URL(context.request.url).origin}/api/highlights-cache-v8/${encodeURIComponent(normalized)}`)
     : null;
   if (edgeCache && cacheKey) {
     const cached = await edgeCache.match(cacheKey).catch(() => undefined);
@@ -40,13 +40,20 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
     }
   }
 
+  let cacheState: "HIT" | "MISS" = "MISS";
   try {
     const clientIp =
       context.request.headers.get("cf-connecting-ip") ??
       context.request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
       "unknown";
-    const data = await fetchInstagramHighlights(username, { apifyToken, clientIp });
-    const response = json(200, { ok: true, data } satisfies HighlightsApiSuccessBody, "MISS");
+    const data = await fetchInstagramHighlights(username, {
+      apifyToken,
+      clientIp,
+      onCacheState: (state) => {
+        cacheState = state;
+      },
+    });
+    const response = json(200, { ok: true, data } satisfies HighlightsApiSuccessBody, cacheState);
     if (edgeCache && cacheKey) {
       const cacheResponse = new Response(response.clone().body, {
         status: 200,
@@ -55,8 +62,10 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
           "Cache-Control": "public, max-age=21600",
         },
       });
-      const put = edgeCache.put(cacheKey, cacheResponse).catch(() => undefined);
-      context.waitUntil?.(put);
+      // Await the edge write so an immediate repeat in this data center
+      // cannot race ahead of the cache. The persistent Apify named-store
+      // cache in fetchInstagramHighlights covers other data centers.
+      await edgeCache.put(cacheKey, cacheResponse).catch(() => undefined);
     }
     return response;
   } catch (error) {
@@ -65,7 +74,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
         ok: false,
         code: error.code,
         message: error.message,
-      } satisfies HighlightsApiErrorBody, "MISS");
+      } satisfies HighlightsApiErrorBody, cacheState);
       if (
         edgeCache &&
         cacheKey &&
@@ -78,8 +87,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
             "Cache-Control": "public, max-age=900",
           },
         });
-        const put = edgeCache.put(cacheKey, cacheResponse).catch(() => undefined);
-        context.waitUntil?.(put);
+        await edgeCache.put(cacheKey, cacheResponse).catch(() => undefined);
       }
       return response;
     }
