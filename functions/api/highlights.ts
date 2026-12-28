@@ -41,6 +41,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
   }
 
   let cacheState: "HIT" | "MISS" = "MISS";
+  let persistentState: "HIT" | "MISS" | "ERROR" | "WRITE_ERROR" | undefined;
   try {
     const clientIp =
       context.request.headers.get("cf-connecting-ip") ??
@@ -52,8 +53,12 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
       onCacheState: (state) => {
         cacheState = state;
       },
+      onPersistentState: (state) => {
+        persistentState = state;
+      },
     });
     const response = json(200, { ok: true, data } satisfies HighlightsApiSuccessBody, cacheState);
+    if (persistentState) response.headers.set("X-Highlights-Persistent", persistentState);
     if (edgeCache && cacheKey) {
       const cacheResponse = new Response(response.clone().body, {
         status: 200,
@@ -75,6 +80,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
         code: error.code,
         message: error.message,
       } satisfies HighlightsApiErrorBody, cacheState);
+      if (persistentState) response.headers.set("X-Highlights-Persistent", persistentState);
       if (
         edgeCache &&
         cacheKey &&

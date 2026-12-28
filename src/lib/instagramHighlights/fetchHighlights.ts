@@ -40,6 +40,7 @@ export type GuardedFetchOptions = FetchHighlightsOptions & {
   persistentCache?: PersistentHighlightsCache | null;
   sleep?: (ms: number) => Promise<void>;
   onCacheState?: (state: "HIT" | "MISS") => void;
+  onPersistentState?: (state: "HIT" | "MISS" | "ERROR" | "WRITE_ERROR") => void;
 };
 
 const LOCK_TTL_MS = 75_000;
@@ -91,9 +92,14 @@ async function persistentLookup(
   try {
     entry = await persistent.get(username);
   } catch {
+    options.onPersistentState?.("ERROR");
     return null;
   }
-  if (!entry || entry.expiresAt <= nowOf(options)) return null;
+  if (!entry || entry.expiresAt <= nowOf(options)) {
+    options.onPersistentState?.("MISS");
+    return null;
+  }
+  options.onPersistentState?.("HIT");
   return entryResult(username, entry, options);
 }
 
@@ -171,6 +177,7 @@ export async function fetchInstagramHighlights(
               nowOf(options) + LOCK_TTL_MS,
             );
           } catch {
+            options.onPersistentState?.("ERROR");
             acquired = true; // Cache layer unavailable: fall back to local safeguards.
             lockOwner = null;
             break;
@@ -242,7 +249,9 @@ async function runProvider(
       if (persistent) {
         // Await the persistent write so an immediate repeat in any
         // isolate/data center is served from cache, not a new Actor run.
-        await persistent.put(username, { data, expiresAt }).catch(() => undefined);
+        await persistent.put(username, { data, expiresAt }).catch(() =>
+          options.onPersistentState?.("WRITE_ERROR"),
+        );
       }
       return data;
     } catch (error) {
@@ -258,7 +267,7 @@ async function runProvider(
               expiresAt,
               error: { code: error.code, message: error.message, status: error.status },
             })
-            .catch(() => undefined);
+            .catch(() => options.onPersistentState?.("WRITE_ERROR"));
         }
       }
       options.onCacheState?.("MISS");
