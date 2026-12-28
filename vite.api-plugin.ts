@@ -24,7 +24,7 @@ export function highlightsApiPlugin(): Plugin {
 
 function createHighlightsMiddleware(apifyToken: string | undefined) {
   return (
-    req: { method?: string; url?: string },
+    req: { method?: string; url?: string; headers?: Record<string, string | string[] | undefined>; socket?: { remoteAddress?: string } },
     res: {
       statusCode: number;
       setHeader: (name: string, value: string) => void;
@@ -49,7 +49,9 @@ function createHighlightsMiddleware(apifyToken: string | undefined) {
       try {
         const url = new URL(req.url ?? "/", "http://localhost");
         const username = url.searchParams.get("username") ?? "";
-        const data = await fetchInstagramHighlights(username, { apifyToken });
+        const forwarded = req.headers?.["x-forwarded-for"];
+        const clientIp = (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(",")[0]?.trim() || req.socket?.remoteAddress || "unknown";
+        const data = await fetchInstagramHighlights(username, { apifyToken, clientIp });
         writeJson(res, 200, { ok: true, data } satisfies HighlightsApiSuccessBody);
       } catch (error) {
         if (error instanceof HighlightsApiError) {

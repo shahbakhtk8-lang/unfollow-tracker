@@ -52,7 +52,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   try {
     // Server-only — never expose APIFY_TOKEN to the browser bundle.
     const apifyToken = process.env.APIFY_TOKEN;
-    const data = await fetchInstagramHighlights(readUsername(req), { apifyToken });
+    const forwarded = req.headers["x-forwarded-for"];
+    const clientIp = (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(",")[0]?.trim() || req.socket.remoteAddress || "unknown";
+    const data = await fetchInstagramHighlights(readUsername(req), { apifyToken, clientIp });
     sendJson(res, 200, { ok: true, data } satisfies HighlightsApiSuccessBody);
   } catch (error) {
     if (error instanceof HighlightsApiError) {

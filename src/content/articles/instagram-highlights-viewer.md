@@ -1,6 +1,6 @@
 # Instagram Highlights Viewer
 
-Instagram Highlights are the Stories a public account chooses to keep on its profile after the normal 24-hour window ends. This viewer lets you open any public account's Highlights by typing in a username, with no Instagram account or password required. Enter a username below, wait a few seconds, and every Highlight the account has pinned will load with its title and story count. You can then step through each Highlight and save the photos or videos you want to keep. For follower lists from your own export, use our [Unfollow Tracker](/) instead — that analysis stays in your browser.
+Instagram Highlights are the Stories a public account chooses to keep on its profile after the normal 24-hour window ends. This viewer lets you open any public account's Highlights by typing in a username, with no Instagram account or password required. Enter a username below, wait a few seconds, and up to 10 Highlights the account has pinned will load with its title and story count. You can then step through each Highlight and save the photos or videos you want to keep. For follower lists from your own export, use our [Unfollow Tracker](/) instead — that analysis stays in your browser.
 
 # What Are Instagram Highlights?
 
@@ -38,9 +38,9 @@ You do not log into Instagram here, so this site does not open Highlights under 
 
 Instagram does not currently show a viewer list for Highlights the way it does for an active Story that is still within its first 24 hours. This tool does not log into your Instagram account, so it does not create an in-app view from your profile. We cannot speak for Instagram's own server logs.
 
-# We Don't Store Your Data
+# Temporary Cache and Fair-Use Limits
 
-The username you search is used only to fetch the Highlights you asked for, and it is not linked to any personal profile or saved as part of an account, because none is created here. We don't ask for your email, your phone number, or your own Instagram login at any point in this process. Nothing you search is tied back to your identity in a way that could be traced.
+The username you search is sent to a third-party lookup. To prevent repeated paid lookups, successful results may be cached temporarily for up to six hours, and fair-use rate limits may apply. No account is created here, and we do not ask for your email, phone number, or Instagram login.
 
 # Benefits of Using This Tool
 
@@ -73,7 +73,7 @@ Instagram does let you view a public account's Highlights directly inside its ow
 |---|---|---|
 | Login required | Yes, your own Instagram account | No |
 | Can download Highlights | No built-in option | Yes, in original quality |
-| Visibility to account owner | Can sometimes show in viewer lists | Never visible |
+| Visibility to account owner | Can sometimes show in viewer lists | No in-app view from your account |
 | Steps needed | Open app, log in, tap Highlight | Enter username, view, save |
 
 The biggest gap in the table above is the download column, since Instagram's own app has no button for saving a Highlight at all. People often end up taking screenshots or screen recordings as a workaround, which usually loses quality and can crop out parts of the original image. This tool closes that gap by letting you view and download Highlights from a public account in one place, in their original quality.
@@ -99,7 +99,7 @@ A lookup can time out if an account has an unusually large number of Highlights 
 Most Highlights viewers on the market do one of two things well, either viewing or downloading, but rarely both in a way that feels fast and uncluttered. Some also bury the actual tool behind ads or a daily search limit before you even get a result. Here's what sets igunfollowed apart:
 
 - Views and downloads Highlights in the same step, no separate downloader needed
-- No paywall or daily limit that locks you out after one or two searches
+- No paywall; fair-use lookup limits protect the free service
 - No intrusive ads between typing a username and seeing the result
 - Highlights load in original quality, with no artificial compression
 - No login or personal data requested at any point
@@ -137,4 +137,4 @@ If you're exploring one public Instagram profile in depth, there's a good chance
 
 # Conclusion
 
-Checking someone's Instagram Highlights shouldn't require an account, an app download, or a workaround involving screenshots. This tool covers the whole process in one place: search a public username, watch the Highlights load, and save whatever you want to keep, all without logging into Instagram. Use it as often as you like for any public profile, and keep in mind the simple limits covered above around private accounts and deleted content.
+Checking someone's Instagram Highlights shouldn't require an account, an app download, or a workaround involving screenshots. This tool covers the whole process in one place: search a public username, watch the Highlights load, and save whatever you want to keep, all without logging into Instagram. Use it for public profiles within the fair-use lookup limits, and keep in mind the limits covered above around private accounts and deleted content.

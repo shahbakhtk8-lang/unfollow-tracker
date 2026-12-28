@@ -28,6 +28,8 @@ export type HighlightsErrorCode =
   | "PRIVATE_ACCOUNT"
   | "NO_HIGHLIGHTS"
   | "RATE_LIMITED"
+  | "SERVICE_UNAVAILABLE"
+  | "USAGE_LIMIT_REACHED"
   | "UNKNOWN";
 
 export class HighlightsApiError extends Error {

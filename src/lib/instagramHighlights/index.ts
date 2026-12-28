@@ -1,6 +1,5 @@
-export { fetchInstagramHighlights } from "./fetchHighlights";
+export { fetchInstagramHighlights, HIGHLIGHTS_SAFETY_LIMITS } from "./fetchHighlights";
 export { parseInstagramUsername } from "./parseUsername";
-export { buildMockHighlights } from "./mockData";
 export { mapApifyItemsToResult } from "./apify";
 export {
   HighlightsApiError,
