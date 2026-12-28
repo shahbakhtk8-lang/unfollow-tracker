@@ -119,6 +119,35 @@ export const BLOG_POSTS: readonly BlogPostMeta[] = [
   },
 ] as const;
 
+export type BlogListingPost = BlogPostMeta & {
+  /** Listing destination. Highlights keeps its existing non-/blog/ URL for now. */
+  href: string;
+};
+
+export const HIGHLIGHTS_BLOG_LISTING_POST: BlogListingPost = {
+  slug: "instagram-highlights-viewer",
+  title: "Instagram Highlights Viewer",
+  metaTitle: "View Instagram Highlights Anonymously – Free, No Login",
+  metaDescription:
+    "View anyone's public Instagram Highlights anonymously by username — no login needed. Browse stories, download photos and videos in original quality, free.",
+  publishedAt: "2026-11-09",
+  imagePath: "/images/instagram-highlights-viewer-featured.webp",
+  imageAlt:
+    "Instagram Highlights Viewer — browse public highlight covers and download stories without login",
+  imageWidth: 1280,
+  imageHeight: 720,
+  youtubeVideoId: "",
+  youtubeTitle: "",
+  href: "/instagram-highlights-viewer/",
+};
+
+/** Blog listing only; the Highlights page itself remains at its existing URL. */
+export const BLOG_LISTING_POSTS: readonly BlogListingPost[] = [
+  ...BLOG_POSTS.slice(0, -1).map((post) => ({ ...post, href: `/blog/${post.slug}/` })),
+  HIGHLIGHTS_BLOG_LISTING_POST,
+  { ...BLOG_POSTS[BLOG_POSTS.length - 1]!, href: `/blog/${BLOG_POSTS[BLOG_POSTS.length - 1]!.slug}/` },
+];
+
 export function getBlogPost(slug: string): BlogPostMeta | undefined {
   return BLOG_POSTS.find((post) => post.slug === slug);
 }

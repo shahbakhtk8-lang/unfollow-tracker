@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { BLOG_POSTS, getBlogPost } from "../src/content/blog/posts";
+import {
+  BLOG_LISTING_POSTS,
+  BLOG_POSTS,
+  getBlogPost,
+  HIGHLIGHTS_BLOG_LISTING_POST,
+} from "../src/content/blog/posts";
 import { loadBlogMarkdown, renderBlogHtml, splitArticleFaq } from "../src/lib/content";
 
 describe("blog recent-followers post", () => {
@@ -197,5 +202,20 @@ describe("blog app-to-monitor-instagram-followers post", () => {
     expect(html).toContain("Step 1: Request your data from Instagram");
     expect(html).not.toContain("article-section-step-number");
     expect(html).not.toMatch(/<h3\b[^>]*>Do follower trackers work\?/);
+  });
+});
+
+
+describe("blog listing Highlights Viewer shift", () => {
+  it("lists Highlights in Blog while preserving its existing URL and metadata", () => {
+    expect(BLOG_LISTING_POSTS).toContainEqual(HIGHLIGHTS_BLOG_LISTING_POST);
+    expect(HIGHLIGHTS_BLOG_LISTING_POST).toMatchObject({
+      slug: "instagram-highlights-viewer",
+      title: "Instagram Highlights Viewer",
+      metaTitle: "View Instagram Highlights Anonymously – Free, No Login",
+      href: "/instagram-highlights-viewer/",
+      imagePath: "/images/instagram-highlights-viewer-featured.webp",
+    });
+    expect(getBlogPost("instagram-highlights-viewer")).toBeUndefined();
   });
 });

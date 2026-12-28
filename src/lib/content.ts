@@ -479,9 +479,13 @@ export function wrapArticleSectionCards(
     .join("");
 }
 
-export function renderArticleHtml(source: string): string {
+export function renderArticleHtml(
+  source: string,
+  options?: { numberH3Steps?: boolean },
+): string {
   return wrapArticleSectionCards(
     wrapArticleTables(demoteArticleHeadings(renderMarkdownWithTables(source))),
+    options,
   );
 }
 

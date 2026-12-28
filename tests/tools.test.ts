@@ -31,7 +31,6 @@ describe("tools registry", () => {
     expect(relatedLiveTools("instagram-font-generator").map((t) => t.slug)).toEqual([
       "unfollow-tracker",
       "pending-requests",
-      "instagram-highlights-viewer",
       "instagram-grid-maker",
       "threads-unfollow-tracker",
       "instagram-engagement-rate-calculator",
@@ -40,7 +39,7 @@ describe("tools registry", () => {
       "instagram-font-generator",
     );
     expect(relatedLiveTools("unfollow-tracker").map((t) => t.slug)).toContain("pending-requests");
-    expect(relatedLiveTools("unfollow-tracker").map((t) => t.slug)).toContain(
+    expect(relatedLiveTools("unfollow-tracker").map((t) => t.slug)).not.toContain(
       "instagram-highlights-viewer",
     );
     expect(relatedLiveTools("unfollow-tracker").map((t) => t.slug)).toContain(
@@ -91,15 +90,8 @@ describe("tools registry", () => {
     expect(isToolActive(grid!, "/")).toBe(false);
   });
 
-  it("registers Instagram Highlights Viewer as live", () => {
-    const highlights = tools.find((tool) => tool.slug === "instagram-highlights-viewer");
-    expect(highlights).toMatchObject({
-      href: "/instagram-highlights-viewer/",
-      status: "live",
-      name: "Instagram Highlights Viewer",
-      icon: "sparkles",
-    });
-    expect(isToolActive(highlights!, "/instagram-highlights-viewer")).toBe(true);
+  it("does not list Instagram Highlights Viewer in Tools", () => {
+    expect(tools.find((tool) => tool.slug === "instagram-highlights-viewer")).toBeUndefined();
   });
 
   it("treats /instagram-font-generator as the Font Generator tool", () => {
