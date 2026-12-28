@@ -21,9 +21,17 @@ type ApifyHighlightItem = {
 };
 
 export type FetchHighlightsOptions = {
-  /** Server-only Apify token. When omitted, callers should use the mock provider. */
+  /** Server-only Apify token. Missing tokens fail closed; there is no mock fallback. */
   apifyToken?: string;
 };
+
+export const APIFY_SAFETY_LIMITS = {
+  maxHighlightsPerUser: 20,
+  maxDatasetItems: 20,
+  maxStoriesPerHighlight: 100,
+  maxTotalChargeUsd: 0.25,
+  timeoutSeconds: 60,
+} as const;
 
 /** Map Apify dataset items into the UI HighlightTray shape. */
 export function mapApifyItemsToResult(
@@ -32,21 +40,21 @@ export function mapApifyItemsToResult(
 ): HighlightsResult {
   const trays: HighlightTray[] = [];
 
-  for (const item of items) {
+  for (const item of items.slice(0, APIFY_SAFETY_LIMITS.maxHighlightsPerUser)) {
     const title = (item.title ?? "").trim() || "Highlight";
     const id = String(item.highlightId ?? title);
     const coverUrl = item.coverUrl?.trim() ?? "";
     const stories: HighlightStory[] = [];
 
-    for (const [index, story] of (item.stories ?? []).entries()) {
+    for (const [index, story] of (item.stories ?? []).slice(0, APIFY_SAFETY_LIMITS.maxStoriesPerHighlight).entries()) {
       const isVideo = (story.mediaType ?? "").toLowerCase() === "video" && Boolean(story.videoUrl);
       const mediaUrl = (isVideo ? story.videoUrl : story.imageUrl)?.trim();
-      if (!mediaUrl) continue;
+      if (!mediaUrl || !mediaUrl.startsWith("https://")) continue;
       stories.push({
         id: String(story.id ?? `${id}-${String(index)}`),
         type: isVideo ? "video" : "image",
         mediaUrl,
-        thumbnailUrl: story.imageUrl?.trim() || undefined,
+        thumbnailUrl: story.imageUrl?.trim().startsWith("https://") ? story.imageUrl.trim() : undefined,
         takenAt:
           typeof story.timestamp === "number" && Number.isFinite(story.timestamp)
             ? new Date(story.timestamp * 1000).toISOString()
@@ -58,7 +66,7 @@ export function mapApifyItemsToResult(
     trays.push({
       id,
       title,
-      coverUrl: coverUrl || stories[0]?.thumbnailUrl || stories[0]?.mediaUrl || "",
+      coverUrl: coverUrl.startsWith("https://") ? coverUrl : stories[0]?.thumbnailUrl || stories[0]?.mediaUrl || "",
       stories,
     });
   }
@@ -66,7 +74,7 @@ export function mapApifyItemsToResult(
   if (trays.length === 0) {
     throw new HighlightsApiError(
       "NO_HIGHLIGHTS",
-      "This account has no Highlights to show.",
+      "No Highlights were returned for this account.",
       404,
     );
   }
@@ -93,7 +101,10 @@ export async function fetchHighlightsFromApify(
   const url = new URL(
     `https://api.apify.com/v2/actors/${APIFY_ACTOR_PATH}/run-sync-get-dataset-items`,
   );
-  url.searchParams.set("token", apifyToken);
+  url.searchParams.set("maxItems", String(APIFY_SAFETY_LIMITS.maxDatasetItems));
+  url.searchParams.set("limit", String(APIFY_SAFETY_LIMITS.maxDatasetItems));
+  url.searchParams.set("maxTotalChargeUsd", String(APIFY_SAFETY_LIMITS.maxTotalChargeUsd));
+  url.searchParams.set("timeout", String(APIFY_SAFETY_LIMITS.timeoutSeconds));
 
   let response: Response;
   try {
@@ -102,16 +113,18 @@ export async function fetchHighlightsFromApify(
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
+        Authorization: `Bearer ${apifyToken}`,
       },
+      signal: AbortSignal.timeout((APIFY_SAFETY_LIMITS.timeoutSeconds + 5) * 1000),
       body: JSON.stringify({
         usernames: [username],
-        maxHighlightsPerUser: 0,
+        maxHighlightsPerUser: APIFY_SAFETY_LIMITS.maxHighlightsPerUser,
       }),
     });
   } catch {
     throw new HighlightsApiError(
-      "UNKNOWN",
-      "Could not reach the Highlights provider. Please try again.",
+      "SERVICE_UNAVAILABLE",
+      "Highlights are temporarily unavailable. Please try again later.",
       503,
     );
   }
@@ -137,6 +150,13 @@ export async function fetchHighlightsFromApify(
       typeof payload === "object" && payload !== null
         ? JSON.stringify(payload)
         : rawText.slice(0, 500);
+    if (/usage|credit|billing|quota|limit reached|insufficient/i.test(errText)) {
+      throw new HighlightsApiError(
+        "USAGE_LIMIT_REACHED",
+        "Highlights are temporarily unavailable because the lookup limit was reached. Please try again later.",
+        503,
+      );
+    }
     if (messageLooksPrivate(errText)) {
       throw new HighlightsApiError(
         "PRIVATE_ACCOUNT",
@@ -151,29 +171,22 @@ export async function fetchHighlightsFromApify(
         404,
       );
     }
-    if (response.status === 401 || response.status === 403) {
-      throw new HighlightsApiError(
-        "UNKNOWN",
-        "Highlights provider authentication failed. Check APIFY_TOKEN.",
-        response.status,
-      );
-    }
     throw new HighlightsApiError(
-      "UNKNOWN",
-      "Something went wrong loading Highlights from the provider.",
-      response.status >= 400 ? response.status : 502,
+      "SERVICE_UNAVAILABLE",
+      "Highlights are temporarily unavailable. Please try again later.",
+      503,
     );
   }
 
   if (!Array.isArray(payload)) {
-    throw new HighlightsApiError("UNKNOWN", "Unexpected response from the Highlights provider.", 502);
+    throw new HighlightsApiError("SERVICE_UNAVAILABLE", "Highlights are temporarily unavailable. Please try again later.", 503);
   }
 
   const items = payload as ApifyHighlightItem[];
   if (items.length === 0) {
     throw new HighlightsApiError(
       "NO_HIGHLIGHTS",
-      "This account has no Highlights to show.",
+      "No Highlights were returned for this account.",
       404,
     );
   }
@@ -181,6 +194,13 @@ export async function fetchHighlightsFromApify(
   const combinedError = items
     .map((item) => `${item.error ?? ""} ${item.message ?? ""}`)
     .join(" ");
+  if (/usage|credit|billing|quota|limit reached|insufficient/i.test(combinedError)) {
+    throw new HighlightsApiError(
+      "USAGE_LIMIT_REACHED",
+      "Highlights are temporarily unavailable because the lookup limit was reached. Please try again later.",
+      503,
+    );
+  }
   if (messageLooksPrivate(combinedError)) {
     throw new HighlightsApiError(
       "PRIVATE_ACCOUNT",

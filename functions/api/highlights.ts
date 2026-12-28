@@ -1,6 +1,7 @@
 import {
   fetchInstagramHighlights,
   HighlightsApiError,
+  parseInstagramUsername,
   type HighlightsApiErrorBody,
   type HighlightsApiSuccessBody,
 } from "../../src/lib/instagramHighlights/index";
@@ -12,6 +13,12 @@ type PagesEnv = {
 type PagesContext = {
   request: Request;
   env: PagesEnv;
+  waitUntil?: (promise: Promise<unknown>) => void;
+};
+
+type EdgeCache = {
+  match: (request: Request) => Promise<Response | undefined>;
+  put: (request: Request, response: Response) => Promise<void>;
 };
 
 /** Cloudflare Pages Function — GET /api/highlights?username=... */
@@ -19,17 +26,58 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
   const username = new URL(context.request.url).searchParams.get("username") ?? "";
   // Server-only secret from Cloudflare Pages → Settings → Environment variables
   const apifyToken = context.env.APIFY_TOKEN;
+  const normalized = parseInstagramUsername(username);
+  const edgeCache = (globalThis as { caches?: { default?: EdgeCache } }).caches?.default;
+  const cacheKey = normalized
+    ? new Request(`https://igunfollowed.com/api/highlights-cache/${encodeURIComponent(normalized)}`)
+    : null;
+  if (edgeCache && cacheKey) {
+    const cached = await edgeCache.match(cacheKey).catch(() => undefined);
+    if (cached) return cached;
+  }
 
   try {
-    const data = await fetchInstagramHighlights(username, { apifyToken });
-    return json(200, { ok: true, data } satisfies HighlightsApiSuccessBody);
+    const clientIp =
+      context.request.headers.get("cf-connecting-ip") ??
+      context.request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+      "unknown";
+    const data = await fetchInstagramHighlights(username, { apifyToken, clientIp });
+    const response = json(200, { ok: true, data } satisfies HighlightsApiSuccessBody);
+    if (edgeCache && cacheKey) {
+      const cacheResponse = new Response(response.clone().body, {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=21600",
+        },
+      });
+      const put = edgeCache.put(cacheKey, cacheResponse).catch(() => undefined);
+      context.waitUntil?.(put);
+    }
+    return response;
   } catch (error) {
     if (error instanceof HighlightsApiError) {
-      return json(error.status, {
+      const response = json(error.status, {
         ok: false,
         code: error.code,
         message: error.message,
       } satisfies HighlightsApiErrorBody);
+      if (
+        edgeCache &&
+        cacheKey &&
+        ["PRIVATE_ACCOUNT", "NOT_FOUND", "NO_HIGHLIGHTS"].includes(error.code)
+      ) {
+        const cacheResponse = new Response(response.clone().body, {
+          status: error.status,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "public, max-age=900",
+          },
+        });
+        const put = edgeCache.put(cacheKey, cacheResponse).catch(() => undefined);
+        context.waitUntil?.(put);
+      }
+      return response;
     }
     return json(500, {
       ok: false,

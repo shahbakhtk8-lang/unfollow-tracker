@@ -1,18 +1,46 @@
 import { fetchHighlightsFromApify, type FetchHighlightsOptions } from "./apify";
-import { buildMockHighlights } from "./mockData";
 import { parseInstagramUsername } from "./parseUsername";
 import { HighlightsApiError, type HighlightsResult } from "./types";
 
+export const HIGHLIGHTS_SAFETY_LIMITS = {
+  successCacheMs: 6 * 60 * 60 * 1000,
+  negativeCacheMs: 15 * 60 * 1000,
+  perIpUncachedPerHour: 5,
+  globalUncachedPerDay: 20,
+  maxQueuedProviderRuns: 5,
+  maxHighlightsPerUser: 20,
+  maxDatasetItems: 20,
+  maxTotalChargeUsd: 0.25,
+  providerTimeoutSeconds: 60,
+} as const;
+
+type CacheEntry =
+  | { expiresAt: number; data: HighlightsResult }
+  | { expiresAt: number; error: HighlightsApiError };
+
+const cache = new Map<string, CacheEntry>();
+const inFlight = new Map<string, Promise<HighlightsResult>>();
+const ipRequests = new Map<string, number[]>();
+let globalDay = "";
+let globalUncachedCount = 0;
+let providerQueue: Promise<unknown> = Promise.resolve();
+let queuedProviderRuns = 0;
+
+export type GuardedFetchOptions = FetchHighlightsOptions & {
+  clientIp?: string;
+  now?: () => number;
+  provider?: (username: string, token: string) => Promise<HighlightsResult>;
+};
+
 /**
- * THE ONLY place that should call an external Instagram data provider.
- *
- * When `options.apifyToken` is set (passed from api/highlights.ts / Vite middleware
- * via process.env.APIFY_TOKEN), calls Apify actor seemuapps/instagram-highlights-scraper.
- * When the token is missing, falls back to the local mock so UI/dev/tests still work.
+ * Server-only Highlights lookup with fail-closed safeguards.
+ * Cache, in-flight de-duplication, IP/global reservations and a single
+ * provider queue prevent repeat/concurrent requests in an isolate from
+ * starting extra paid runs. Reservations happen synchronously before awaits.
  */
 export async function fetchInstagramHighlights(
   rawUsername: string,
-  options: FetchHighlightsOptions = {},
+  options: GuardedFetchOptions = {},
 ): Promise<HighlightsResult> {
   const username = parseInstagramUsername(rawUsername);
   if (!username) {
@@ -23,52 +51,104 @@ export async function fetchInstagramHighlights(
     );
   }
 
+  const now = options.now?.() ?? Date.now();
+  const cached = cache.get(username);
+  if (cached && cached.expiresAt > now) {
+    if ("data" in cached) return cached.data;
+    throw cached.error;
+  }
+  if (cached) cache.delete(username);
+
+  const existing = inFlight.get(username);
+  if (existing) return existing;
+
   const token = options.apifyToken?.trim();
-  if (token) {
-    return fetchHighlightsFromApify(username, token);
-  }
-
-  return fetchMockHighlights(username);
-}
-
-/** Deterministic mock paths for local/dev without APIFY_TOKEN. */
-async function fetchMockHighlights(username: string): Promise<HighlightsResult> {
-  await delay(280);
-
-  if (username === "private" || username === "private_user") {
+  if (!token) {
     throw new HighlightsApiError(
-      "PRIVATE_ACCOUNT",
-      "This account is private. Highlights are only available for public profiles.",
-      403,
+      "SERVICE_UNAVAILABLE",
+      "Highlights are temporarily unavailable. Please try again later.",
+      503,
     );
   }
-  if (username === "notfound" || username === "missing_user") {
-    throw new HighlightsApiError(
-      "NOT_FOUND",
-      "No Instagram account found for that username.",
-      404,
-    );
-  }
-  if (username === "ratelimit" || username === "rate_limited") {
+
+  if (queuedProviderRuns >= HIGHLIGHTS_SAFETY_LIMITS.maxQueuedProviderRuns) {
     throw new HighlightsApiError(
       "RATE_LIMITED",
-      "Too many requests right now. Please try again in a minute.",
+      "Too many Highlights requests right now. Please try again in a minute.",
       429,
     );
   }
-  if (username === "empty" || username === "nohighlights") {
+
+  reserveUncachedRequest(options.clientIp?.trim() || "unknown", now);
+  queuedProviderRuns += 1;
+  const provider = options.provider ?? fetchHighlightsFromApify;
+  const run = providerQueue.then(async () => {
+    try {
+      const data = await provider(username, token);
+      cache.set(username, {
+        data,
+        expiresAt: (options.now?.() ?? Date.now()) + HIGHLIGHTS_SAFETY_LIMITS.successCacheMs,
+      });
+      return data;
+    } catch (error) {
+      if (
+        error instanceof HighlightsApiError &&
+        ["PRIVATE_ACCOUNT", "NOT_FOUND", "NO_HIGHLIGHTS"].includes(error.code)
+      ) {
+        cache.set(username, {
+          error,
+          expiresAt: (options.now?.() ?? Date.now()) + HIGHLIGHTS_SAFETY_LIMITS.negativeCacheMs,
+        });
+      }
+      throw error;
+    } finally {
+      queuedProviderRuns -= 1;
+      inFlight.delete(username);
+    }
+  });
+  // Keep queue alive after failures while preserving each caller's result.
+  providerQueue = run.catch(() => undefined);
+  inFlight.set(username, run);
+  return run;
+}
+
+function reserveUncachedRequest(clientIp: string, now: number): void {
+  const hourAgo = now - 60 * 60 * 1000;
+  const recent = (ipRequests.get(clientIp) ?? []).filter((time) => time > hourAgo);
+  if (recent.length >= HIGHLIGHTS_SAFETY_LIMITS.perIpUncachedPerHour) {
+    ipRequests.set(clientIp, recent);
     throw new HighlightsApiError(
-      "NO_HIGHLIGHTS",
-      "This account has no Highlights to show.",
-      404,
+      "RATE_LIMITED",
+      "Too many Highlights requests. Please try again later.",
+      429,
     );
   }
 
-  return buildMockHighlights(username);
+  const day = new Date(now).toISOString().slice(0, 10);
+  if (day !== globalDay) {
+    globalDay = day;
+    globalUncachedCount = 0;
+  }
+  if (globalUncachedCount >= HIGHLIGHTS_SAFETY_LIMITS.globalUncachedPerDay) {
+    throw new HighlightsApiError(
+      "USAGE_LIMIT_REACHED",
+      "Highlights lookup limit reached for today. Please try again tomorrow.",
+      503,
+    );
+  }
+
+  recent.push(now);
+  ipRequests.set(clientIp, recent);
+  globalUncachedCount += 1;
 }
 
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms);
-  });
+/** Test-only reset for module-level safeguards. */
+export function resetHighlightsSafeguardsForTests(): void {
+  cache.clear();
+  inFlight.clear();
+  ipRequests.clear();
+  globalDay = "";
+  globalUncachedCount = 0;
+  providerQueue = Promise.resolve();
+  queuedProviderRuns = 0;
 }

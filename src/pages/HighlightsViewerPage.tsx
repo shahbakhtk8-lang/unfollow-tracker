@@ -129,11 +129,7 @@ export default function HighlightsViewerPage() {
               </Button>
             </form>
             <p className="mt-3 text-xs text-muted">
-              Try <span className="font-medium text-foreground">demo</span> for sample data, or{" "}
-              <span className="font-medium text-foreground">private</span> /{" "}
-              <span className="font-medium text-foreground">notfound</span> /{" "}
-              <span className="font-medium text-foreground">empty</span> /{" "}
-              <span className="font-medium text-foreground">ratelimit</span> to preview error states.
+              Public profiles only. Fair-use lookup limits may apply.
             </p>
           </div>
         </section>

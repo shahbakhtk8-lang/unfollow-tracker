@@ -6,6 +6,9 @@ import {
   parseInstagramUsername,
 } from "../src/lib/instagramHighlights";
 import { loadArticle, isDraftArticle, splitArticleFaq } from "../src/lib/content";
+import { resetHighlightsSafeguardsForTests } from "../src/lib/instagramHighlights/fetchHighlights";
+import { fetchHighlightsFromApify } from "../src/lib/instagramHighlights/apify";
+import { beforeEach, vi } from "vitest";
 
 describe("parseInstagramUsername", () => {
   it("parses bare, @, and profile URLs", () => {
@@ -22,30 +25,71 @@ describe("parseInstagramUsername", () => {
   });
 });
 
-describe("fetchInstagramHighlights (mock provider)", () => {
-  it("returns trays for a normal username", async () => {
-    const data = await fetchInstagramHighlights("demo");
-    expect(data.username).toBe("demo");
-    expect(data.highlights.length).toBeGreaterThan(0);
-    expect(data.highlights[0]!.stories.length).toBeGreaterThan(0);
+describe("fetchInstagramHighlights safeguards", () => {
+  beforeEach(() => resetHighlightsSafeguardsForTests());
+
+  it("fails closed without a token and never returns mock data", async () => {
+    await expect(fetchInstagramHighlights("demo")).rejects.toMatchObject({
+      code: "SERVICE_UNAVAILABLE",
+      status: 503,
+    });
   });
 
-  it("maps special usernames to typed errors", async () => {
-    await expect(fetchInstagramHighlights("private")).rejects.toMatchObject({
-      code: "PRIVATE_ACCOUNT",
-    } satisfies Partial<HighlightsApiError>);
-    await expect(fetchInstagramHighlights("notfound")).rejects.toMatchObject({
-      code: "NOT_FOUND",
+  it("caches repeats and de-duplicates concurrent requests", async () => {
+    const provider = vi.fn(async (username: string) => ({
+      username,
+      highlights: [{ id: "1", title: "Travel", coverUrl: "https://example.com/c.jpg", stories: [] }],
+    }));
+    const options = { apifyToken: "test-token", clientIp: "1.2.3.4", provider };
+    const [a, b] = await Promise.all([
+      fetchInstagramHighlights("demo", options),
+      fetchInstagramHighlights("@demo", options),
+    ]);
+    const c = await fetchInstagramHighlights("demo", options);
+    expect(a).toEqual(b);
+    expect(c).toEqual(a);
+    expect(provider).toHaveBeenCalledTimes(1);
+  });
+
+  it("serializes different provider runs and enforces per-IP uncached limit", async () => {
+    let active = 0;
+    let maxActive = 0;
+    const provider = vi.fn(async (username: string) => {
+      active += 1;
+      maxActive = Math.max(maxActive, active);
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      active -= 1;
+      return { username, highlights: [{ id: username, title: username, coverUrl: "https://example.com/c.jpg", stories: [] }] };
     });
-    await expect(fetchInstagramHighlights("empty")).rejects.toMatchObject({
-      code: "NO_HIGHLIGHTS",
-    });
-    await expect(fetchInstagramHighlights("ratelimit")).rejects.toMatchObject({
-      code: "RATE_LIMITED",
-    });
-    await expect(fetchInstagramHighlights("!!!")).rejects.toMatchObject({
-      code: "INVALID_USERNAME",
-    });
+    const options = { apifyToken: "test-token", clientIp: "5.6.7.8", provider };
+    await Promise.all(["a", "b", "c", "d", "e"].map((name) => fetchInstagramHighlights(name, options)));
+    expect(maxActive).toBe(1);
+    await expect(fetchInstagramHighlights("f", options)).rejects.toMatchObject({ code: "RATE_LIMITED" });
+    expect(provider).toHaveBeenCalledTimes(5);
+  });
+
+  it("rejects invalid usernames before provider use", async () => {
+    const provider = vi.fn();
+    await expect(fetchInstagramHighlights("!!!", { apifyToken: "x", provider })).rejects.toMatchObject({ code: "INVALID_USERNAME" });
+    expect(provider).not.toHaveBeenCalled();
+  });
+});
+
+describe("Apify request safeguards", () => {
+  it("uses Bearer auth and supported cost/result caps", async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify([{
+      highlightId: "1", title: "Travel", coverUrl: "https://example.com/c.jpg", stories: [],
+    }]), { status: 200, headers: { "Content-Type": "application/json" } }));
+    vi.stubGlobal("fetch", fetchMock);
+    await fetchHighlightsFromApify("demo", "secret-test-token");
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [URL, RequestInit];
+    expect(url.toString()).not.toContain("secret-test-token");
+    expect(url.searchParams.get("maxTotalChargeUsd")).toBe("0.25");
+    expect(url.searchParams.get("maxItems")).toBe("20");
+    expect(url.searchParams.get("timeout")).toBe("60");
+    expect(init.headers).toMatchObject({ Authorization: "Bearer secret-test-token" });
+    expect(JSON.parse(String(init.body))).toMatchObject({ maxHighlightsPerUser: 20 });
+    vi.unstubAllGlobals();
   });
 });
 
