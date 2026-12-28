@@ -54,9 +54,9 @@ describe("engagement rate article FAQ JSON-LD", () => {
     const source = loadArticle("instagram-engagement-rate-calculator");
     expect(source).toBeTruthy();
     const { faqItems } = splitArticleFaq(source!);
-    expect(faqItems.length).toBe(11);
+    expect(faqItems.length).toBe(6);
     expect(faqItems[0]?.question).toBe(
-      "What is the Instagram engagement rate calculation formula?",
+      "What is a good engagement rate on Instagram?",
     );
 
     const graph = engagementRateJsonLd()["@graph"] as Array<Record<string, unknown>>;

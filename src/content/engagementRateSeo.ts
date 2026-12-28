@@ -1,10 +1,10 @@
 import { SITE_URL } from "@/content/seo";
 
 export const ENGAGEMENT_RATE_META_TITLE =
-  "Instagram Engagement Rate Calculator: Free No Login | IGUnfollowed";
+  "Instagram Engagement Rate Calculator | IGUnfollowed";
 
 export const ENGAGEMENT_RATE_META_DESCRIPTION =
-  "Free Instagram engagement rate calculator for followers or reach. Calculate your rate instantly. Compare 2026 benchmarks and get results without logging in.";
+  "Free Instagram engagement rate calculator. Enter your numbers to check your rate by followers or reach. See the formula and examples. No password needed.";
 
 export const ENGAGEMENT_RATE_FEATURED_IMAGE_PATH =
   "/images/instagram-engagement-rate-calculator-featured.webp";

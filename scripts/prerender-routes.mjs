@@ -240,9 +240,9 @@ const ROUTES = [
     path: "/instagram-engagement-rate-calculator",
     // Trailing-slash canonical matches sitemap + Cloudflare directory URL.
     canonical: `${SITE}/instagram-engagement-rate-calculator/`,
-    title: "Instagram Engagement Rate Calculator: Free No Login | IGUnfollowed",
+    title: "Instagram Engagement Rate Calculator | IGUnfollowed",
     description:
-      "Free Instagram engagement rate calculator for followers or reach. Calculate your rate instantly. Compare 2026 benchmarks and get results without logging in.",
+      "Free Instagram engagement rate calculator. Enter your numbers to check your rate by followers or reach. See the formula and examples. No password needed.",
     h1: "Instagram Engagement Rate Calculator",
     summary:
       "Enter followers, likes, and comments to calculate engagement rate by followers or by reach — free, in your browser.",

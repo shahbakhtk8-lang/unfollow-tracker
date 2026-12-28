@@ -1,135 +1,117 @@
-# Instagram Engagement Rate Calculator: Formula, 2026 Benchmarks, and What Counts as Good
+By Nehrosh Jadoon, founder of IGUnfollowed.com
 
-Search "instagram engagement rate calculator" and you'll land on a dozen pages, each with its own formula and its own "good rate" number — and almost none of them agree. Here's the formula, a set of commonly used reference ranges, and the actual measured industry data, kept clearly separate so you know which one you're looking at.
+Use this Instagram Engagement Rate Calculator to check how people interact with your posts. Enter your numbers by hand and measure your rate by followers or by reach. The calculator does not look up usernames or analyze accounts for you. You do not need to share your Instagram password.
 
-## Instagram Engagement Rate Calculation Formula
+## How to Use the Manual Calculator
+Pick a group of recent posts before you start. Use the same posts for every field. The tool accepts averages or likes and comments for up to 12 posts.
 
-Two versions of this formula exist, and they're not interchangeable.
+### Enter Followers or Reach
+Enter your follower count to measure your rate by followers. Add reach if you want to see how your posts performed with people who saw them. Reach means the number of unique accounts that saw a post. You can find it in your Instagram Insights when that data is available.
 
-**By followers** — the standard version for tracking your own account over time:
+### Enter Average Likes and Comments
+Add up the likes on your chosen posts. Divide that total by the number of posts. Do the same for comments. Ten posts with 4,500 likes have an average of 450 likes.
 
-Engagement rate = (Average likes + Average comments per post) ÷ Followers × 100
+### Saves and Shares Are Not Counted
+This calculator has no saves or shares fields. Its result measures likes and comments only. Do not compare it directly with a result that includes saves and shares.
 
-Take an account with 12,000 followers, averaging 300 likes and 12 comments a post. Run the math: (300 + 12) ÷ 12,000 × 100 = **2.6%**.
+### Read the Result
+The result shows average likes and comments as a share of followers or reach. A rate of 5% by followers means about five counted actions for every 100 followers. It does not mean five different people interacted.
 
-**By reach** — a better read on how one specific post actually landed with the people who saw it:
+## Instagram Engagement Rate Formula
+To calculate Instagram engagement rate on this page you add likes and comments. Other methods may count more actions. The formulas below are a common way to measure engagement and are not an official Meta standard.
 
-Engagement rate = (Likes + Comments on a post) ÷ Reach of that post × 100
+### Formula by Followers
+Engagement rate = (likes + comments) ÷ followers × 100
 
-Reach can include both followers and non-followers, including people who discovered the post through hashtags, search, recommendations, or shares. A by-reach result often comes out higher than a by-followers result, but this isn't guaranteed — it depends on the post's reach and interactions.
+Use average numbers for each post. Your follower count is the number you divide by. Keep the same method when you compare results.
 
-One detail worth knowing: a by-reach result can technically go over 100%. Reach counts each person once, but a single person can both like and comment on the same post — so the count of engagement actions can end up higher than the number of people who saw it.
+### Formula by Reach
+Engagement rate = (likes + comments) ÷ reach × 100
 
-A free Instagram engagement rate calculator just runs this math for you so you don't have to do the division by hand.
+Use average likes and comments and average reach from the same posts. For one post you can use its own totals. Reach must be greater than zero.
 
-## How to Calculate Engagement Rate on Instagram, Step by Step
+### Which Denominator Should You Choose?
+The denominator is the number you divide by. Followers work well for public comparisons because follower counts are easy to see. Reach works well for reviewing your own posts because it counts the accounts that saw them. Stick with one choice when you compare results.
 
-1. **Gather your numbers.** Follower count, plus likes and comments.
-2. **Don't rely on one post.** Average at least 4–10 recent posts — one unusually good or bad post will throw the whole number off.
-3. **Do the math.** Likes plus comments, divided by followers (or reach), times 100.
-4. **Check it against the right benchmark** — your account's size and niche, not a single blanket number pulled from somewhere else.
+## Worked Examples
+These examples use made-up numbers. A post gets 450 likes and 30 comments. That makes 480 counted actions. Saves and shares are not included.
 
-If you're working from your own account's Insights, the inputs are already there — a calculator just saves you the division. Entering the numbers yourself (no login, no API) still gives you the same result.
+### Followers Example
+The account has 10,000 followers. The calculation is 480 ÷ 10,000 × 100. The engagement rate by followers is 4.80%.
 
-## What Is a Good Instagram Engagement Rate in 2026?
+### Reach Example
+The same post reaches 8,000 accounts. The calculation is 480 ÷ 8,000 × 100. The engagement rate by reach is 6.00%.
 
-Here's where the actual research stands, with sources and dates attached so you can judge for yourself:
+The reach rate is higher because 8,000 is smaller than 10,000. Reach can also be larger than your follower count. In that case the rate by reach would be lower.
 
-| Metric | Figure | Source & date |
-|---|---|---|
-| All-industry median engagement rate | 0.30% | [Rival IQ / Quid, 2026 benchmark report](https://www.quid.com/knowledge-hub/resource-library/blog/2026-social-media-industry-benchmark-report) |
-| Same median, the year before | 0.36% | [Rival IQ, 2025 report](https://www.quid.com/knowledge-hub/resource-library/blog/2026-social-media-industry-benchmark-report) — a 17% drop year over year |
-| Average brand engagement rate (full-year) | 0.48% | [Socialinsider](https://www.socialinsider.io/social-media-benchmarks/instagram?hsSkipCache=true), 2025 full-year average |
-| Average brand engagement rate (latest quarter) | 0.45% | [Socialinsider](https://www.socialinsider.io/social-media-benchmarks/instagram?hsSkipCache=true), Q3 2026 average |
+## Why Calculators Disagree
+One engagement rate calculator may count only likes and comments. Another may add saves and shares. Some divide by followers while others use reach or views. They may also study different numbers of posts.
 
-The Rival IQ figures are medians, while Socialinsider reports averages. Socialinsider's Instagram calculation uses likes and comments divided by follower count, whereas Rival IQ uses total interactions divided by follower count. These figures are useful for understanding the wider market, but they are not perfectly interchangeable.
+The way they combine posts matters too. Suppose five posts have rates of 2% and 3% and 3% and 4% and 18%. The average is 6%. The median is the middle number and equals 3%. One very popular post lifts the average much more than the median.
 
-That 17% slide from 0.36% down to 0.30% inside a year is a strong hint that engagement rates are falling across the board — which means a dip in your own numbers isn't automatically a sign your content got worse.
+## How to Interpret Your Result
+A single percentage cannot tell you everything about an account. Start by comparing your work with your own past results. Use the same formula each time.
 
-Socialinsider's 0.48% full-year 2025 average and 0.45% Q3 2026 average also show a lower reported figure in the later period. However, a full-year average and a quarterly average are different reporting periods, so they should not be treated as a perfectly like-for-like comparison.
+### Compare With Your Own Recent Posts
+Save your result along with the date and posts you used. Check again later with a similar group of posts. You can also use the [Instagram Grid Maker](/instagram-grid-maker/) when planning how new images will look on your profile.
 
-## Instagram Engagement Rate Benchmarks by Account Size
+### Compare Only Matching Methods
+Use the same actions and denominator on both sides. Compare similar account sizes and topics when you can. Do not set a rate by reach against a public rate by followers. The two numbers answer different questions.
 
-Measured studies rarely break results down tier by tier, which is where rule-of-thumb reference ranges come in handy. These are commonly circulated guide numbers — not a single measured study — useful as a rough sanity check, not a scientific benchmark:
+### Benchmark Method
+A benchmark is a reference point from a group of accounts. Benchmark studies may count different actions and divide by followers or views. Their method may also differ from this calculator.
 
-| Account size | Followers | Reference range |
-|---|---|---|
-| Nano | Under 10K | 4–7% |
-| Micro | 10K–100K | 2–4.5% |
-| Mid-tier | 100K–500K | 1.5–3% |
-| Macro | 500K–1M | 1.2–2% |
-| Mega | 1M+ | 0.8–1.5% |
+Do not apply a benchmark directly to a result by reach unless the study used reach. Check the source and method before comparing your result with any published range.
 
-## Why These Numbers Look So Different From Each Other
+## Methodology and Limitations
+This page uses a simple calculation based on numbers you provide. It cannot confirm that your numbers are correct. It does not connect to Instagram.
 
-Notice the gap: the reference ranges above start at 4–7% for small accounts, while the measured all-industry median sits at 0.30%. Both numbers are published as engagement-rate guidance, but they're not measuring the same thing.
+### What Manual Input Can Measure
+It can measure likes and comments against followers or reach. You can use it for one post or an average from several posts. The posts mode accepts up to 12 posts.
 
-A measured study like Rival IQ's reports median interactions divided by followers across a sample of real accounts in many industries — a single number meant to represent the whole landscape. Socialinsider, by comparison, reports average likes and comments divided by followers.
+### What Manual Input Cannot Measure
+The formula does not measure saves or shares or watch time or sales. It cannot tell whether followers are real or active. It also cannot read comment quality. An Instagram follower export is a different thing and our [data download guide](/guide/) explains how to get your lists.
 
-The reference ranges, on the other hand, are widely repeated rules of thumb passed around by tool sites and marketing blogs for years, aimed at giving a quick size-based gut check rather than a precise industry figure.
+### Follower Count Timing
+Your follower count today may differ from the count when you published a post. Record the count at the same point after each post if possible. The [Unfollow Tracker](/) can help you compare follower lists from two exports but it does not measure engagement.
 
-So which one should you trust? Use the measured data (Rival IQ, Socialinsider) to understand where the overall market is trending. Use the reference ranges as a loose first pass when you have no other benchmark to compare against. Neither replaces comparing your account to a handful of real competitors your size, which is still the most useful practical check you can do.
+### Viral Post Distortion
+One unusually popular post can raise your average. Check the result with all posts first. Then check the usual posts separately and label that second result clearly.
 
-## Which Engagement Actions Matter Most
+## Troubleshooting
+Check your inputs before judging the result. Make sure all numbers come from the same posts. Confirm whether you entered averages or post totals.
 
-Instagram's head, Adam Mosseri, has named watch time, likes, and sends (DM shares) as the three signals that carry the most weight across the app's ranking systems — not comments, and not saves as a universal top-three signal.
+### Result Looks Too High
+You may have entered total likes for many posts instead of the average. Check that followers or reach did not lose a zero. A viral post can also raise the result.
 
-Likes tend to matter slightly more for reaching people who already follow you, while sends matter slightly more for reaching people who don't.
+### Result Looks Too Low
+Check whether follower count was entered twice or with an extra zero. Make sure likes and comments came from the same posts. Give your posts a similar amount of time before comparing them.
 
-Saves are also an important engagement action and can indicate that people find your content useful enough to revisit. However, Mosseri has not named saves among the three top ranking signals he specifically highlighted. Treat any claim that sorts actions into a strict "saves > shares > comments > likes" hierarchy with some skepticism; Instagram hasn't published that order.
+### Reach Is Missing
+Use the follower method if you do not have reach. Do not replace reach with followers and call it a reach rate. They measure different groups. A value of zero cannot be used for either denominator because division by zero is not possible.
 
-What this means for a calculator built on just likes and comments: it's a solid way to compare your own posts against each other, but it isn't measuring all the signals Instagram's ranking systems weigh most heavily, since watch time and sends aren't part of that formula.
+### Result Exceeds 100 Percent
+A rate can go above 100% because one account can like and comment. For example 150 counted actions divided by 100 reached accounts equals 150%. This does not mean 150 different people interacted.
 
-## How to Improve a Low Engagement Rate
-
-- **Know what each format is actually good at.** Socialinsider's 2025 Instagram benchmark data reports a 0.55% engagement rate for carousels, ahead of Reels at 0.52%. Its detailed methodology reports 67.5 million posts from 579,000 Instagram business accounts. Carousels also generated more average views per post across every account size in that dataset. Reels, meanwhile, remain useful for discovery because Instagram can recommend video content to people who don't follow you. In short: carousels lead the reported engagement rate, while Reels can help you reach fresh audiences. Choose the format based on your actual goal rather than assuming one always wins.
-- Reply to comments when you can. It won't move the algorithm in any confirmed way, but it builds the kind of relationship with your audience that keeps people coming back and commenting again.
-- Ask one specific question in your caption instead of a generic "thoughts below?" People answer questions they actually understand.
-- Use Story stickers — polls, quizzes, question boxes — to encourage low-effort Story interactions. Keep Story engagement separate from your post engagement-rate calculation.
-- Judge a rate across 10+ posts before deciding something's wrong. One flat post doesn't mean a trend.
+### Followers Changed After Posting
+Use the best count you recorded for that period. Note when you collected it. If your audience work also includes unanswered follow requests you can review them with the [Pending Requests Checker](/pending-requests/).
 
 ## Frequently Asked Questions
 
-**What is the Instagram engagement rate calculation formula?**
+**What is a good engagement rate on Instagram?**
+There is no single good number for every account. Start with your own recent posts and aim to improve with the same method. A higher rate often shows more activity for your audience size. It does not prove better reach or more sales.
 
-(Average likes + average comments per post) ÷ followers × 100. For the by-reach version, use (likes + comments on a post) ÷ that post's reach × 100.
+**Should I calculate by followers or reach?**
+Use followers when you want a simple public comparison. Use reach when you review your own posts and have Insights data. Keep the denominator consistent over time.
 
-**How do you calculate engagement rate on Instagram?**
+**What is the Instagram engagement rate formula?**
+Add likes and comments. Divide the total by followers or reach. Then multiply by 100. Use average values when you are checking several posts.
 
-Average your likes and comments over several recent posts, divide by follower count, multiply by 100. One post isn't enough data to trust.
+**Does the calculator need my password?**
+No. You type the numbers into the calculator. It does not ask you to connect your Instagram account. A simple [Instagram Font Generator](/instagram-font-generator/) is also available if you want to style your profile bio.
 
-**What is a good Instagram engagement rate in 2026?**
+**Why do calculators show different results?**
+They may count different actions or divide by a different number. Some use an average and others use a median. Read the method before comparing two tools.
 
-The measured all-industry median is 0.30%, down from 0.36% a year earlier. Commonly used reference ranges run much higher by account size (for example, 4–7% for accounts under 10K followers) — treat those as a rough guide, not a scientific benchmark.
-
-**Why did the average Instagram engagement rate drop in 2026?**
-
-Reported benchmarks show roughly a 17% year-over-year decline in Rival IQ's all-industry median, pointing to a wider industry trend rather than something specific to any one account. That doesn't prove every account or niche experienced the same decline.
-
-**Is a higher engagement rate always better?**
-
-Generally, a higher rate is a positive sign, but compare it to accounts your own size and niche. A 2% rate may be strong for a large account, while the rough reference range for an account under 10K followers is considerably higher.
-
-**Why do different sites report such different "average" engagement rates?**
-
-Because they're not measuring the same thing. Some divide by followers, others by reach. Some report a median, others an average. Some count likes and comments, while others include additional interactions. Some reference ranges are rules of thumb rather than measured studies.
-
-**Does engagement rate drop as an account gets bigger?**
-
-It often tends to be lower for larger accounts, but this isn't a universal rule. Audience type, niche, content quality, and posting format all matter. Compare accounts with similar audiences rather than assuming size alone determines performance.
-
-**Can I calculate engagement rate without Instagram's own Insights?**
-
-You can estimate it from likes and comments you enter yourself. However, you won't have private metrics such as reach, watch time, or sends unless you have access to the account's Insights. A likes-and-comments calculator measures that specific formula, not every interaction Instagram tracks.
-
-**How many posts should I average for an accurate rate?**
-
-At least 4 to 10 recent ones. Fewer than that, and a single unusually good or bad post can swing the result more than it should.
-
-**What's the real difference between by-followers and by-reach engagement rate?**
-
-By-followers is steadier and better for tracking your own account over months. By-reach reflects how one post did with the people who actually saw it, including non-followers, and often reads higher — although this depends on the post.
-
-**Can a by-reach engagement rate be over 100%?**
-
-Yes, technically. Reach counts each person once, but one person can both like and comment on the same post, so the number of engagement actions can exceed the number of people reached.
+**Can engagement rate exceed 100 percent?**
+Yes. Likes and comments together can be greater than followers or accounts reached. One person may both like and comment on the same post. Platforms have separate audiences too so keep your Instagram results apart from any results for Threads. For Threads follower lists you can use the [Threads Unfollow Tracker](/threads-unfollow-tracker/).
