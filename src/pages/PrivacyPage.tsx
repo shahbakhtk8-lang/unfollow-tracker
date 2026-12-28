@@ -59,7 +59,7 @@ export default function PrivacyPage() {
         <h2 className="font-display text-xl font-bold">Retired Highlights Viewer</h2>
         <p className="mt-2 text-muted">
           The former Highlights Viewer has been retired and this site no longer offers a Highlights
-          username lookup. When that tool was available, a public username was sent through this
+          username lookup. Usernames are no longer sent to Apify or any Highlights API. When that tool was available, a public username was sent through this
           site&apos;s former API endpoint to a third-party scraping service (Apify) so publicly
           visible Highlight metadata and media URLs could load. We did not ask for your Instagram
           password or operate an application user database of Highlights results. Apify processed
