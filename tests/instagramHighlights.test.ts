@@ -86,10 +86,10 @@ describe("Apify request safeguards", () => {
     expect(url.toString()).not.toContain("secret-test-token");
     expect(url.searchParams.get("maxTotalChargeUsd")).toBe("0.25");
     expect(url.searchParams.get("maxItems")).toBe("200");
-    expect(url.pathname).toContain("data-slayer~instagram-highlights-scraper");
+    expect(url.pathname).toContain("khadinakbar~instagram-highlights-scraper");
     expect(url.searchParams.get("timeout")).toBe("60");
     expect(init.headers).toMatchObject({ Authorization: "Bearer secret-test-token" });
-    expect(JSON.parse(String(init.body))).toEqual({ username: "demo", maxResults: 20 });
+    expect(JSON.parse(String(init.body))).toMatchObject({ usernames: ["demo"], includeStories: true, includeActiveStories: false, maxHighlightsPerUser: 20, maxItems: 200 });
     vi.unstubAllGlobals();
   });
 });
@@ -127,7 +127,7 @@ describe("mapApifyItemsToResult", () => {
     expect(result.highlights[0]!.stories[1]!.mediaUrl).toContain("b.mp4");
   });
 
-  it("groups one-row-per-story records into trays", () => {
+  it("groups khadinakbar one-row-per-story records into trays", () => {
     const result = mapApifyItemsToResult("mr_nehrosh", [
       { highlightId: "h1", highlightTitle: "Travel", highlightCoverUrl: "https://example.com/cover.jpg" },
       { id: "s1", highlightId: "h1", highlightTitle: "Travel", mediaType: "image", imageUrl: "https://example.com/a.jpg", takenAt: "2026-12-01T00:00:00.000Z" },
