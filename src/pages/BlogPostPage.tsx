@@ -203,7 +203,7 @@ export default function BlogPostPage() {
           alt={post.imageAlt}
           width={post.imageWidth}
           height={post.imageHeight}
-          className="h-auto w-full object-cover"
+          className={post.imageWidth === 1280 && post.imageHeight === 720 ? "aspect-[16/9] h-auto w-full object-cover" : "h-auto w-full object-cover"}
           decoding="async"
         />
       </figure>

@@ -21,13 +21,15 @@ const ContactPage = lazy(() => import("@/pages/ContactPage"));
 const BlogPage = lazy(() => import("@/pages/BlogPage"));
 const BlogPostPage = lazy(() => import("@/pages/BlogPostPage"));
 
-function PageLoader({ reserveGuideHeight = false }: { reserveGuideHeight?: boolean }) {
+function PageLoader({ reserveGuideHeight = false, reserveHighlightsBlogHeight = false }: { reserveGuideHeight?: boolean; reserveHighlightsBlogHeight?: boolean }) {
   return (
     <div
       className={
         reserveGuideHeight
           ? "guide-page-loader flex items-start justify-center pt-16 text-sm text-muted"
-          : "flex min-h-[40vh] items-center justify-center text-sm text-muted"
+          : reserveHighlightsBlogHeight
+            ? "highlights-blog-page-loader flex items-start justify-center pt-16 text-sm text-muted"
+            : "flex min-h-[40vh] items-center justify-center text-sm text-muted"
       }
     >
       Loading…
@@ -39,11 +41,14 @@ function PageLoader({ reserveGuideHeight = false }: { reserveGuideHeight?: boole
 function SiteShell() {
   const { pathname } = useLocation();
   const isGuide = pathname === "/guide" || pathname === "/guide/";
+  const isHighlightsBlog =
+    pathname === "/blog/can-people-see-if-you-view-their-highlights-on-instagram" ||
+    pathname === "/blog/can-people-see-if-you-view-their-highlights-on-instagram/";
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
       <main className="flex-1">
-        <Suspense fallback={<PageLoader reserveGuideHeight={isGuide} />}>
+        <Suspense fallback={<PageLoader reserveGuideHeight={isGuide} reserveHighlightsBlogHeight={isHighlightsBlog} />}>
           <Outlet />
         </Suspense>
       </main>

@@ -62,12 +62,19 @@ markdown.renderer.rules.image = (tokens, idx, options, env, self) => {
   if (!token.attrGet("decoding")) token.attrSet("decoding", "async");
 
   const src = String(token.attrGet("src") ?? "");
+  // Known 1280x720 inline image: intrinsic size reserves the box pre-load.
+  if (/instagram-highlights-viewer-timeline\.webp/i.test(src)) {
+    if (!token.attrGet("width")) token.attrSet("width", "1280");
+    if (!token.attrGet("height")) token.attrSet("height", "720");
+  }
   // Threads article walkthrough assets are landscape (Accounts Center desktop + tool UI).
   const roleClass =
     /threads-step[1-6]-/i.test(src) ||
     /analyze-demo-results/i.test(src) ||
     /analyze-demo-result-cards/i.test(src)
       ? "article-img article-img--wide"
+      : /instagram-highlights-viewer-timeline\.webp/i.test(src)
+        ? "article-img article-img--16x9"
       : "article-img";
   const existing = token.attrGet("class");
   token.attrSet(
