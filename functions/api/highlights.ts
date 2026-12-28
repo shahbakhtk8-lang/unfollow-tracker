@@ -29,7 +29,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
   const normalized = parseInstagramUsername(username);
   const edgeCache = (globalThis as { caches?: { default?: EdgeCache } }).caches?.default;
   const cacheKey = normalized
-    ? new Request(`${new URL(context.request.url).origin}/api/highlights-cache-v5/${encodeURIComponent(normalized)}`)
+    ? new Request(`${new URL(context.request.url).origin}/api/highlights-cache-v6/${encodeURIComponent(normalized)}`)
     : null;
   if (edgeCache && cacheKey) {
     const cached = await edgeCache.match(cacheKey).catch(() => undefined);

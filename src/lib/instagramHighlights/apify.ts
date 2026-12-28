@@ -1,6 +1,6 @@
 import { HighlightsApiError, type HighlightStory, type HighlightTray, type HighlightsResult } from "./types";
 
-const APIFY_ACTOR_PATH = "khadinakbar~instagram-highlights-scraper";
+const APIFY_ACTOR_PATH = "data-slayer~instagram-highlights-scraper";
 
 type ApifyStoryItem = {
   id?: string | number;
@@ -11,6 +11,10 @@ type ApifyStoryItem = {
   mediaUrl?: string;
   videoUrl?: string;
   thumbnailUrl?: string;
+  thumbnail_url?: string;
+  image_url?: string;
+  video_url?: string;
+  media_url?: string;
   timestamp?: number | string;
   takenAt?: number | string;
   createdAt?: number | string;
@@ -29,6 +33,10 @@ type ApifyHighlightItem = ApifyStoryItem & {
   highlightCoverUrl?: string;
   coverImageUrl?: string;
   cover_image?: string;
+  cover_url?: string;
+  cover_image_url?: string;
+  thumbnail_url?: string;
+  image_url?: string;
   stories?: ApifyStoryItem[];
   items?: ApifyStoryItem[];
   error?: string;
@@ -54,9 +62,9 @@ function httpsUrl(value: unknown): string | undefined {
 }
 
 function storyFromItem(item: ApifyStoryItem, trayId: string, index: number): HighlightStory | null {
-  const videoUrl = httpsUrl(item.videoUrl);
-  const imageUrl = httpsUrl(item.imageUrl) ?? httpsUrl(item.photoUrl) ?? httpsUrl(item.thumbnailUrl);
-  const genericUrl = httpsUrl(item.mediaUrl);
+  const videoUrl = httpsUrl(item.videoUrl) ?? httpsUrl(item.video_url);
+  const imageUrl = httpsUrl(item.imageUrl) ?? httpsUrl(item.image_url) ?? httpsUrl(item.photoUrl) ?? httpsUrl(item.thumbnailUrl) ?? httpsUrl(item.thumbnail_url);
+  const genericUrl = httpsUrl(item.mediaUrl) ?? httpsUrl(item.media_url);
   const declared = `${item.mediaType ?? ""} ${item.type ?? ""}`.toLowerCase();
   const isVideo = Boolean(videoUrl) || declared.includes("video") || item.isVideo === true;
   const mediaUrl = isVideo ? videoUrl ?? genericUrl : imageUrl ?? genericUrl;
@@ -80,8 +88,8 @@ function storyFromItem(item: ApifyStoryItem, trayId: string, index: number): Hig
 
 /**
  * Map Apify dataset items into the UI HighlightTray shape.
- * khadinakbar returns one row per story (plus highlight records), while the
- * previous Actor returned nested stories. Both shapes are normalized here so
+ * data-slayer returns highlight albums with stories included; row and nested
+ * story shapes are both normalized. Both shapes are normalized here so
  * the existing design/viewer/download flow stays unchanged.
  */
 export function mapApifyItemsToResult(
@@ -100,7 +108,7 @@ export function mapApifyItemsToResult(
       traysById.set(id, tray);
     }
     const cover = httpsUrl(item.highlightCoverUrl) ?? httpsUrl(item.coverUrl) ??
-      httpsUrl(item.coverImageUrl) ?? httpsUrl(item.cover_image);
+      httpsUrl(item.coverImageUrl) ?? httpsUrl(item.cover_image) ?? httpsUrl(item.cover_url) ?? httpsUrl(item.cover_image_url) ?? httpsUrl(item.thumbnail_url) ?? httpsUrl(item.image_url);
     if (cover && !tray.coverUrl) tray.coverUrl = cover;
     return tray;
   };
@@ -145,8 +153,8 @@ function messageLooksNotFound(text: string): boolean {
 }
 
 /**
- * Call Apify run-sync-get-dataset-items for khadinakbar/instagram-highlights-scraper.
- * Input fields: `usernames`, `includeStories`, and `includeActiveStories`.
+ * Call Apify run-sync-get-dataset-items for data-slayer/instagram-highlights-scraper.
+ * Stories-included input fields: `username` and `maxResults`.
  */
 export async function fetchHighlightsFromApify(
   username: string,
@@ -171,12 +179,8 @@ export async function fetchHighlightsFromApify(
       },
       signal: AbortSignal.timeout((APIFY_SAFETY_LIMITS.timeoutSeconds + 5) * 1000),
       body: JSON.stringify({
-        usernames: [username],
-        includeStories: true,
-        includeActiveStories: false,
-        maxHighlightsPerUser: APIFY_SAFETY_LIMITS.maxHighlightsPerUser,
-        maxHighlightsPerProfile: APIFY_SAFETY_LIMITS.maxHighlightsPerUser,
-        maxItems: APIFY_SAFETY_LIMITS.maxDatasetItems,
+        username,
+        maxResults: APIFY_SAFETY_LIMITS.maxHighlightsPerUser,
       }),
     });
   } catch {
