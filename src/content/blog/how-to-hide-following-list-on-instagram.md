@@ -4,8 +4,6 @@ Wondering how to hide your following list on Instagram? There is no single priva
 
 It helps to know where the protection stops. Some of your connections may still show up for other people. A follow request you accept also hands that person a view of your list. Below you will find the setup steps along with ways to shut out certain people.
 
-![Private and public Instagram following list visibility illustration](/images/instagram-following-list-privacy.webp)
-
 ## Can You Hide Your Following List Without Going Private?
 
 No. Instagram leaves a public profile's list open and gives you no cover for it. A visitor can tap your following number and browse the names. You can block a troublesome account but everyone else keeps the same view.
@@ -52,6 +50,8 @@ Strangers meet a much shorter view. The private people you follow stay between y
 A block applies to the account you chose rather than the person holding the phone. A second login could still view your basic profile details. It could even browse your following list if you had approved it as a follower. Blocking is therefore a limit and not a promise of secrecy.
 
 A quick review of your followers now and then is worth the effort. Old coworkers and unfamiliar names are good places to start. Removing them leaves your profile private. If the two lists confuse you then read about [followers vs following on Instagram](https://igunfollowed.com/blog/followers-vs-following-instagram/).
+
+![Private and public Instagram following list visibility illustration](/images/instagram-following-list-privacy.webp)
 
 ## Can You Hide Your Following List From One Person?
 
