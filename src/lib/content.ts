@@ -67,11 +67,16 @@ markdown.renderer.rules.image = (tokens, idx, options, env, self) => {
     if (!token.attrGet("width")) token.attrSet("width", "1280");
     if (!token.attrGet("height")) token.attrSet("height", "720");
   }
+  if (/instagram-following-list-privacy\.webp/i.test(src)) {
+    if (!token.attrGet("width")) token.attrSet("width", "1280");
+    if (!token.attrGet("height")) token.attrSet("height", "850");
+  }
   // Threads article walkthrough assets are landscape (Accounts Center desktop + tool UI).
   const roleClass =
     /threads-step[1-6]-/i.test(src) ||
     /analyze-demo-results/i.test(src) ||
-    /analyze-demo-result-cards/i.test(src)
+    /analyze-demo-result-cards/i.test(src) ||
+    /instagram-following-list-privacy\.webp/i.test(src)
       ? "article-img article-img--wide"
       : /instagram-highlights-viewer-timeline\.webp/i.test(src)
         ? "article-img article-img--16x9"

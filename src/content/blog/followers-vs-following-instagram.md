@@ -110,7 +110,7 @@ Never type your Instagram password into a tool that promises to unfollow people 
 
 ## Conclusion
 
-Followers vs following on Instagram comes down to two ideas. The ratio uses two public counts. It is easy to work out but it hides the names. Your lists show who is behind the numbers.
+Followers vs following on Instagram comes down to two ideas. The ratio uses two public counts. It is easy to work out but it hides the names. Your lists show who is behind the numbers. If you want to limit who can open those lists see [how to hide your following list on Instagram](/blog/how-to-hide-following-list-on-instagram/).
 
 The profile counts do not name who does not follow you back. You can read your own lists with a free website that needs no password. Ready to see yours? Open the [Analyze page](https://igunfollowed.com/analyze).
 

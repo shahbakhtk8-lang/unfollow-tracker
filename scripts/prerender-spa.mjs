@@ -92,6 +92,12 @@ const ROUTES = [
     lead: "Can people see if you view their highlights on Instagram? They may be able to, especially when the story inside the Highlight is new.",
   },
   {
+    path: "/blog/how-to-hide-following-list-on-instagram",
+    waitFor: "Hide Your Following List",
+    h1: "How to Hide Your Following List on Instagram",
+    lead: "Wondering how to hide your following list on Instagram? There is no single privacy switch that makes the whole list disappear.",
+  },
+  {
     path: "/guide",
     waitFor: "How to Download Instagram Data for Followers and Following",
     h1: "How to Download Instagram Data for Followers and Following",

@@ -212,6 +212,20 @@ const ROUTES = [
     imageType: "image/webp",
   },
   {
+    path: "/blog/how-to-hide-following-list-on-instagram",
+    title: "How to Hide Your Following List on Instagram",
+    description:
+      "Learn how to limit who can see your Instagram following list. Compare public and private accounts and see what removing or blocking a follower changes.",
+    h1: "How to Hide Your Following List on Instagram",
+    summary:
+      "Wondering how to hide your following list on Instagram? There is no single privacy switch that makes the whole list disappear. The setting to reach for is called Private account.",
+    image: `${SITE}/images/hide-following-list-on-instagram-featured.webp`,
+    imageAlt: "How to hide your following list on Instagram with a private account",
+    imageWidth: "1280",
+    imageHeight: "850",
+    imageType: "image/webp",
+  },
+  {
     path: "/instagram-grid-maker",
     title: "Instagram Grid Maker: Split Photos for Profile & Carousel",
     description:
