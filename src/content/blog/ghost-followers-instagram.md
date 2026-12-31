@@ -99,7 +99,7 @@ You can also adjust the spam filter in your settings. Open Settings and privacy 
 
 Removing a follower takes that account off your followers list. Blocking is a stronger action that can help prevent unwanted contact. Instagram's [Help Center](https://help.instagram.com/454180787965921/) says people will not be notified when you block them. Restricting an account is another option for managing unwanted interactions. The official [Instagram restrict page](https://help.instagram.com/2638385956221960/) explains how this feature works.
 
-Remove accounts you no longer want following you. Consider blocking accounts that repeatedly spam or harass you. Keep genuine followers who simply prefer to browse without interacting. Read our guide on [Instagram unfollow and block notifications](https://igunfollowed.com/blog/does-instagram-notify-when-you-unfollow/) before deciding which action to take.
+Remove accounts you no longer want following you. Consider blocking accounts that repeatedly spam or harass you. Keep genuine followers who simply prefer to browse without interacting. Read our guide on [Instagram unfollow and block notifications](https://igunfollowed.com/blog/does-instagram-notify-when-you-unfollow/) before deciding which action to take. If privacy is your main concern see [how to hide your following list on Instagram](/blog/how-to-hide-following-list-on-instagram/).
 
 ## Can an Instagram Unfollow Checker Detect Ghost Followers?
 

@@ -43,7 +43,9 @@ function SiteShell() {
   const isGuide = pathname === "/guide" || pathname === "/guide/";
   const isHighlightsBlog =
     pathname === "/blog/can-people-see-if-you-view-their-highlights-on-instagram" ||
-    pathname === "/blog/can-people-see-if-you-view-their-highlights-on-instagram/";
+    pathname === "/blog/can-people-see-if-you-view-their-highlights-on-instagram/" ||
+    pathname === "/blog/how-to-hide-following-list-on-instagram" ||
+    pathname === "/blog/how-to-hide-following-list-on-instagram/";
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />

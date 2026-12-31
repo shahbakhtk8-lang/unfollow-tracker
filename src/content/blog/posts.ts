@@ -22,6 +22,22 @@ export type BlogPostMeta = {
 
 export const BLOG_POSTS: readonly BlogPostMeta[] = [
   {
+    slug: "how-to-hide-following-list-on-instagram",
+    title: "How to Hide Your Following List on Instagram",
+    metaTitle: "How to Hide Your Following List on Instagram",
+    metaDescription:
+      "Learn how to limit who can see your Instagram following list. Compare public and private accounts and see what removing or blocking a follower changes.",
+    publishedAt: "2026-12-31",
+    imagePath: "/images/hide-following-list-on-instagram-featured.webp",
+    imageAlt: "How to hide your following list on Instagram with a private account",
+    imageWidth: 1280,
+    imageHeight: 850,
+    youtubeVideoId: "",
+    youtubeTitle: "",
+    authorName: "Nehrosh Jadoon",
+    includeFaqSchema: true,
+  },
+  {
     slug: "can-people-see-if-you-view-their-highlights-on-instagram",
     title: "Can People See If You View Their Highlights on Instagram?",
     metaTitle: "Can People See If You View Their Instagram Highlights?",
